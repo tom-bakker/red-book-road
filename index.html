@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Red Book Road — A Journey to Mount Doom</title>
+<meta name="description" content="A Lord of the Rings trivia crawl from the Shire to Mount Doom, as Frodo or Sam.">
+<meta name="theme-color" content="#2a2015">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cinzel+Decorative:wght@700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app"></div>
+
+<!-- Plain (non-module) scripts, loaded in dependency order, each attaching
+     to its own window.LOTR_* namespace. This avoids the file:// ES-module
+     CORS restriction, so the project still runs if someone just double
+     clicks index.html instead of hosting it — see README.md. -->
+<script src="js/game-engine.js"></script>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

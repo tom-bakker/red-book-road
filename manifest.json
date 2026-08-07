@@ -1,0 +1,17 @@
+{
+  "name": "The Red Book Road — A Journey to Mount Doom",
+  "short_name": "Red Book Road",
+  "description": "A Lord of the Rings trivia crawl from the Shire to Mount Doom, as Frodo or Sam.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "/red-book-road/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#17130f",
+  "theme_color": "#2a2015",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
