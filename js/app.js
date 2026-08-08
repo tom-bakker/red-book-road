@@ -109,6 +109,7 @@ function renderMainMenu(){
         `).join('')}
       </div>
       <p class="footer-note">3 hearts to protect · half a heart lost per wrong answer or a slow answer · nine foes stand on the road ahead</p>
+      <p class="credit-note">Trivia content draws on lore from <a href="https://tolkiengateway.net/" target="_blank" rel="noopener noreferrer">Tolkien Gateway</a>.</p>
     </div>
     
     

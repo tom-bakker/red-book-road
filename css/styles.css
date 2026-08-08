@@ -288,6 +288,9 @@ button{ font-family:var(--font-display); cursor:pointer; }
 .stat .l{ font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); }
 
 .footer-note{ text-align:center; margin-top:22px; font-size:.75rem; color:var(--ink-soft); letter-spacing:.03em; }
+.credit-note{ text-align:center; margin-top:8px; font-size:.7rem; color:var(--ink-soft); opacity:.75; }
+.credit-note a{ color:var(--ink-soft); text-decoration:underline; }
+.credit-note a:hover{ color:var(--ink); }
 
 /* ---------------- Pause / resume / menu ---------------- */
 .screen-toolbar{
