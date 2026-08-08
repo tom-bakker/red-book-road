@@ -14,7 +14,7 @@ const { JSDOM } = require('jsdom');
 // jsdom's own internal VM context instead of going through script elements.
 async function boot(){
   const root = path.join(__dirname, '..');
-  const files = ['js/game-engine.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/app.js'];
+  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/app.js'];
   const html = `<!DOCTYPE html><html><head></head><body><div id="app"></div></body></html>`;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
@@ -131,15 +131,23 @@ async function main(){
     console.log('second resume landed on:', q(doc, '.prompt') ? 'question' : 'transition');
   }
 
-  // 7) "Start Anew" from the menu (with confirm) should reset progress and
+  // 7) "Start Anew" from the menu should show a styled confirm modal (not
+  //    the native window.confirm); confirming it should reset progress and
   //    let a different character group be chosen — proving each group has
   //    its own independent engine/journey, not a shared one.
-  window.confirm = () => true;
   const exitAgain = q(doc, '#exit-btn');
   if (exitAgain){ click(window, exitAgain); await new Promise(r => setTimeout(r, 30)); }
   const merryPippinCard = qa(doc, '[data-char]').find(b => b.dataset.char === 'MerryPippin');
   click(window, merryPippinCard);
   await new Promise(r => setTimeout(r, 30));
+
+  const modalConfirmBtn = q(doc, '#modal-confirm-btn');
+  if (!modalConfirmBtn) throw new Error('Expected a styled confirm modal when starting anew over an in-progress journey');
+  console.log('confirm modal shown for Start Anew');
+  click(window, modalConfirmBtn);
+  await new Promise(r => setTimeout(r, 30));
+
+  if (q(doc, '.modal-overlay')) throw new Error('Modal should be dismissed after confirming');
 
   const legHeadingAfterRestart = q(doc, '.leg-heading h2');
   console.log('leg after Start Anew:', legHeadingAfterRestart && legHeadingAfterRestart.textContent);

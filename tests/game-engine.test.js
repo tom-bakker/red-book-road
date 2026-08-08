@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints } = require('../js/game-engine.js');
+const { GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints, buildRunRecord, isNewBestRun } = require('../js/game-engine.js');
 
 function makeRawQuestions() {
   return [
@@ -292,6 +292,56 @@ test('GAME_OVER and VICTORY results report the final score via stats', () => {
   }
   assert.equal(result.type, 'GAME_OVER');
   assert.equal(result.stats.score, 0); // never answered correctly
+});
+
+test('buildRunRecord: a VICTORY always reports every leg as reached, regardless of legIndex', () => {
+  const stats = { score: 1200, correct: 20, wrong: 3, bestStreak: 8 };
+  const record = buildRunRecord(stats, 8, 9, 'VICTORY');
+  assert.deepEqual(record, {
+    outcome: 'VICTORY', score: 1200, correct: 20, wrong: 3, bestStreak: 8,
+    legReached: 9, legsTotal: 9
+  });
+});
+
+test('buildRunRecord: a GAME_OVER reports the 1-based leg in progress when the player fell', () => {
+  const stats = { score: 340, correct: 6, wrong: 6, bestStreak: 3 };
+  const record = buildRunRecord(stats, 3, 9, 'GAME_OVER'); // legIndex 3 (0-based) -> leg 4
+  assert.equal(record.legReached, 4);
+  assert.equal(record.legsTotal, 9);
+  assert.equal(record.outcome, 'GAME_OVER');
+});
+
+test('buildRunRecord: falling on the very first leg still reports leg 1, not leg 0', () => {
+  const stats = { score: 0, correct: 0, wrong: 6, bestStreak: 0 };
+  const record = buildRunRecord(stats, 0, 9, 'GAME_OVER');
+  assert.equal(record.legReached, 1);
+});
+
+test('buildRunRecord rejects an unrecognized outcome (fail fast)', () => {
+  assert.throws(() => buildRunRecord({ score: 0, correct: 0, wrong: 0, bestStreak: 0 }, 0, 9, 'DRAW'), /unknown outcome/);
+});
+
+test('isNewBestRun: any run beats no prior best', () => {
+  const candidate = { score: 50, correct: 1, wrong: 0, bestStreak: 1, legReached: 1, legsTotal: 9 };
+  assert.equal(isNewBestRun(candidate, null), true);
+  assert.equal(isNewBestRun(candidate, undefined), true);
+});
+
+test('isNewBestRun: compares purely by score, higher wins', () => {
+  const low = { score: 100, correct: 1, wrong: 0, bestStreak: 1, legReached: 1, legsTotal: 9 };
+  const high = { score: 500, correct: 5, wrong: 0, bestStreak: 5, legReached: 3, legsTotal: 9 };
+  assert.equal(isNewBestRun(high, low), true);
+  assert.equal(isNewBestRun(low, high), false);
+});
+
+test('isNewBestRun: a tied score does not overwrite the existing best', () => {
+  const a = { score: 300, correct: 3, wrong: 0, bestStreak: 3, legReached: 2, legsTotal: 9 };
+  const b = { score: 300, correct: 2, wrong: 1, bestStreak: 2, legReached: 2, legsTotal: 9 };
+  assert.equal(isNewBestRun(b, a), false);
+});
+
+test('isNewBestRun: no candidate is never a new best', () => {
+  assert.equal(isNewBestRun(null, { score: 10 }), false);
 });
 
 test('question pool reshuffles if exhausted before the enemy is defeated', () => {

@@ -13,6 +13,7 @@
 const { JOURNEYS } = window.LOTR_DATA;
 const { buildIconDefsSVG } = window.LOTR_ICONS;
 const { buildMapSVG } = window.LOTR_MAP;
+const { loadBestRun, saveBestRunIfBetter } = window.LotrBestRun;
 
 // One GameEngine per character group, built once at boot — each group walks
 // its own road (own legs/enemies/questions/map), not a shared journey. Built
@@ -83,6 +84,94 @@ function seal(iconId, extraClass){
   return `<span class="seal ${extraClass||''}"><svg viewBox="0 0 100 100"><use href="#${iconId}"></use></svg></span>`;
 }
 
+/* ---------- Confirm modal ----------
+   Parchment-styled stand-in for window.confirm() so destructive choices
+   (abandoning an in-progress journey) match the rest of the app's look
+   instead of breaking out to the browser's native dialog chrome. Promise-
+   based so call sites read like `if (!await showConfirmModal(...)) return;`,
+   the same short-circuit shape the native confirm() had. */
+function showConfirmModal({ title, message, confirmLabel, cancelLabel, confirmClass }){
+  return new Promise(resolve => {
+    const overlay = el(`
+      <div class="modal-overlay">
+        <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="modal-title">
+          <h3 id="modal-title">${title}</h3>
+          <p class="modal-message">${message}</p>
+          <div class="modal-actions">
+            <button class="btn btn-ghost" id="modal-cancel-btn">${cancelLabel || 'Cancel'}</button>
+            <button class="btn ${confirmClass || 'btn-ember'}" id="modal-confirm-btn">${confirmLabel || 'Confirm'}</button>
+          </div>
+        </div>
+      </div>
+    `);
+    document.body.appendChild(overlay);
+
+    function cleanup(result){
+      document.removeEventListener('keydown', onKeydown);
+      overlay.remove();
+      resolve(result);
+    }
+    function onKeydown(e){
+      if (e.key === 'Escape') cleanup(false);
+    }
+    // Clicking the dimmed backdrop (not the card itself) counts as cancel.
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) cleanup(false); });
+    overlay.querySelector('#modal-cancel-btn').addEventListener('click', () => cleanup(false));
+    overlay.querySelector('#modal-confirm-btn').addEventListener('click', () => cleanup(true));
+    document.addEventListener('keydown', onKeydown);
+    // Default focus lands on Cancel, not the destructive action — a stray
+    // Enter keypress shouldn't abandon a run.
+    overlay.querySelector('#modal-cancel-btn').focus();
+  });
+}
+
+/* ---------- Best-run stat (per character group, persisted across sessions) ----------
+   A record of that character group's highest-scoring run to date: final
+   score, best streak reached, which leg the run ended on, and the right/
+   wrong tally. Read fresh from storage wherever it's shown (rather than
+   cached in a variable) since a card renders long after the run that set
+   the record. */
+function describeLegReached(best){
+  return best.outcome === 'VICTORY'
+    ? `Victory — all ${best.legsTotal} legs`
+    : `Leg ${best.legReached} of ${best.legsTotal}`;
+}
+
+/** Compact best-run line shown under a character card on the main menu. */
+function bestRunCardHTML(characterKey){
+  const best = loadBestRun(window.localStorage, characterKey);
+  if (!best) return '';
+  return `
+    <div class="best-run">
+      <p class="best-run-label">Best run</p>
+      <p class="best-run-score">${best.score.toLocaleString()} pts</p>
+      <p class="best-run-detail">${describeLegReached(best)} · streak ×${best.bestStreak} · ${best.correct} right / ${best.wrong} wrong</p>
+    </div>
+  `;
+}
+
+/** Fuller best-run stat row shown on the game-over/victory screens. */
+function bestRunEndScreenHTML(best, justSet){
+  if (!best) return '';
+  return `
+    <div class="best-run best-run-end">
+      <p class="best-run-label">${justSet ? 'New best run for this road!' : 'Best run for this road'}</p>
+      <div class="stat-row">
+        <div class="stat"><span class="n">${best.score.toLocaleString()}</span><span class="l">score</span></div>
+        <div class="stat"><span class="n">${describeLegReached(best)}</span><span class="l">reached</span></div>
+        <div class="stat"><span class="n">×${best.bestStreak}</span><span class="l">best streak</span></div>
+        <div class="stat"><span class="n">${best.correct}/${best.wrong}</span><span class="l">right/wrong</span></div>
+      </div>
+    </div>
+  `;
+}
+
+/** Persists the just-ended run's record if it beats the stored best for this character. */
+function recordRunEnd(stats, legIndexAtEnd, outcome){
+  const record = LotrQuizEngine.buildRunRecord(stats, legIndexAtEnd, engine.legs.length, outcome);
+  return saveBestRunIfBetter(window.localStorage, engine.characterKey, record, LotrQuizEngine.isNewBestRun);
+}
+
 function cancelTimersAndAnims(){
   cancelQuestionTimer();
   if (markerAnim) { cancelAnimationFrame(markerAnim.rafId); markerAnim = null; }
@@ -116,11 +205,12 @@ function renderMainMenu(){
       <div class="char-grid">
         ${Object.entries(JOURNEYS).map(([key, c]) => `
           <button class="char-card" data-char="${key}" tabindex="0">
-            <span class="emblem"><svg viewBox="0 0 200 200" style="width:50%;height:50%"><use href="#${c.icon}"></use></svg></span>
+            <span class="emblem"><svg viewBox="0 0 200 200" style="width:25%;height:25%"><use href="#${c.icon}"></use></svg></span>
             <p>
               <h3>${c.label}</h3>
               <p>${c.blurb}</p>
             </p>
+            ${bestRunCardHTML(key)}
             <span class="btn btn-forest" style="display:inline-block;">${inProgress ? 'Start Anew' : 'Choose'}</span>
           </button>
         `).join('')}
@@ -138,8 +228,16 @@ function renderMainMenu(){
     app.querySelector('#continue-journey-btn').addEventListener('click', resumeGame);
   }
   app.querySelectorAll('[data-char]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (inProgress && !window.confirm('Abandon your current journey and start over?')) return;
+    btn.addEventListener('click', async () => {
+      if (inProgress){
+        const confirmed = await showConfirmModal({
+          title: 'Abandon your journey?',
+          message: 'Your current journey will be lost if you start over. This cannot be undone.',
+          confirmLabel: 'Abandon Journey',
+          cancelLabel: 'Keep Going'
+        });
+        if (!confirmed) return;
+      }
       beginNewGame(btn.dataset.char);
     });
   });
@@ -430,12 +528,16 @@ function nextButtonLabel(type){
 
 function advanceAfterAnswer(type){
   if (type === 'GAME_OVER'){
-    renderGameOver(lastAnswerResult.stats);
+    const saveResult = recordRunEnd(lastAnswerResult.stats, engine.legIndex, 'GAME_OVER');
+    renderGameOver(lastAnswerResult.stats, saveResult);
     return;
   }
   if (type === 'LEG_CLEARED'){
     const evt = engine.continueAfterLegCleared();
-    if (evt.type === 'VICTORY'){ renderVictory(evt.stats); }
+    if (evt.type === 'VICTORY'){
+      const saveResult = recordRunEnd(evt.stats, engine.legIndex, 'VICTORY');
+      renderVictory(evt.stats, saveResult);
+    }
     else { goToLegStart(evt); }
     return;
   }
@@ -444,7 +546,7 @@ function advanceAfterAnswer(type){
 }
 
 /* ---------- Screen: game over ---------- */
-function renderGameOver(stats){
+function renderGameOver(stats, saveResult){
   cancelTimersAndAnims();
   app.innerHTML = '';
   app.appendChild(el(`
@@ -459,6 +561,7 @@ function renderGameOver(stats){
         <div class="stat"><span class="n">${stats.wrong}</span><span class="l">wrong answers</span></div>
         <div class="stat"><span class="n">${stats.bestStreak}</span><span class="l">best streak</span></div>
       </div>
+      ${bestRunEndScreenHTML(saveResult.best, saveResult.saved)}
       <button class="btn btn-ember" id="retry-btn">Take Up the Ring Again</button>
     </div>
   `));
@@ -466,7 +569,7 @@ function renderGameOver(stats){
 }
 
 /* ---------- Screen: victory ---------- */
-function renderVictory(stats){
+function renderVictory(stats, saveResult){
   cancelTimersAndAnims();
   app.innerHTML = '';
   app.appendChild(el(`
@@ -481,6 +584,7 @@ function renderVictory(stats){
         <div class="stat"><span class="n">${stats.bestStreak}</span><span class="l">best streak</span></div>
         <div class="stat"><span class="n">${heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s=>s!=='empty').length}</span><span class="l">hearts remaining</span></div>
       </div>
+      ${bestRunEndScreenHTML(saveResult.best, saveResult.saved)}
       <button class="btn btn-forest" id="again-btn">Walk the Road Again</button>
     </div>
   `));

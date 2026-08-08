@@ -16,8 +16,14 @@ red-book-road/
 ├── css/
 │   └── styles.css         All styling (parchment/wax-seal design system)
 ├── js/
-│   ├── game-engine.js     Sim layer: state machine, hearts, damage, leg/question flow.
-│   │                       Zero DOM references — unit tested independently.
+│   ├── game-engine.js     Sim layer: state machine, hearts, damage, leg/question flow,
+│   │                       and the buildRunRecord/isNewBestRun helpers used to summarize
+│   │                       and compare ended runs. Zero DOM references — unit tested
+│   │                       independently.
+│   ├── best-run.js         Per-character-group "best run" persistence (highest score to
+│   │                       date, with its streak/leg/right-wrong stats). Storage is
+│   │                       injected rather than reaching for window.localStorage
+│   │                       directly, so it's unit-testable with a plain fake.
 │   ├── data.js             Content: window.LOTR_DATA.JOURNEYS, keyed by character group
 │   │                       (FrodoSam, MerryPippin, ThreeHunters, Gandalf). Each journey is
 │   │                       self-contained — its own questions, per-leg enemy/map/flavor
@@ -37,6 +43,7 @@ red-book-road/
 │   └── make_icons.py       Regenerates the icon PNGs (original art, no external assets)
 └── tests/
     ├── game-engine.test.js  node:test unit tests for the sim layer
+    ├── best-run.test.js      node:test unit tests for best-run persistence (fake storage)
     └── smoke-test.js         jsdom-driven end-to-end smoke test across the real files
 ```
 
@@ -63,14 +70,17 @@ then open the printed `http://localhost:...` URL.
 ## Running the tests
 
 ```
-node --test tests/game-engine.test.js
+node --test tests/game-engine.test.js tests/best-run.test.js
 ```
 
-22 cases covering the state machine (every transition, invalid-state
-fail-fasts, the constructor's characterKey requirement), the half-heart/
-whole-heart damage math, the leg-grouping helper, the scoring system (speed
-points, streak bonus, leg-clear bonus), and the question-pool-exhaustion
-edge case.
+`game-engine.test.js` covers the state machine (every transition,
+invalid-state fail-fasts, the constructor's characterKey requirement), the
+half-heart/whole-heart damage math, the leg-grouping helper, the scoring
+system (speed points, streak bonus, leg-clear bonus), the
+buildRunRecord/isNewBestRun best-run helpers, and the question-pool-exhaustion
+edge case. `best-run.test.js` covers the best-run persistence layer (save/
+load, per-character isolation, corrupt-data and storage-failure handling)
+against a fake in-memory storage.
 
 There's also an end-to-end smoke test that boots the real files (game
 engine, data, icons, map, app) in a jsdom environment and drives the UI —

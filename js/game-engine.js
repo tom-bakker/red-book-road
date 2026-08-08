@@ -112,6 +112,50 @@
     });
   }
 
+  /**
+   * Normalizes an ended run's stats into the flat, JSON-serializable shape
+   * persisted as a character group's "best run" record (see best-run.js).
+   * Deliberately takes primitives rather than a GameEngine instance so it's
+   * directly unit-testable and app.js can call it uniformly from either a
+   * GAME_OVER or VICTORY result.
+   * @param {Object} stats - a snapshot of engine.stats (correct/wrong/score/bestStreak)
+   * @param {number} legIndex - engine.legIndex (0-based) at the moment the run ended
+   * @param {number} legsTotal - engine.legs.length for this journey
+   * @param {'VICTORY'|'GAME_OVER'} outcome
+   */
+  function buildRunRecord(stats, legIndex, legsTotal, outcome) {
+    if (outcome !== 'VICTORY' && outcome !== 'GAME_OVER') {
+      // Fail fast: an unrecognized outcome means a caller is wiring this up
+      // wrong, not a state worth silently recording.
+      throw new Error(`buildRunRecord: unknown outcome "${outcome}"`);
+    }
+    // A defeated run's "leg finished on" is whichever leg was in progress
+    // when the player fell; a victorious run finished every leg.
+    const legReached = outcome === 'VICTORY' ? legsTotal : Math.min(legIndex + 1, legsTotal);
+    return {
+      outcome,
+      score: stats.score,
+      correct: stats.correct,
+      wrong: stats.wrong,
+      bestStreak: stats.bestStreak,
+      legReached,
+      legsTotal
+    };
+  }
+
+  /**
+   * True if `candidate` beats `current` (or there is no current best yet).
+   * Pure comparator — "best" is defined purely by score, matching how the
+   * game already surfaces score as the headline stat everywhere else.
+   * @param {Object|null|undefined} candidate - a buildRunRecord() result
+   * @param {Object|null|undefined} current - the previously stored best, or none
+   */
+  function isNewBestRun(candidate, current) {
+    if (!candidate) return false;
+    if (!current) return true;
+    return candidate.score > current.score;
+  }
+
   class GameEngine {
     /**
      * One GameEngine now represents a single character group's own journey,
@@ -300,6 +344,7 @@
 
   return {
     GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints,
+    buildRunRecord, isNewBestRun,
     PLAYER_MAX_HALF_HEARTS, ENEMY_MAX_HEARTS,
     QUESTION_SECONDS, FAST_ANSWER_SECONDS, MAX_QUESTION_POINTS,
     STREAK_BONUS_PER_STEP, LEG_CLEAR_BONUS
