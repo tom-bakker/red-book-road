@@ -1,6 +1,10 @@
 # The Red Book Road
 
-A Lord of the Rings trivia crawl from the Shire to Mount Doom, playable as Frodo or Sam.
+A Lord of the Rings trivia crawl across Middle-earth during the War of the Ring, playable
+as one of four character groups, each walking its own road with its own legs, enemies, and
+questions: Frodo & Sam (Bag End to Mount Doom), Merry & Pippin (Amon Hen to the Scouring of
+the Shire), Aragorn, Legolas & Gimli (Amon Hen to the coronation), and Gandalf (his own
+captivity at Isengard to the Grey Havens).
 
 ## Project structure
 
@@ -14,19 +18,26 @@ red-book-road/
 ├── js/
 │   ├── game-engine.js     Sim layer: state machine, hearts, damage, leg/question flow.
 │   │                       Zero DOM references — unit tested independently.
-│   ├── data.js             Content: the questions, per-leg enemy/map/flavor metadata,
-│   │                       character metadata. Kept separate from code, per the
-│   │                       "data separate from logic" rule.
-│   ├── icons.js            Inline SVG builders for the wax-seal emblems and the two
-│   │                       character portraits.
-│   ├── map.js               Waypoint layout + the hand-inked route map SVG builder.
-│   └── app.js               Render/controller layer: DOM rendering, the question timer,
-│                             the exit-to-menu/continue flow, and PWA install wiring.
+│   ├── data.js             Content: window.LOTR_DATA.JOURNEYS, keyed by character group
+│   │                       (FrodoSam, MerryPippin, ThreeHunters, Gandalf). Each journey is
+│   │                       self-contained — its own questions, per-leg enemy/map/flavor
+│   │                       metadata, label, icon, and blurb — kept separate from code, per
+│   │                       the "data separate from logic" rule.
+│   ├── icons.js            Inline SVG builders for the wax-seal enemy emblems, the six
+│   │                       individual character portraits, and three composite group-crest
+│   │                       symbols (for groups of two or three characters).
+│   ├── map.js               The hand-inked route map SVG builder. Takes each journey's own
+│   │                       waypoints as a parameter rather than reading a single global
+│   │                       route, since every character group walks a different path.
+│   └── app.js               Render/controller layer: builds one GameEngine per character
+│                             group at boot, DOM rendering, the question timer, the
+│                             exit-to-menu/continue flow, and PWA install wiring.
 ├── icons/                  Generated PWA icons (see scripts/make_icons.py)
 ├── scripts/
 │   └── make_icons.py       Regenerates the icon PNGs (original art, no external assets)
 └── tests/
-    └── game-engine.test.js  node:test unit tests for the sim layer
+    ├── game-engine.test.js  node:test unit tests for the sim layer
+    └── smoke-test.js         jsdom-driven end-to-end smoke test across the real files
 ```
 
 Scripts are loaded as plain `<script>` tags (no ES modules) and each attaches
@@ -55,9 +66,21 @@ then open the printed `http://localhost:...` URL.
 node --test tests/game-engine.test.js
 ```
 
-14 cases covering the state machine (every transition, invalid-state
-fail-fasts), the half-heart/whole-heart damage math, the leg-grouping
-helper, and the question-pool-exhaustion edge case.
+22 cases covering the state machine (every transition, invalid-state
+fail-fasts, the constructor's characterKey requirement), the half-heart/
+whole-heart damage math, the leg-grouping helper, the scoring system (speed
+points, streak bonus, leg-clear bonus), and the question-pool-exhaustion
+edge case.
+
+There's also an end-to-end smoke test that boots the real files (game
+engine, data, icons, map, app) in a jsdom environment and drives the UI —
+character select, question answering, exit/resume, and "Start Anew" onto a
+different character group:
+
+```
+npm install jsdom   # one-time, if not already installed
+node tests/smoke-test.js
+```
 
 ## Installing as a PWA
 
