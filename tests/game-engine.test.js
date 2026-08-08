@@ -15,8 +15,8 @@ function makeRawQuestions() {
 }
 
 const META = {
-  A: { shortName: 'Leg A', enemy: { name: 'Foe A', icon: 'a' }, mapPoint: { x: 0, y: 0 } },
-  B: { shortName: 'Leg B', enemy: { name: 'Foe B', icon: 'b' }, mapPoint: { x: 1, y: 1 } }
+  A: { shortName: 'Leg A', enemy: { name: 'Foe A', icon: 'a' }, mapPoint: { x: 0, y: 0 }, flavor: 'Flavor text for A' },
+  B: { shortName: 'Leg B', enemy: { name: 'Foe B', icon: 'b' }, mapPoint: { x: 1, y: 1 }, flavor: 'Flavor text for B' }
 };
 
 function freshEngine() {
@@ -58,6 +58,22 @@ test('startGame moves CHAR_SELECT -> TRANSITION and loads leg 0', () => {
   assert.equal(evt.leg.name, 'A');
   assert.equal(evt.enemy.hearts, 3);
   assert.equal(engine.player.halfHearts, 6);
+});
+
+test('LEG_START event carries the leg\'s flavor text (regression: previously dropped, rendering as "undefined")', () => {
+  const engine = freshEngine();
+  const evt = engine.startGame('Frodo');
+  assert.equal(evt.leg.flavor, 'Flavor text for A');
+
+  const legBEvt = (() => {
+    engine.beginQuestionPhase();
+    for (let i = 0; i < 3; i++) {
+      const r = engine.answerQuestion('right');
+      if (r.type === 'CONTINUE') engine.continueAfterFeedback();
+    }
+    return engine.continueAfterLegCleared();
+  })();
+  assert.equal(legBEvt.leg.flavor, 'Flavor text for B');
 });
 
 test('startGame rejects an unknown character (fail fast)', () => {

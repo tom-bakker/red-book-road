@@ -106,6 +106,7 @@
         shortName: meta.shortName,
         enemy: meta.enemy,
         mapPoint: meta.mapPoint,
+        flavor: meta.flavor,
         questions: byLeg.get(legName)
       };
     });
@@ -165,7 +166,7 @@
       this.state = 'TRANSITION';
       return {
         type: 'LEG_START',
-        leg: { id: leg.id, name: leg.name, shortName: leg.shortName, mapPoint: leg.mapPoint, total: this.legs.length },
+        leg: { id: leg.id, name: leg.name, shortName: leg.shortName, mapPoint: leg.mapPoint, flavor: leg.flavor, total: this.legs.length },
         enemy: { ...this.enemy }
       };
     }
