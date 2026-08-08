@@ -10,12 +10,29 @@
 
 (function(){
 'use strict';
-const { RAW_QUESTIONS, LEG_META, CHAR_META } = window.LOTR_DATA;
+const { JOURNEYS } = window.LOTR_DATA;
 const { buildIconDefsSVG } = window.LOTR_ICONS;
 const { buildMapSVG } = window.LOTR_MAP;
 
-const engine = new LotrQuizEngine.GameEngine(LotrQuizEngine.buildLegs(RAW_QUESTIONS, LEG_META));
+// One GameEngine per character group, built once at boot — each group walks
+// its own road (own legs/enemies/questions/map), not a shared journey. Built
+// upfront (cheap, static data) rather than lazily so "Start Anew" on a
+// different card never has to worry about first-time construction cost.
+const engines = {};
+Object.keys(JOURNEYS).forEach(key => {
+  const journey = JOURNEYS[key];
+  engines[key] = new LotrQuizEngine.GameEngine(LotrQuizEngine.buildLegs(journey.questions, journey.legMeta), key);
+});
+// The journey currently being played; null until a character card is chosen.
+// (Only one journey is ever "live" at a time — picking a different character
+// abandons whichever one was in progress, same as the old single-engine reset.)
+let engine = null;
 const heartsDisplay = LotrQuizEngine.heartsDisplay;
+
+/** Waypoints for the active engine's own route, in the shape map.js expects. */
+function waypointsForEngine(eng){
+  return eng.legs.map((leg, i) => ({ idx: i, name: leg.name, short: leg.shortName, x: leg.mapPoint.x, y: leg.mapPoint.y }));
+}
 
 const app = document.getElementById('app');
 // Shared with the engine's speed-scoring math so the visible countdown and
@@ -75,7 +92,7 @@ function cancelTimersAndAnims(){
    when a journey is already underway) ---------- */
 function renderMainMenu(){
   cancelTimersAndAnims();
-  const inProgress = RESUMABLE_STATES.has(engine.state);
+  const inProgress = engine !== null && RESUMABLE_STATES.has(engine.state);
 
   app.innerHTML = '';
   app.appendChild(el(`
@@ -83,21 +100,21 @@ function renderMainMenu(){
       <div class="title-block">
         <p class="eyebrow">A trivia crawl across Middle-earth</p>
         <h1>The Red Book Road</h1>
-        <p class="subtitle">Nine legs of the journey to Mount Doom. Answer true, or pay in hearts.</p>
+        <p class="subtitle">Four roads through the War of the Ring. Answer true, or pay in hearts.</p>
       </div>
       <div id="install-slot"></div>
       <div class="rule"></div>
       ${inProgress ? `
         <div class="continue-card">
           <p class="eyebrow">Journey in progress</p>
-          <h3>${CHAR_META[engine.character].label} — ${currentLegInfo ? currentLegInfo.leg.shortName : ''}</h3>
+          <h3>${JOURNEYS[engine.character].label} — ${currentLegInfo ? currentLegInfo.leg.shortName : ''}</h3>
           <p>${heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s=>s!=='empty').length} of 3 hearts remain · leg ${currentLegInfo ? currentLegInfo.leg.id : '?'} of ${engine.legs.length}</p>
           <button class="btn btn-forest" id="continue-journey-btn">Continue Journey →</button>
         </div>
         <p class="menu-divider-copy">Or leave it behind and begin again:</p>
       ` : `<p style="text-align:center;color:var(--ink-soft);margin:0 0 4px;">Choose who carries the tale:</p>`}
       <div class="char-grid">
-        ${Object.entries(CHAR_META).map(([key, c]) => `
+        ${Object.entries(JOURNEYS).map(([key, c]) => `
           <button class="char-card" data-char="${key}" tabindex="0">
             <span class="emblem"><svg viewBox="0 0 200 200" style="width:50%;height:50%"><use href="#${c.icon}"></use></svg></span>
             <p>
@@ -108,11 +125,11 @@ function renderMainMenu(){
           </button>
         `).join('')}
       </div>
-      <p class="footer-note">3 hearts to protect · half a heart lost per wrong answer or a slow answer · nine foes stand on the road ahead</p>
+      <p class="footer-note">3 hearts to protect · half a heart lost per wrong answer or a slow answer · every leg of every road holds a foe</p>
       <p class="credit-note">Trivia content draws on lore from <a href="https://tolkiengateway.net/" target="_blank" rel="noopener noreferrer">Tolkien Gateway</a>.</p>
     </div>
-    
-    
+
+
   `));
 
   renderInstallSlot();
@@ -128,15 +145,22 @@ function renderMainMenu(){
   });
 }
 
-function beginNewGame(character){
+function beginNewGame(characterKey){
+  // Abandon whichever journey was mid-run, if it's a different one than the
+  // one just chosen (picking the same card again after a game over/victory
+  // falls through to the reset below instead).
+  if (engine && engine !== engines[characterKey] && engine.state !== 'CHAR_SELECT'){
+    engine.reset();
+  }
+  engine = engines[characterKey];
   if (engine.state !== 'CHAR_SELECT'){
     engine.reset();
-    currentLegInfo = null;
-    previousMapPoint = null;
-    currentQuestionView = null;
-    lastAnswerResult = null;
   }
-  const evt = engine.startGame(character);
+  currentLegInfo = null;
+  previousMapPoint = null;
+  currentQuestionView = null;
+  lastAnswerResult = null;
+  const evt = engine.startGame();
   goToLegStart(evt);
 }
 
@@ -204,8 +228,9 @@ function renderTransition(){
   const mapWrap = app.querySelector('#map-wrap');
   const continueBtn = app.querySelector('#continue-btn');
 
+  const waypoints = waypointsForEngine(engine);
   function paint(mx, my, showMarker){
-    mapWrap.innerHTML = buildMapSVG({ upToIndex: leg.id - 1, previousMapPoint, markerX: mx, markerY: my, showMarker });
+    mapWrap.innerHTML = buildMapSVG({ waypoints, upToIndex: leg.id - 1, previousMapPoint, markerX: mx, markerY: my, showMarker });
   }
 
   if (reduceMotion || !previousMapPoint){
@@ -258,9 +283,9 @@ function renderQuestion(){
       </div>
       <div class="combat-row">
         <div class="combatant player" id="player-panel">
-          ${seal(CHAR_META[engine.character].icon)}
+          ${seal(JOURNEYS[engine.character].icon)}
           <div>
-            <div class="name">${CHAR_META[engine.character].label}</div>
+            <div class="name">${JOURNEYS[engine.character].label}</div>
             ${heartsRow(v.player.halfHearts, v.player.maxHalfHearts, 'ember')}
           </div>
         </div>
@@ -426,7 +451,7 @@ function renderGameOver(stats){
     <div class="stage end-screen">
       <div class="big-seal">${seal('emblem-nazgul','enemy')}</div>
       <h1>The Road Ends Here</h1>
-      <p class="subtitle">${CHAR_META[engine.character].label} falls, and the tale goes untold — for now.</p>
+      <p class="subtitle">${JOURNEYS[engine.character].label} falls, and the tale goes untold — for now.</p>
       <p class="final-score">Final Score: <strong>${stats.score}</strong></p>
       <div class="stat-row">
         <div class="stat"><span class="n">${engine.stats.legsCleared}</span><span class="l">of ${engine.legs.length} legs cleared</span></div>
@@ -446,9 +471,9 @@ function renderVictory(stats){
   app.innerHTML = '';
   app.appendChild(el(`
     <div class="stage end-screen">
-      <div class="big-seal">${seal(CHAR_META[engine.character].icon)}</div>
+      <div class="big-seal">${seal(JOURNEYS[engine.character].icon)}</div>
       <h1>The Ring is Unmade</h1>
-      <p class="subtitle">${CHAR_META[engine.character].label} sees it through, from Bag End to the fires of Orodruin.</p>
+      <p class="subtitle">${JOURNEYS[engine.character].label} sees the tale through to its end.</p>
       <p class="final-score">Final Score: <strong>${stats.score}</strong></p>
       <div class="stat-row">
         <div class="stat"><span class="n">${stats.legsCleared}</span><span class="l">legs completed</span></div>

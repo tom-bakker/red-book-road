@@ -21,7 +21,7 @@ const META = {
 
 function freshEngine() {
   const legs = buildLegs(makeRawQuestions(), META);
-  return new GameEngine(legs);
+  return new GameEngine(legs, 'TestChar');
 }
 
 test('shuffle preserves the multiset of elements', () => {
@@ -52,7 +52,7 @@ test('heartsDisplay renders full/half/empty correctly', () => {
 
 test('startGame moves CHAR_SELECT -> TRANSITION and loads leg 0', () => {
   const engine = freshEngine();
-  const evt = engine.startGame('Frodo');
+  const evt = engine.startGame();
   assert.equal(engine.state, 'TRANSITION');
   assert.equal(evt.type, 'LEG_START');
   assert.equal(evt.leg.name, 'A');
@@ -62,7 +62,7 @@ test('startGame moves CHAR_SELECT -> TRANSITION and loads leg 0', () => {
 
 test('LEG_START event carries the leg\'s flavor text (regression: previously dropped, rendering as "undefined")', () => {
   const engine = freshEngine();
-  const evt = engine.startGame('Frodo');
+  const evt = engine.startGame();
   assert.equal(evt.leg.flavor, 'Flavor text for A');
 
   const legBEvt = (() => {
@@ -76,9 +76,15 @@ test('LEG_START event carries the leg\'s flavor text (regression: previously dro
   assert.equal(legBEvt.leg.flavor, 'Flavor text for B');
 });
 
-test('startGame rejects an unknown character (fail fast)', () => {
+test('constructor rejects a missing characterKey (fail fast)', () => {
+  const legs = buildLegs(makeRawQuestions(), META);
+  assert.throws(() => new GameEngine(legs), /characterKey/);
+});
+
+test('constructor stamps engine.character from the given characterKey', () => {
   const engine = freshEngine();
-  assert.throws(() => engine.startGame('Gollum'), /Unknown character/);
+  assert.equal(engine.character, 'TestChar');
+  assert.equal(engine.characterKey, 'TestChar');
 });
 
 test('calling answerQuestion outside QUESTION state throws', () => {
@@ -88,7 +94,7 @@ test('calling answerQuestion outside QUESTION state throws', () => {
 
 test('correct answer damages the enemy by exactly one heart and does not touch the player', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   const before = engine.enemy.hearts;
   const result = engine.answerQuestion('right');
@@ -100,7 +106,7 @@ test('correct answer damages the enemy by exactly one heart and does not touch t
 
 test('wrong answer damages the player by exactly half a heart and does not touch the enemy', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   const result = engine.answerQuestion('wrong1');
   assert.equal(result.correct, false);
@@ -111,7 +117,7 @@ test('wrong answer damages the player by exactly half a heart and does not touch
 
 test('enemy defeat (3 correct answers) triggers LEG_CLEARED and increments legsCleared', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   engine.answerQuestion('right'); // 3 -> 2
   engine.continueAfterFeedback();
@@ -125,7 +131,7 @@ test('enemy defeat (3 correct answers) triggers LEG_CLEARED and increments legsC
 
 test('player defeat (6 wrong answers) triggers GAME_OVER regardless of enemy health', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   let result;
   for (let i = 0; i < 6; i++) {
@@ -142,7 +148,7 @@ test('player defeat (6 wrong answers) triggers GAME_OVER regardless of enemy hea
 
 test('damage never goes negative', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   // Drive enemy to 0 then verify a further correct answer this leg is moot
   // (leg ends immediately on defeat, so we assert via the result directly).
@@ -157,7 +163,7 @@ test('damage never goes negative', () => {
 
 test('clearing the final leg triggers VICTORY', () => {
   const engine = freshEngine(); // legs A, B
-  engine.startGame('Sam');
+  engine.startGame();
   // Leg A
   engine.beginQuestionPhase();
   for (let i = 0; i < 3; i++) {
@@ -187,7 +193,7 @@ test('a null selection (used for question timeout) counts as a wrong answer', ()
   // Locking this in explicitly since no option's text can ever equal null,
   // so it always falls through to the "incorrect" branch.
   const engine = freshEngine();
-  engine.startGame('Frodo');
+  engine.startGame();
   engine.beginQuestionPhase();
   const result = engine.answerQuestion(null);
   assert.equal(result.correct, false);
@@ -197,7 +203,7 @@ test('a null selection (used for question timeout) counts as a wrong answer', ()
 
 test('getCurrentQuestionView reports legNum/legTotal (regression: previously omitted, rendering as "undefined")', () => {
   const engine = freshEngine(); // legs A, B
-  engine.startGame('Sam');
+  engine.startGame();
   const view = engine.beginQuestionPhase();
   assert.equal(view.legNum, 1);
   assert.equal(view.legTotal, 2);
@@ -216,7 +222,7 @@ test('speedPoints scales from full marks within the fast window down to zero at 
 
 test('correct answers earn speed + streak bonus points that accumulate into stats.score', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
 
   const r1 = engine.answerQuestion('right', 500); // fast, first correct answer of the streak
@@ -238,7 +244,7 @@ test('correct answers earn speed + streak bonus points that accumulate into stat
 
 test('slower correct answers earn fewer points, and a wrong answer resets the streak with no points', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
 
   const slow = engine.answerQuestion('right', 15000); // used the entire clock
@@ -258,7 +264,7 @@ test('slower correct answers earn fewer points, and a wrong answer resets the st
 
 test('clearing a leg awards a flat leg-clear bonus on top of the final hit\'s own points', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   engine.answerQuestion('right', 0); // 3 -> 2, streak 1: 100 pts
   engine.continueAfterFeedback();
@@ -275,7 +281,7 @@ test('clearing a leg awards a flat leg-clear bonus on top of the final hit\'s ow
 
 test('GAME_OVER and VICTORY results report the final score via stats', () => {
   const engine = freshEngine();
-  engine.startGame('Sam');
+  engine.startGame();
   engine.beginQuestionPhase();
   let result;
   for (let i = 0; i < 6; i++) {
@@ -294,8 +300,8 @@ test('question pool reshuffles if exhausted before the enemy is defeated', () =>
     [{ leg: 'X', difficulty: 'Easy', name: 'only', answer: 'right', options: ['right', 'w'] }],
     { X: { shortName: 'X', enemy: { name: 'Foe', icon: 'x' }, mapPoint: { x: 0, y: 0 } } }
   );
-  const engine = new GameEngine(legs);
-  engine.startGame('Frodo');
+  const engine = new GameEngine(legs, 'TestChar');
+  engine.startGame();
   engine.beginQuestionPhase();
   for (let i = 0; i < 3; i++) {
     const r = engine.answerQuestion('right');

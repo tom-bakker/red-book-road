@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v2'; // bumped: scoring system, leg-name fix, new enemies/emblems
+const CACHE_NAME = 'red-book-road-v3'; // bumped: four character-group journeys, new maps/icons/questions
 const PRECACHE_ASSETS = [
   './',
   './index.html',

@@ -1,30 +1,28 @@
 // ============================================================================
-// map.js — The original hand-inked route map: waypoint layout, decorative
-// terrain (coastline, mountain ranges, forests, the Anduin, a compass rose),
-// and the SVG builder used by the transition screen. Depends on data.js
-// (LEG_META) being loaded first.
+// map.js — The original hand-inked route map: decorative terrain (coastline,
+// mountain ranges, forests, the Anduin, a compass rose) and the SVG builder
+// used by the transition screen.
 //
-// Route shape: this traces Frodo & Sam's own road from the Shire to Mount
-// Doom (not the composite route of the whole Fellowship) — Rivendell, south
-// along the Misty Mountains to Moria, Lothlórien, and down to Amon Hen where
-// the Fellowship breaks. From there the waypoints deliberately bow west into
+// Each character journey supplies its own waypoints (see data.js JOURNEYS ->
+// legMeta -> mapPoint); buildMapSVG takes them as an explicit parameter
+// rather than reading a single global route, since every journey now walks
+// a different path across the same shared map background.
+//
+// Route shape (Frodo & Sam, for reference): traces their own road from the
+// Shire to Mount Doom (not the composite route of the whole Fellowship) —
+// Rivendell, south along the Misty Mountains to Moria, Lothlórien, and down
+// to Amon Hen where the Fellowship breaks, then a deliberate bow west into
 // Rohan before bending back east through the Dead Marshes/Ithilien toward
-// Mordor: an intentional in-game detour (leg 6), not a claim that Frodo and
-// Sam visited Edoras in the books. Because route segments are just drawn
-// leg-to-leg in order (see routeSegs below), placing the Rohan waypoint off
-// the direct Amon Hen -> Dead Marshes line is all that's needed to render it
-// as a visible loop — no special-cased "detour" drawing logic required.
+// Mordor: an intentional in-game detour, not a claim that Frodo and Sam
+// visited Edoras in the books. Because route segments are just drawn
+// waypoint-to-waypoint in order (see routeSegs below), placing a waypoint
+// off the direct line between its neighbors is all that's needed to render
+// a visible loop — no special-cased "detour" drawing logic required.
 // ============================================================================
 'use strict';
 
 (function(){
 'use strict';
-const { LEG_META } = window.LOTR_DATA;
-
-const LEG_ORDER = Object.keys(LEG_META); // insertion order matches RAW_QUESTIONS order
-const WAYPOINTS = LEG_ORDER.map((name, i) => ({
-  idx: i, name, short: LEG_META[name].shortName, x: LEG_META[name].mapPoint.x, y: LEG_META[name].mapPoint.y
-}));
 
 function zigzagPath(points){
   return points.map((p,i)=> (i===0?'M':'L') + p[0] + ' ' + p[1]).join(' ');
@@ -66,8 +64,9 @@ function regionLabel(x, y, text, rot){
   return `<text x="${x}" y="${y}" text-anchor="middle" class="map-region-label" transform="rotate(${rot||0} ${x} ${y})">${text}</text>`;
 }
 
-function buildMapSVG({ upToIndex, previousMapPoint, markerX, markerY, showMarker }){
+function buildMapSVG({ waypoints, upToIndex, previousMapPoint, markerX, markerY, showMarker }){
   const w = 960, h = 560;
+  const WAYPOINTS = waypoints;
 
   // The Sea of Belegaer, west of Eriador — a soft coastline near the Shire
   // rather than empty parchment, so the west edge of the map reads as a
@@ -143,5 +142,5 @@ function buildMapSVG({ upToIndex, previousMapPoint, markerX, markerY, showMarker
     ${marker}
   </svg>`;
 }
-window.LOTR_MAP = { WAYPOINTS, buildMapSVG };
+window.LOTR_MAP = { buildMapSVG };
 })();

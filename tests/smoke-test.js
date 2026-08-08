@@ -39,13 +39,13 @@ async function main(){
   const { window } = dom;
   const doc = window.document;
 
-  // 1) Main menu renders with both characters, no continue card yet.
+  // 1) Main menu renders with all four character groups, no continue card yet.
   const chars = qa(doc, '[data-char]');
   console.log('character cards:', chars.length);
-  if (chars.length !== 2) throw new Error('Expected 2 character cards');
+  if (chars.length !== 4) throw new Error('Expected 4 character cards');
   if (q(doc, '.continue-card')) throw new Error('Should not show a continue card before any game starts');
 
-  click(window, chars[0]); // Frodo
+  click(window, chars[0]); // Frodo & Sam (JOURNEYS insertion order puts this first)
   await new Promise(r => setTimeout(r, 30));
 
   // 2) Transition screen for leg 1, with an Exit to Menu button.
@@ -132,18 +132,19 @@ async function main(){
   }
 
   // 7) "Start Anew" from the menu (with confirm) should reset progress and
-  //    let a different character be chosen.
+  //    let a different character group be chosen — proving each group has
+  //    its own independent engine/journey, not a shared one.
   window.confirm = () => true;
   const exitAgain = q(doc, '#exit-btn');
   if (exitAgain){ click(window, exitAgain); await new Promise(r => setTimeout(r, 30)); }
-  const samCard = qa(doc, '[data-char]').find(b => b.dataset.char === 'Sam');
-  click(window, samCard);
+  const merryPippinCard = qa(doc, '[data-char]').find(b => b.dataset.char === 'MerryPippin');
+  click(window, merryPippinCard);
   await new Promise(r => setTimeout(r, 30));
 
   const legHeadingAfterRestart = q(doc, '.leg-heading h2');
   console.log('leg after Start Anew:', legHeadingAfterRestart && legHeadingAfterRestart.textContent);
-  if (!legHeadingAfterRestart || !legHeadingAfterRestart.textContent.includes('Shire')) {
-    throw new Error('Start Anew should begin back at leg 1 (the Shire)');
+  if (!legHeadingAfterRestart || !legHeadingAfterRestart.textContent.includes('Amon Hen')) {
+    throw new Error('Start Anew onto Merry & Pippin should begin at their own leg 1 (Amon Hen), not the Shire');
   }
 
   console.log('MULTI-FILE SMOKE TEST PASSED');

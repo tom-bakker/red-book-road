@@ -127,6 +127,42 @@ function buildIconDefsSVG(){
       </g>
     </symbol>
 
+    <symbol id="emblem-wormtongue" viewBox="0 0 100 100">
+      <g ${strokeAttrs}>
+        <path d="M22 30 Q40 20 50 34 Q60 48 40 54 Q20 60 32 74 Q42 85 60 78"/>
+      </g>
+      <path d="M58 76 L70 72 L64 84 Z" fill="currentColor"/>
+      <circle cx="24" cy="28" r="3.2" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="emblem-deadking" viewBox="0 0 100 100">
+      <g ${strokeAttrs}>
+        <path d="M30 55 Q30 35 50 35 Q70 35 70 55 Q70 68 62 72 L62 82 L38 82 L38 72 Q30 68 30 55 Z"/>
+        <path d="M40 82 L40 90 M60 82 L60 90"/>
+      </g>
+      <circle cx="41" cy="52" r="4" fill="currentColor"/>
+      <circle cx="59" cy="52" r="4" fill="currentColor"/>
+      <path d="M20 34 L30 20 L38 34 L50 18 L62 34 L70 20 L80 34" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+    </symbol>
+
+    <symbol id="emblem-corsairs" viewBox="0 0 100 100">
+      <g ${strokeAttrs}>
+        <path d="M16 68 Q50 82 84 68 L76 80 Q50 90 24 80 Z"/>
+        <line x1="50" y1="68" x2="50" y2="18"/>
+        <path d="M50 22 L78 40 L50 46 Z"/>
+      </g>
+      <circle cx="50" cy="32" r="5" fill="currentColor"/>
+      <path d="M44 34 L56 34 M46 38 L54 38" stroke="currentColor" stroke-width="2.4"/>
+    </symbol>
+
+    <symbol id="emblem-mouthofsauron" viewBox="0 0 100 100">
+      <g ${strokeAttrs}>
+        <path d="M28 20 Q50 8 72 20 L76 55 Q50 72 24 55 Z"/>
+      </g>
+      <path d="M30 58 Q50 78 70 58 Q50 66 30 58 Z" fill="currentColor"/>
+      <path d="M34 58 L38 66 M42 61 L44 69 M50 62 L50 70 M58 61 L56 69 M66 58 L62 66" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+
     <symbol id="portrait-frodo" viewBox="0 0 100 100">
       <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
         <path d="M36 60 Q50 55 64 60 L71 93 L29 93 Z" stroke-width="5"/>
@@ -157,6 +193,104 @@ function buildIconDefsSVG(){
       <path d="M71 41 Q77 39 75.5 46 Q72 48.5 68.5 45 Z" fill="currentColor"/>
       <path d="M27 33 Q30 20 37 25 Q41 16 50 23 Q59 16 63 25 Q70 20 73 33 Q61 26 50 27.5 Q39 26 27 33 Z" fill="currentColor"/>
       <path d="M39 60 L61 60 L50 71 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="portrait-merry" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M35 60 Q50 55 65 60 L72 93 L28 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="40" rx="18" ry="21" stroke-width="4"/>
+        <path d="M41 41 Q44 38.5 47 41" stroke-width="2.4"/>
+        <path d="M53 41 Q56 38.5 59 41" stroke-width="2.4"/>
+        <path d="M46 55 Q50 58 54 55" stroke-width="2.2"/>
+        <path d="M40 68 Q50 80 46 90" stroke-width="3.4"/>
+      </g>
+      <path d="M32 40 Q26 38 27.5 45 Q31 47.5 34 44 Z" fill="currentColor"/>
+      <path d="M68 40 Q74 38 72.5 45 Q69 47.5 66 44 Z" fill="currentColor"/>
+      <path d="M32 30 Q38 18 50 18 Q62 18 68 30 Q58 24 50 25 Q42 24 32 30 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="portrait-pippin" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M36 60 Q50 55 64 60 L70 93 L30 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="39" rx="17.5" ry="20.5" stroke-width="4"/>
+        <path d="M41 40 Q44 37.5 47 40" stroke-width="2.4"/>
+        <path d="M53 40 Q56 37.5 59 40" stroke-width="2.4"/>
+        <path d="M46 54 Q50 57 54 54" stroke-width="2.2"/>
+      </g>
+      <path d="M32.5 39 Q26.5 37 28 44 Q31.5 46.5 34.5 43 Z" fill="currentColor"/>
+      <path d="M67.5 39 Q73.5 37 72 44 Q68.5 46.5 65.5 43 Z" fill="currentColor"/>
+      <path d="M33 29 Q38 17 50 17 Q62 17 67 29 Q57 23 50 24 Q43 23 33 29 Z" fill="currentColor"/>
+      <circle cx="50" cy="72" r="7" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M50 65 L50 79 M43 72 L57 72" stroke="currentColor" stroke-width="2.2"/>
+    </symbol>
+
+    <symbol id="portrait-aragorn" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M33 62 Q50 56 67 62 L75 93 L25 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="41" rx="18.5" ry="22" stroke-width="4"/>
+        <path d="M40 42 Q43 39.5 46 42" stroke-width="2.4"/>
+        <path d="M54 42 Q57 39.5 60 42" stroke-width="2.4"/>
+        <path d="M45 57 Q50 60 55 57" stroke-width="2.4"/>
+        <path d="M36 52 Q40 56 38 60 M64 52 Q60 56 62 60" stroke-width="1.8" opacity=".6"/>
+      </g>
+      <path d="M31 41 Q25 39 26.5 46 Q30 48.5 33 45 Z" fill="currentColor"/>
+      <path d="M69 41 Q75 39 73.5 46 Q70 48.5 67 45 Z" fill="currentColor"/>
+      <path d="M30 32 Q34 19 50 19 Q66 19 70 32 Q59 25 50 26 Q41 25 30 32 Z" fill="currentColor"/>
+      <path d="M50 68 L44 76 L50 74 L56 76 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="portrait-legolas" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M35 60 Q50 55 65 60 L72 93 L28 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="40" rx="17" ry="21" stroke-width="4"/>
+        <path d="M41 41 Q44 38.5 47 41" stroke-width="2.4"/>
+        <path d="M53 41 Q56 38.5 59 41" stroke-width="2.4"/>
+        <path d="M46 55 Q50 57.5 54 55" stroke-width="2.2"/>
+      </g>
+      <path d="M33 38 L23 30 L30 43 Z" fill="currentColor"/>
+      <path d="M67 38 L77 30 L70 43 Z" fill="currentColor"/>
+      <path d="M33 26 Q38 16 50 16 Q62 16 67 26 L67 33 Q58 22 50 22 Q42 22 33 33 Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="portrait-gimli" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 66 Q50 60 68 66 L76 93 L24 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="42" rx="18" ry="19" stroke-width="4"/>
+        <path d="M40 40 Q43 37.5 46 40" stroke-width="2.4"/>
+        <path d="M54 40 Q57 37.5 60 40" stroke-width="2.4"/>
+      </g>
+      <path d="M28 46 Q26 70 38 88 Q50 96 62 88 Q74 70 72 46 Q64 62 50 60 Q36 62 28 46 Z" fill="currentColor"/>
+      <path d="M30 34 Q34 20 50 19 Q66 20 70 34 L70 40 Q60 26 50 26 Q40 26 30 40 Z" fill="currentColor" opacity=".9"/>
+      <path d="M40 20 L44 12 M50 18 L50 10 M60 20 L56 12" stroke="currentColor" stroke-width="3" opacity=".85"/>
+    </symbol>
+
+    <symbol id="portrait-gandalf" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 66 Q50 60 70 66 L78 93 L22 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="44" rx="16" ry="17" stroke-width="4"/>
+        <path d="M40 41 Q43 38.5 46 41" stroke-width="2.4"/>
+        <path d="M54 41 Q57 38.5 60 41" stroke-width="2.4"/>
+        <path d="M35 35 Q40 31 45 34 M55 34 Q60 31 65 35" stroke-width="2.6"/>
+      </g>
+      <path d="M26 50 Q24 74 36 92 Q50 100 64 92 Q76 74 74 50 Q64 68 50 66 Q36 68 26 50 Z" fill="currentColor"/>
+      <path d="M50 10 L26 46 Q50 36 74 46 Z" fill="currentColor"/>
+      <path d="M50 10 Q46 22 50 30" stroke="currentColor" stroke-width="2" fill="none" opacity=".5"/>
+    </symbol>
+
+    <symbol id="portrait-frodosam" viewBox="0 0 100 100">
+      <use href="#portrait-sam" transform="translate(36 18) scale(0.58)"/>
+      <use href="#portrait-frodo" transform="translate(2 22) scale(0.6)"/>
+    </symbol>
+
+    <symbol id="portrait-merrypippin" viewBox="0 0 100 100">
+      <use href="#portrait-pippin" transform="translate(36 18) scale(0.58)"/>
+      <use href="#portrait-merry" transform="translate(2 22) scale(0.6)"/>
+    </symbol>
+
+    <symbol id="portrait-threehunters" viewBox="0 0 100 100">
+      <use href="#portrait-legolas" transform="translate(0 26) scale(0.48)"/>
+      <use href="#portrait-gimli" transform="translate(52 26) scale(0.48)"/>
+      <use href="#portrait-aragorn" transform="translate(22 6) scale(0.56)"/>
     </symbol>
   </defs>
   </svg>`;

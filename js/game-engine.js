@@ -113,18 +113,31 @@
   }
 
   class GameEngine {
-    /** @param {Array} legs - output of buildLegs() */
-    constructor(legs) {
+    /**
+     * One GameEngine now represents a single character group's own journey,
+     * rather than a single shared journey selectable by character name — each
+     * of the four groups (Frodo & Sam, Merry & Pippin, Aragorn/Legolas/Gimli,
+     * Gandalf) gets its own engine instance built from its own legs.
+     * @param {Array} legs - output of buildLegs() for this journey
+     * @param {string} characterKey - the JOURNEYS key this engine plays as (e.g. "FrodoSam")
+     */
+    constructor(legs, characterKey) {
       if (!Array.isArray(legs) || legs.length === 0) {
         throw new Error('GameEngine requires at least one leg');
       }
+      if (!characterKey) {
+        // Fail fast: an engine with no identity can't be told apart in the UI
+        // or in stats, so silently defaulting would hide a wiring bug upstream.
+        throw new Error('GameEngine requires a characterKey');
+      }
       this.legs = legs;
+      this.characterKey = characterKey;
       this.reset();
     }
 
     reset() {
       this.state = 'CHAR_SELECT';
-      this.character = null;
+      this.character = this.characterKey;
       this.legIndex = -1;
       this.queue = [];
       this.currentQuestion = null;
@@ -140,13 +153,8 @@
     }
 
     /** CHAR_SELECT -> TRANSITION (leg 0 queued up) */
-    startGame(character) {
+    startGame() {
       this._assertState('CHAR_SELECT', 'start game');
-      if (character !== 'Frodo' && character !== 'Sam') {
-        // Ambiguous/unsupported input: fail fast rather than silently defaulting.
-        throw new Error(`Unknown character "${character}"`);
-      }
-      this.character = character;
       this.player.halfHearts = this.player.maxHalfHearts;
       this.legIndex = -1;
       this.stats = { correct: 0, wrong: 0, legsCleared: 0, score: 0, streak: 0, bestStreak: 0 };
