@@ -10,15 +10,25 @@
 'use strict';
 function line(x1,y1,x2,y2,extra){ return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${extra||''}/>`; }
 
-function spiderLegs(){
-  const cx=50, cy=52, r1=20, r2=42;
-  const angles=[-70,-40,-12,12,40,70,110,150]; // 8 legs, front/back splayed
-  let s='';
-  for(const a of angles){
-    const rad = a*Math.PI/180;
-    const x1 = cx + r1*Math.sin(rad), y1 = cy - r1*Math.cos(rad)*0.6 + 6;
-    const x2 = cx + r2*Math.sin(rad), y2 = cy - r2*Math.cos(rad)*0.5 + 10;
-    s += line(x1.toFixed(1), y1.toFixed(1), x2.toFixed(1), y2.toFixed(1));
+function ringOfDots(cx, cy, r, n, dotR){
+  // n small filled dots evenly spaced on a circle of radius r — used for
+  // "the Nine" emblem, a ring of wraiths encircling the One Ring.
+  let s = '';
+  for(let i=0;i<n;i++){
+    const ang = (i/n)*Math.PI*2 - Math.PI/2;
+    const x = cx + r*Math.cos(ang), y = cy + r*Math.sin(ang);
+    s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dotR}" fill="currentColor" stroke="none"/>`;
+  }
+  return s;
+}
+function radialTicks(cx, cy, rInner, rOuter, n){
+  // n short radiating lines between two radii — used as a flame corona.
+  let s = '';
+  for(let i=0;i<n;i++){
+    const ang = (i/n)*Math.PI*2;
+    const x1 = (cx + rInner*Math.cos(ang)).toFixed(1), y1 = (cy + rInner*Math.sin(ang)).toFixed(1);
+    const x2 = (cx + rOuter*Math.cos(ang)).toFixed(1), y2 = (cy + rOuter*Math.sin(ang)).toFixed(1);
+    s += line(x1, y1, x2, y2, 'stroke-width="3"');
   }
   return s;
 }
@@ -54,16 +64,6 @@ function buildIconDefsSVG(){
       <stop offset="50%" stop-color="#a97a2f"/><stop offset="50%" stop-color="transparent"/>
     </linearGradient>
 
-    <symbol id="emblem-willow" viewBox="0 0 100 100">
-      <g ${strokeAttrs}>
-        ${line(50,92,50,55,'stroke-width="8"')}
-        <path d="M50 55 C18 55 12 24 34 13 C44 3 56 3 66 13 C88 24 82 55 50 55 Z"/>
-        <path d="M40 46 Q50 40 60 46"/>
-      </g>
-      <circle cx="40" cy="34" r="3.4" fill="currentColor"/>
-      <circle cx="60" cy="34" r="3.4" fill="currentColor"/>
-    </symbol>
-
     <symbol id="emblem-witchking" viewBox="0 0 100 100">
       <g ${strokeAttrs}>
         <path d="M22 34 L34 12 L44 28 L50 8 L56 28 L66 12 L78 34"/>
@@ -77,6 +77,13 @@ function buildIconDefsSVG(){
         <path d="M50 8 C22 8 16 55 26 92 L74 92 C84 55 78 8 50 8 Z"/>
         ${line(30,38,70,38)}
       </g>
+    </symbol>
+
+    <symbol id="emblem-ninewraiths" viewBox="0 0 100 100">
+      <g ${strokeAttrs}>
+        <circle cx="50" cy="50" r="16"/>
+      </g>
+      ${ringOfDots(50,50,36,9,3.4)}
     </symbol>
 
     <symbol id="emblem-balrog" viewBox="0 0 100 100">
@@ -100,31 +107,23 @@ function buildIconDefsSVG(){
       </g>
     </symbol>
 
-    <symbol id="emblem-mumak" viewBox="0 0 100 100">
+    <symbol id="emblem-gollum" viewBox="0 0 100 100">
       <g ${strokeAttrs}>
-        <path d="M18 72 C18 38 34 16 50 16 C66 16 82 38 82 72"/>
-        <path d="M30 72 C18 88 6 82 12 64"/>
-        <path d="M70 72 C82 88 94 82 88 64"/>
+        <ellipse cx="33" cy="36" rx="11" ry="7.5"/>
+        <ellipse cx="67" cy="36" rx="11" ry="7.5"/>
+        <circle cx="50" cy="70" r="14"/>
+        <path d="M39 64 Q33 76 41 87"/>
+        <path d="M61 64 Q67 76 59 87"/>
       </g>
-      <circle cx="39" cy="44" r="3.4" fill="currentColor"/>
-      <circle cx="61" cy="44" r="3.4" fill="currentColor"/>
+      <circle cx="33" cy="36" r="3" fill="currentColor"/>
+      <circle cx="67" cy="36" r="3" fill="currentColor"/>
     </symbol>
 
-    <symbol id="emblem-siege" viewBox="0 0 100 100">
-      <g ${strokeAttrs} stroke-width="5">
-        <rect x="27" y="40" width="46" height="50"/>
-        <rect x="27" y="26" width="11" height="14"/>
-        <rect x="44.5" y="26" width="11" height="14"/>
-        <rect x="62" y="26" width="11" height="14"/>
-        <path d="M78 34 C86 28 86 18 80 10 C84 22 76 24 78 34 Z" fill="currentColor" stroke="none"/>
-      </g>
-    </symbol>
-
-    <symbol id="emblem-shelob" viewBox="0 0 100 100">
-      <g ${strokeAttrs} stroke-width="5">
-        ${spiderLegs()}
-        <circle cx="50" cy="52" r="17" ${strokeAttrs.includes('fill="none"') ? '' : ''} />
-        <path d="M40 62 L36 72 M60 62 L64 72"/>
+    <symbol id="emblem-eye" viewBox="0 0 100 100">
+      ${radialTicks(50,50,40,48,10)}
+      <g ${strokeAttrs}>
+        <path d="M6 50 Q50 12 94 50 Q50 88 6 50 Z"/>
+        ${line(50,32,50,68,'stroke-width="10"')}
       </g>
     </symbol>
 

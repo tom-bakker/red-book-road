@@ -17,6 +17,33 @@
   const PLAYER_MAX_HALF_HEARTS = 6; // 3 hearts, 0.5-heart granularity
   const ENEMY_MAX_HEARTS = 3;
 
+  // ---- Scoring ----
+  // Single source of truth for question timing so app.js's countdown UI and
+  // the engine's speed-scoring math can never drift apart.
+  const QUESTION_SECONDS = 15;
+  const FAST_ANSWER_SECONDS = 2;   // answer within this window -> full points
+  const MAX_QUESTION_POINTS = 100; // points for a correct answer at/under FAST_ANSWER_SECONDS
+  const STREAK_BONUS_PER_STEP = 10; // extra points per consecutive correct answer beyond the first
+  const LEG_CLEAR_BONUS = 150;      // flat bonus awarded the moment a leg's enemy is defeated
+
+  /**
+   * Speed component of a correct answer's score: MAX_QUESTION_POINTS if
+   * answered within FAST_ANSWER_SECONDS, decaying linearly to 0 by the time
+   * the full QUESTION_SECONDS has elapsed (i.e. a timeout scores 0 speed
+   * points). Pure function, no engine state, so it's directly unit-testable.
+   * @param {number|null|undefined} elapsedMs - time taken to answer; null/undefined
+   *   (e.g. a caller that doesn't track timing) is treated as "used the full clock".
+   */
+  function speedPoints(elapsedMs) {
+    const fastMs = FAST_ANSWER_SECONDS * 1000;
+    const totalMs = QUESTION_SECONDS * 1000;
+    const ms = (elapsedMs === null || elapsedMs === undefined) ? totalMs : elapsedMs;
+    const clamped = Math.max(0, Math.min(ms, totalMs));
+    if (clamped <= fastMs) return MAX_QUESTION_POINTS;
+    const frac = 1 - (clamped - fastMs) / (totalMs - fastMs);
+    return Math.round(MAX_QUESTION_POINTS * Math.max(0, frac));
+  }
+
   /** Fisher-Yates. Pure: returns a new array, never mutates the input. */
   function shuffle(arr) {
     const out = arr.slice();
@@ -102,7 +129,7 @@
       this.currentQuestion = null;
       this.player = { maxHalfHearts: PLAYER_MAX_HALF_HEARTS, halfHearts: PLAYER_MAX_HALF_HEARTS };
       this.enemy = null;
-      this.stats = { correct: 0, wrong: 0, legsCleared: 0 };
+      this.stats = { correct: 0, wrong: 0, legsCleared: 0, score: 0, streak: 0, bestStreak: 0 };
     }
 
     _assertState(expected, action) {
@@ -121,7 +148,7 @@
       this.character = character;
       this.player.halfHearts = this.player.maxHalfHearts;
       this.legIndex = -1;
-      this.stats = { correct: 0, wrong: 0, legsCleared: 0 };
+      this.stats = { correct: 0, wrong: 0, legsCleared: 0, score: 0, streak: 0, bestStreak: 0 };
       return this._advanceToNextLeg();
     }
 
@@ -167,30 +194,59 @@
     getCurrentQuestionView() {
       if (!this.currentQuestion) return null;
       return {
+        // legNum/legTotal are the leg's 1-based position and the overall leg
+        // count — app.js's "Leg {legNum} of {legTotal}" header needs both;
+        // omitting them here previously rendered as "Leg undefined of undefined".
+        legNum: this.legIndex + 1,
+        legTotal: this.legs.length,
         legShortName: this.legs[this.legIndex].shortName,
         difficulty: this.currentQuestion.difficulty,
         prompt: this.currentQuestion.name,
         options: shuffle(this.currentQuestion.options),
         enemy: { ...this.enemy },
-        player: { ...this.player }
+        player: { ...this.player },
+        score: this.stats.score,
+        streak: this.stats.streak
       };
     }
 
-    /** QUESTION -> FEEDBACK | LEG_CLEARED | GAME_OVER */
-    answerQuestion(selected) {
+    /**
+     * QUESTION -> FEEDBACK | LEG_CLEARED | GAME_OVER
+     * @param {string|null} selected - the chosen option text, or null on timeout
+     * @param {number} [elapsedMs] - time taken to answer, in ms, as measured by
+     *   the render layer's countdown. Drives the speed-scoring component; a
+     *   timeout should pass the full QUESTION_SECONDS*1000 (or omit it, which
+     *   defaults to the same thing via speedPoints()).
+     */
+    answerQuestion(selected, elapsedMs) {
       this._assertState('QUESTION', 'answer question');
       if (!this.currentQuestion) throw new Error('No active question to answer');
 
       const correct = selected === this.currentQuestion.answer;
       const result = { correct, correctAnswer: this.currentQuestion.answer, selected };
 
+      let pointsEarned = 0;
       if (correct) {
         this.stats.correct += 1;
+        this.stats.streak += 1;
+        this.stats.bestStreak = Math.max(this.stats.bestStreak, this.stats.streak);
+        // Speed points reward fast answers; the streak bonus rewards a run of
+        // consecutive correct answers (resets to 0 on any wrong answer below).
+        const speed = speedPoints(elapsedMs);
+        const streakBonus = STREAK_BONUS_PER_STEP * (this.stats.streak - 1);
+        pointsEarned = speed + streakBonus;
+        this.stats.score += pointsEarned;
         this.enemy.hearts = Math.max(0, this.enemy.hearts - 1);
+        result.speedPoints = speed;
+        result.streakBonus = streakBonus;
       } else {
         this.stats.wrong += 1;
+        this.stats.streak = 0;
         this.player.halfHearts = Math.max(0, this.player.halfHearts - 1);
       }
+      result.pointsEarned = pointsEarned;
+      result.streak = this.stats.streak;
+      result.score = this.stats.score;
       result.player = { ...this.player };
       result.enemy = { ...this.enemy };
 
@@ -205,8 +261,12 @@
       }
       if (this.enemy.hearts <= 0) {
         this.stats.legsCleared += 1;
+        this.stats.score += LEG_CLEAR_BONUS;
+        result.legBonus = LEG_CLEAR_BONUS;
+        result.score = this.stats.score;
         this.state = 'LEG_CLEARED';
         result.type = 'LEG_CLEARED';
+        result.stats = { ...this.stats };
         return result;
       }
       this.state = 'FEEDBACK';
@@ -229,5 +289,10 @@
     }
   }
 
-  return { GameEngine, buildLegs, shuffle, heartsDisplay, PLAYER_MAX_HALF_HEARTS, ENEMY_MAX_HEARTS };
+  return {
+    GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints,
+    PLAYER_MAX_HALF_HEARTS, ENEMY_MAX_HEARTS,
+    QUESTION_SECONDS, FAST_ANSWER_SECONDS, MAX_QUESTION_POINTS,
+    STREAK_BONUS_PER_STEP, LEG_CLEAR_BONUS
+  };
 });

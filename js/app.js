@@ -18,7 +18,9 @@ const engine = new LotrQuizEngine.GameEngine(LotrQuizEngine.buildLegs(RAW_QUESTI
 const heartsDisplay = LotrQuizEngine.heartsDisplay;
 
 const app = document.getElementById('app');
-const QUESTION_SECONDS = 15;
+// Shared with the engine's speed-scoring math so the visible countdown and
+// the score awarded for a fast answer can never drift out of sync.
+const QUESTION_SECONDS = LotrQuizEngine.QUESTION_SECONDS;
 
 // In-progress states the "exit to menu, then continue" flow can resume into.
 const RESUMABLE_STATES = new Set(['TRANSITION', 'QUESTION', 'FEEDBACK', 'LEG_CLEARED']);
@@ -29,7 +31,14 @@ let currentQuestionView = null;
 let lastAnswerResult = null;
 let markerAnim = null;       // { rafId } so we can cancel a running tween
 let questionTimer = null;    // { rafId } for the per-question countdown
+let questionStartTs = null;  // performance.now() when the current question's timer began, for speed scoring
 let deferredInstallPrompt = null; // captured 'beforeinstallprompt' event
+
+// performance.now() everywhere possible (matches the rAF timestamp domain
+// used elsewhere in this file); Date.now() is only a fallback for hosts
+// where the Performance API is unavailable. Named nowMs (not `now`) so it
+// doesn't shadow the `now` rAF-timestamp parameter used by tick() below.
+const nowMs = () => (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now();
 
 function el(html){
   const t = document.createElement('template');
@@ -242,6 +251,10 @@ function renderQuestion(){
           <button class="btn btn-ghost btn-tiny" id="exit-btn">Exit to Menu</button>
         </span>
       </div>
+      <div class="score-strip">
+        <span id="score-readout">Score: ${v.score}</span>
+        <span id="streak-readout" class="streak"${v.streak > 1 ? '' : ' hidden'}>Streak ×${v.streak}</span>
+      </div>
       <div class="combat-row">
         <div class="combatant player" id="player-panel">
           ${seal(CHAR_META[engine.character].icon)}
@@ -299,6 +312,7 @@ function startQuestionTimer(optionsWrap, view){
 
   let remainingMs = QUESTION_SECONDS * 1000;
   let lastTs = null;
+  questionStartTs = nowMs(); // t0 for speed-scoring this question
 
   function paintTimer(){
     const pct = Math.max(0, remainingMs / (QUESTION_SECONDS * 1000)) * 100;
@@ -330,7 +344,12 @@ function startQuestionTimer(optionsWrap, view){
 function handleAnswer(selected, optionsWrap, view, isTimeout){
   cancelQuestionTimer();
   optionsWrap.querySelectorAll('.option').forEach(b => { b.disabled = true; });
-  const result = engine.answerQuestion(selected);
+  // Speed score is based on how long the player actually took, not the timer
+  // display's rounded seconds. A timeout always takes the full clock (0 speed points).
+  const elapsedMs = isTimeout
+    ? QUESTION_SECONDS * 1000
+    : (questionStartTs !== null ? nowMs() - questionStartTs : QUESTION_SECONDS * 1000);
+  const result = engine.answerQuestion(selected, elapsedMs);
   lastAnswerResult = result;
 
   optionsWrap.querySelectorAll('.option').forEach(b => {
@@ -348,9 +367,20 @@ function handleAnswer(selected, optionsWrap, view, isTimeout){
   playerPanel.querySelector('.hearts').outerHTML = heartsRow(result.player.halfHearts, view.player.maxHalfHearts, 'ember');
   enemyPanel.querySelector('.hearts').outerHTML = heartsRow(result.enemy.hearts, view.enemy.maxHearts, 'gold');
 
+  // Refresh the running score/streak readout the same way.
+  const scoreReadout = app.querySelector('#score-readout');
+  if (scoreReadout) scoreReadout.textContent = `Score: ${result.score}`;
+  const streakReadout = app.querySelector('#streak-readout');
+  if (streakReadout){
+    streakReadout.hidden = result.streak <= 1;
+    streakReadout.textContent = `Streak ×${result.streak}`;
+  }
+
   const slot = app.querySelector('#feedback-slot');
   const dmgLine = result.correct
-    ? `${view.enemy.name} reels — a heart of damage dealt!`
+    ? `${view.enemy.name} reels — a heart of damage dealt! +${result.pointsEarned} pts` +
+      (result.streakBonus > 0 ? ` (includes +${result.streakBonus} streak bonus)` : '') +
+      (result.legBonus ? ` — leg cleared, +${result.legBonus} bonus!` : '')
     : isTimeout
       ? `Time's up — that costs half a heart. The answer was: ${result.correctAnswer}.`
       : `A wrong turn costs you half a heart. The answer was: ${result.correctAnswer}.`;
@@ -396,10 +426,12 @@ function renderGameOver(stats){
       <div class="big-seal">${seal('emblem-nazgul','enemy')}</div>
       <h1>The Road Ends Here</h1>
       <p class="subtitle">${CHAR_META[engine.character].label} falls, and the tale goes untold — for now.</p>
+      <p class="final-score">Final Score: <strong>${stats.score}</strong></p>
       <div class="stat-row">
         <div class="stat"><span class="n">${engine.stats.legsCleared}</span><span class="l">of ${engine.legs.length} legs cleared</span></div>
         <div class="stat"><span class="n">${stats.correct}</span><span class="l">correct answers</span></div>
         <div class="stat"><span class="n">${stats.wrong}</span><span class="l">wrong answers</span></div>
+        <div class="stat"><span class="n">${stats.bestStreak}</span><span class="l">best streak</span></div>
       </div>
       <button class="btn btn-ember" id="retry-btn">Take Up the Ring Again</button>
     </div>
@@ -416,9 +448,11 @@ function renderVictory(stats){
       <div class="big-seal">${seal(CHAR_META[engine.character].icon)}</div>
       <h1>The Ring is Unmade</h1>
       <p class="subtitle">${CHAR_META[engine.character].label} sees it through, from Bag End to the fires of Orodruin.</p>
+      <p class="final-score">Final Score: <strong>${stats.score}</strong></p>
       <div class="stat-row">
         <div class="stat"><span class="n">${stats.legsCleared}</span><span class="l">legs completed</span></div>
         <div class="stat"><span class="n">${stats.correct}</span><span class="l">correct answers</span></div>
+        <div class="stat"><span class="n">${stats.bestStreak}</span><span class="l">best streak</span></div>
         <div class="stat"><span class="n">${heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s=>s!=='empty').length}</span><span class="l">hearts remaining</span></div>
       </div>
       <button class="btn btn-forest" id="again-btn">Walk the Road Again</button>

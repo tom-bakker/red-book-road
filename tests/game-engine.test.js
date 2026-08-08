@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { GameEngine, buildLegs, shuffle, heartsDisplay } = require('../js/game-engine.js');
+const { GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints } = require('../js/game-engine.js');
 
 function makeRawQuestions() {
   return [
@@ -177,6 +177,99 @@ test('a null selection (used for question timeout) counts as a wrong answer', ()
   assert.equal(result.correct, false);
   assert.equal(engine.player.halfHearts, 5);
   assert.equal(engine.enemy.hearts, 3);
+});
+
+test('getCurrentQuestionView reports legNum/legTotal (regression: previously omitted, rendering as "undefined")', () => {
+  const engine = freshEngine(); // legs A, B
+  engine.startGame('Sam');
+  const view = engine.beginQuestionPhase();
+  assert.equal(view.legNum, 1);
+  assert.equal(view.legTotal, 2);
+  assert.equal(view.legShortName, 'Leg A');
+});
+
+test('speedPoints scales from full marks within the fast window down to zero at the full clock', () => {
+  assert.equal(speedPoints(0), 100);
+  assert.equal(speedPoints(2000), 100);   // right at the fast-answer boundary
+  assert.equal(speedPoints(8500), 50);    // halfway through the decay window
+  assert.equal(speedPoints(15000), 0);    // full clock used
+  assert.equal(speedPoints(20000), 0);    // clamps past the clock rather than going negative
+  assert.equal(speedPoints(null), 0);     // no timing info (e.g. a timeout) treated as the full clock
+  assert.equal(speedPoints(undefined), 0);
+});
+
+test('correct answers earn speed + streak bonus points that accumulate into stats.score', () => {
+  const engine = freshEngine();
+  engine.startGame('Sam');
+  engine.beginQuestionPhase();
+
+  const r1 = engine.answerQuestion('right', 500); // fast, first correct answer of the streak
+  assert.equal(r1.speedPoints, 100);
+  assert.equal(r1.streakBonus, 0); // no bonus on the first hit of a streak
+  assert.equal(r1.pointsEarned, 100);
+  assert.equal(r1.score, 100);
+  assert.equal(engine.stats.score, 100);
+  assert.equal(engine.stats.streak, 1);
+
+  engine.continueAfterFeedback();
+  const r2 = engine.answerQuestion('right', 500); // second consecutive correct answer
+  assert.equal(r2.speedPoints, 100);
+  assert.equal(r2.streakBonus, 10);
+  assert.equal(r2.pointsEarned, 110);
+  assert.equal(engine.stats.score, 210);
+  assert.equal(engine.stats.streak, 2);
+});
+
+test('slower correct answers earn fewer points, and a wrong answer resets the streak with no points', () => {
+  const engine = freshEngine();
+  engine.startGame('Sam');
+  engine.beginQuestionPhase();
+
+  const slow = engine.answerQuestion('right', 15000); // used the entire clock
+  assert.equal(slow.speedPoints, 0);
+  assert.equal(slow.pointsEarned, 0);
+  assert.equal(engine.stats.streak, 1);
+  assert.equal(engine.stats.bestStreak, 1);
+
+  engine.continueAfterFeedback();
+  const wrong = engine.answerQuestion('wrong1', 500);
+  assert.equal(wrong.correct, false);
+  assert.equal(wrong.pointsEarned, 0);
+  assert.equal(engine.stats.streak, 0);
+  assert.equal(engine.stats.score, 0); // the one earlier correct answer scored 0 speed points
+  assert.equal(engine.stats.bestStreak, 1); // best streak is remembered even after it breaks
+});
+
+test('clearing a leg awards a flat leg-clear bonus on top of the final hit\'s own points', () => {
+  const engine = freshEngine();
+  engine.startGame('Sam');
+  engine.beginQuestionPhase();
+  engine.answerQuestion('right', 0); // 3 -> 2, streak 1: 100 pts
+  engine.continueAfterFeedback();
+  engine.answerQuestion('right', 0); // 2 -> 1, streak 2: 110 pts
+  engine.continueAfterFeedback();
+  const result = engine.answerQuestion('right', 0); // 1 -> 0, streak 3: 120 pts, leg cleared
+
+  assert.equal(result.type, 'LEG_CLEARED');
+  assert.equal(result.legBonus, 150);
+  assert.equal(engine.stats.score, 100 + 110 + 120 + 150);
+  assert.equal(result.score, engine.stats.score);
+  assert.equal(result.stats.score, engine.stats.score);
+});
+
+test('GAME_OVER and VICTORY results report the final score via stats', () => {
+  const engine = freshEngine();
+  engine.startGame('Sam');
+  engine.beginQuestionPhase();
+  let result;
+  for (let i = 0; i < 6; i++) {
+    if (engine.state === 'QUESTION') {
+      result = engine.answerQuestion('wrong1', 500);
+      if (result.type === 'CONTINUE') engine.continueAfterFeedback();
+    }
+  }
+  assert.equal(result.type, 'GAME_OVER');
+  assert.equal(result.stats.score, 0); // never answered correctly
 });
 
 test('question pool reshuffles if exhausted before the enemy is defeated', () => {
