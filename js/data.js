@@ -83,55 +83,55 @@ const LEG_META = {
   "1. The Shire & Old Forest": {
     shortName: "The Shire & Old Forest",
     enemy: { name: "Black Riders (Nazgûl)", icon: "emblem-nazgul" },
-    mapPoint: { x: 120, y: 165 },
+    mapPoint: { x: 100, y: 120 },
     flavor: "Your journey begins. Leaving Bag End behind, you and your companions slip quietly out of Hobbiton toward the wilds of the Old Forest."
   },
   "2. Bree & Weathertop": {
     shortName: "Bree & Weathertop",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 235, y: 195 },
+    mapPoint: { x: 230, y: 150 },
     flavor: "Beyond the Shire's borders the road grows wary. Ahead lies the walled town of Bree, and the dark hill of Weathertop beyond it."
   },
   "3. Rivendell & The Council": {
     shortName: "Rivendell & The Council",
     enemy: { name: "The Nine Ringwraiths", icon: "emblem-ninewraiths" },
-    mapPoint: { x: 345, y: 150 },
+    mapPoint: { x: 345, y: 110 },
     flavor: "Wounded and pursued, you flee east along the Road, chased by shadow, until the hidden valley of Rivendell opens before you."
   },
   "4. Misty Mountains & Moria": {
     shortName: "Misty Mountains & Moria",
     enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
-    mapPoint: { x: 435, y: 245 },
-    flavor: "The Fellowship turns north for the high pass of Caradhras — but the mountain refuses them, and the road turns instead into darkness underground."
+    mapPoint: { x: 400, y: 230 },
+    flavor: "The Fellowship turns south along the mountains for the high pass of Caradhras — but the mountain refuses them, and the road turns instead into darkness underground."
   },
   "5. Lothlórien & Amon Hen": {
     shortName: "Lothlórien & Amon Hen",
     enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
-    mapPoint: { x: 525, y: 275 },
-    flavor: "Grief-stricken, the Fellowship presses on through the mines, out into the golden woods that lie beyond Moria's eastern gate."
+    mapPoint: { x: 460, y: 350 },
+    flavor: "Grief-stricken, the Fellowship presses out of the mines into the golden woods beyond Moria's eastern gate, then south along the Anduin's shore to the shadow of Amon Hen."
   },
   "6. Rohan, Isengard & Helm's Deep": {
     shortName: "Rohan & Helm's Deep",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 430, y: 400 },
-    flavor: "At Amon Hen the Fellowship is scattered. While you and Sam turn east alone, the rest ride hard for Rohan, toward Edoras and the horn-walls of the Deep."
+    mapPoint: { x: 270, y: 440 },
+    flavor: "At Amon Hen the Fellowship is scattered — but before your own road turns east, it bends west first. A detour across the plains of Rohan, to Edoras's golden hall and the horn-walls of Helm's Deep."
   },
   "7. Dead Marshes & Ithilien": {
     shortName: "Dead Marshes & Ithilien",
     enemy: { name: "Gollum", icon: "emblem-gollum" },
-    mapPoint: { x: 645, y: 340 },
-    flavor: "Alone with Sam and a strange guide, you cross the reeking Dead Marshes into the tangled eaves of Ithilien, on Mordor's very doorstep."
+    mapPoint: { x: 610, y: 420 },
+    flavor: "The Rohan road behind you, you and Sam turn east once more — alone but for a strange guide — into the reeking Dead Marshes and the tangled eaves of Ithilien, on Mordor's very doorstep."
   },
   "8. Gondor & Minas Tirith": {
     shortName: "Gondor & Minas Tirith",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 700, y: 300 },
+    mapPoint: { x: 560, y: 495 },
     flavor: "Far to the west, the white city rises under siege — Minas Tirith, last hope of Men, ringed by the shadow of the East."
   },
   "9. Cirith Ungol, Mordor & Mount Doom": {
     shortName: "Cirith Ungol & Mount Doom",
     enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
-    mapPoint: { x: 815, y: 335 },
+    mapPoint: { x: 790, y: 470 },
     flavor: "Through ash and fume the final road climbs, past the watching Tower, to the fires at the Mountain's heart."
   }
 };;
