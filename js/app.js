@@ -11,7 +11,7 @@
 (function(){
 'use strict';
 const { JOURNEYS } = window.LOTR_DATA;
-const { buildIconDefsSVG } = window.LOTR_ICONS;
+const { buildIconDefsSVG, heartSVG } = window.LOTR_ICONS;
 const { buildMapSVG } = window.LOTR_MAP;
 const { mountIllustratedMap } = window.LOTR_ILLUSTRATED_MAP;
 const { preloadBattleScene, showBattleScene, clearBattleScene, playExchange } = window.LOTR_BATTLE_SCENE;
@@ -66,15 +66,11 @@ function el(html){
   return t.content.firstElementChild;
 }
 
-function heartSVG(state, hue){
-  const cls = state === 'empty' ? 'heart empty' : 'heart';
-  const fill = state === 'full' ? `var(--${hue}, #8c3226)` : (state === 'half' ? `url(#half-${hue})` : 'none');
-  return `<svg class="${cls}" viewBox="0 0 100 90" aria-hidden="true"><use href="#heart-path" style="fill:${fill}"></use></svg>`;
-}
 function heartsRow(halfOrWhole, max, hue){
   // enemy hearts are already whole numbers (0-3); player hearts are half-heart units
   const states = hue === 'ember' ? heartsDisplay(halfOrWhole, max) : heartsDisplay(halfOrWhole * 2, max * 2);
-  return `<span class="hearts">${states.map(s=>heartSVG(s,hue)).join('')}</span>`;
+  const left = states.reduce((n, s) => n + (s === 'full' ? 1 : s === 'half' ? 0.5 : 0), 0);
+  return `<span class="hearts" role="img" aria-label="${left} of ${states.length} hearts">${states.map(s=>heartSVG(s,hue)).join('')}</span>`;
 }
 
 function difficultyBadge(d){
@@ -83,7 +79,7 @@ function difficultyBadge(d){
 }
 
 function seal(iconId, extraClass){
-  return `<span class="seal ${extraClass||''}"><svg viewBox="0 0 100 100"><use href="#${iconId}"></use></svg></span>`;
+  return `<span class="seal ${extraClass||''}"><svg viewBox="0 0 13 13" aria-hidden="true"><use href="#${iconId}"></use></svg></span>`;
 }
 
 /* ---------- Confirm modal ----------
@@ -208,7 +204,7 @@ function renderMainMenu(){
       <div class="char-grid">
         ${Object.entries(JOURNEYS).map(([key, c]) => `
           <button class="char-card" data-char="${key}" tabindex="0">
-            <span class="emblem"><svg viewBox="0 0 200 200" style="width:25%;height:25%"><use href="#${c.icon}"></use></svg></span>
+            ${seal(c.icon, 'emblem')}
             <p>
               <h3>${c.label}</h3>
               <p>${c.blurb}</p>

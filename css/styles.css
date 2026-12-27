@@ -1,105 +1,193 @@
 /* ============================================================
-   DESIGN TOKENS
-   Palette: aged-map parchment, ink, wax-seal red, mossy forest,
-   worn gold. Display face = Cinzel (carved/lapidary feel),
-   body = EB Garamond (period-appropriate book serif).
-   Signature elements: hand-inked Middle-earth route map with an
-   animated waypoint marker, and wax-seal enemy emblems.
+   RED BOOK ROAD: PIXEL-ART UI
+   Display and body face = Pixelify Sans, with Jersey 25 first in
+   the stack for digits only (it is loaded as a 0-9 subset).
+   Surfaces are stepped-corner "pixel" panels on a night backing.
+
+   Reusable classes
+     Surfaces  .panel (+ .panel-forest .panel-night .panel-dim .panel-bronze)
+     Buttons   .btn (+ .btn-primary .btn-forest .btn-ember .btn-ghost .btn-tiny)
+     Answers   .btn.option (+ .correct .wrong, optional data-key="A")
+     Badges    .badge (+ .easy .medium .hard)
+     Emblems   .seal / .medal (+ .enemy / .medal-night, .medal-lg)
+     Text      .label .pixel-title .text-soft .text-mithril .on-dark
+     Meters    .timer-row > .timer-track > .timer-fill, .pips > .pip
    ============================================================ */
 :root{
   --parchment: #eadfc2;
-  --parchment-dim: #ded1ac;
+  --parchment-light: #f4ebcf;
+  --parchment-dim: #d9c99c;
   --parchment-deep: #c9b98a;
-  --ink: #2a2015;
-  --ink-soft: #5b4a34;
+  --tan: #a8935f;
+  --cream: #fff1c9;
+  --ink: #1b120b;
+  --ink-soft: #54432e;
   --night: #17130f;
   --night-deep: #100d0a;
   --ember: #8c3226;
   --ember-bright: #b34531;
+  --ember-deep: #571a12;
   --forest: #3d5a37;
   --forest-bright: #567a4d;
+  --forest-deep: #24381f;
   --gold: #a97a2f;
   --gold-bright: #cf9f4c;
+  --gold-light: #f0cd7e;
+  --gold-deep: #74501a;        /* gold that is readable as text on parchment */
+  --gold-shade: #8a5f1f;
+  --doom-fire: #d9662b;
+  --anduin: #2f5578;
+  --mithril: #cddbe4;
   --shadow-soft: rgba(23,19,15,.35);
-  --font-display: 'Cinzel', serif;
-  --font-display-deco: 'Cinzel Decorative', serif;
-  --font-body: 'EB Garamond', serif;
-  --radius: 10px;
+  --focus: var(--anduin);      /* lighten on dark surfaces, see .on-dark */
+  --heart-ember: var(--ember);
+  --heart-gold: var(--gold-bright);
+  --font-pixel: 'Jersey 25', 'Pixelify Sans', monospace;
+  --font-display: var(--font-pixel);
+  --font-display-deco: var(--font-pixel);
+  --font-body: var(--font-pixel);
+  --radius: 0;
+  /* Stepped corners; the number is the size of the cut in px. */
+  --step-6: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px, 100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+  --step-8: polygon(0 8px, 4px 8px, 4px 4px, 8px 4px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px));
+  --step-10: polygon(0 10px, 5px 10px, 5px 5px, 10px 5px, 10px 0, calc(100% - 10px) 0, calc(100% - 10px) 5px, calc(100% - 5px) 5px, calc(100% - 5px) 10px, 100% 10px, 100% calc(100% - 10px), calc(100% - 5px) calc(100% - 10px), calc(100% - 5px) calc(100% - 5px), calc(100% - 10px) calc(100% - 5px), calc(100% - 10px) 100%, 10px 100%, 10px calc(100% - 5px), 5px calc(100% - 5px), 5px calc(100% - 10px), 0 calc(100% - 10px));
+  --step-12: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
 }
 
-*{ box-sizing:border-box; }
+*{ box-sizing:border-box; font-variant-ligatures:none; }  /* Pixelify draws "fi" wrongly */
 html,body{ height:100%; }
 body{
   margin:0;
   min-height:100vh;
   font-family:var(--font-body);
+  line-height:1.4;
   color:var(--ink);
-  background:
-    radial-gradient(ellipse at 20% 15%, rgba(255,248,224,.35), transparent 55%),
-    radial-gradient(ellipse at 85% 90%, rgba(0,0,0,.12), transparent 60%),
-    repeating-linear-gradient(115deg, rgba(90,70,40,.035) 0px, rgba(90,70,40,.035) 2px, transparent 2px, transparent 5px),
-    linear-gradient(160deg, var(--parchment) 0%, var(--parchment-dim) 55%, var(--parchment-deep) 100%);
-  background-attachment:fixed;
+  background-color:var(--night);
+  background-image:repeating-conic-gradient(rgba(255,241,201,.025) 0 25%, transparent 0 50%);
+  background-size:8px 8px;
 }
 #app{
   min-height:100vh;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:clamp(14px, 3vw, 36px);
+  padding:clamp(10px, 3vw, 36px);
 }
 h1,h2,h3{ font-family:var(--font-display); letter-spacing:.03em; margin:0; }
 button{ font-family:var(--font-display); cursor:pointer; }
 ::selection{ background:var(--gold-bright); color:var(--night); }
-:focus-visible{ outline:3px solid var(--gold-bright); outline-offset:2px; }
+:focus-visible{ outline:3px solid var(--focus); outline-offset:2px; }
+
+/* ---------------- Pixel panels ----------------
+   Three layers: ink outline (the element), coloured rim (::before) and face
+   (::after), each with stepped corners. The frame takes 8px on every side, so
+   keep padding at 12px or more. clip-path cuts off anything drawn outside the
+   box, including outlines, so focus rings here are drawn inside. */
+.panel, .stage, .modal-card, .install-banner{
+  --panel-bg: var(--parchment);
+  --panel-rim: var(--gold-bright);
+  position:relative;
+  isolation:isolate;
+  background:var(--ink);
+  clip-path:var(--step-12);
+  color:var(--ink);
+}
+.panel::before, .stage::before, .modal-card::before, .install-banner::before,
+.panel::after, .stage::after, .modal-card::after, .install-banner::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+}
+.panel::before, .stage::before, .modal-card::before, .install-banner::before{
+  inset:4px; background:var(--panel-rim); clip-path:var(--step-10);
+}
+.panel::after, .stage::after, .modal-card::after, .install-banner::after{
+  inset:8px; background:var(--panel-bg); clip-path:var(--step-8);
+  box-shadow:inset 0 0 0 3px rgba(27,18,11,.25);
+}
+.panel{ padding:18px; }
+.panel-dim{ --panel-bg: var(--parchment-dim); }
+.panel.panel-forest, .panel.panel-night, .panel.panel-bronze{ color:var(--cream); --focus: var(--gold-light); --ink-soft: var(--mithril); }
+.panel.panel-forest{ --panel-bg: var(--forest); }
+.panel.panel-night{ --panel-bg: var(--night); }
+.panel.panel-bronze{ --panel-bg: var(--gold-deep); }
+button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus); outline-offset:-14px; }
 
 .stage{
   width:100%;
   max-width:880px;
-  background:linear-gradient(180deg, rgba(255,251,238,.55), rgba(255,251,238,.28));
-  border:1px solid rgba(42,32,21,.25);
-  border-radius:16px;
-  box-shadow:0 18px 50px var(--shadow-soft), inset 0 0 60px rgba(255,251,235,.25);
-  padding:clamp(18px, 4vw, 40px);
-  position:relative;
+  padding:clamp(20px, 4vw, 40px);
   overflow:hidden;
 }
-.stage::before{
-  content:"";
-  position:absolute; inset:8px;
-  border:1px solid rgba(42,32,21,.18);
-  border-radius:10px;
-  pointer-events:none;
-}
 
-.eyebrow{
+/* ---------------- Text helpers ---------------- */
+.eyebrow, .label{
   font-family:var(--font-display);
-  font-size:.72rem;
-  letter-spacing:.24em;
+  font-size:.85rem;
+  letter-spacing:.14em;
   text-transform:uppercase;
   color:var(--ink-soft);
   margin:0 0 6px;
 }
-
-/* ---------------- Buttons ---------------- */
-.btn{
-  border:1px solid var(--ink);
-  background:var(--ink);
-  color:var(--parchment);
-  padding:12px 26px;
-  border-radius:6px;
-  font-size:.95rem;
-  letter-spacing:.06em;
-  text-transform:uppercase;
-  transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
-  box-shadow:0 3px 0 rgba(0,0,0,.25);
+.text-soft{ color:var(--ink-soft); }
+.text-mithril{ color:var(--mithril); }
+.on-dark{ color:var(--cream); --focus: var(--gold-light); --ink-soft: var(--mithril); --heart-ember: #e0553f; }
+/* Outlined heading for use over art or night. */
+.pixel-title{
+  color:var(--cream);
+  line-height:1.1;
+  text-shadow:
+    -3px -3px 0 var(--ink), 0 -3px 0 var(--ink), 3px -3px 0 var(--ink),
+    -3px 0 0 var(--ink), 3px 0 0 var(--ink),
+    -3px 3px 0 var(--ink), 0 3px 0 var(--ink), 3px 3px 0 var(--ink),
+    0 9px 0 rgba(27,18,11,.55);
 }
-.btn:hover:not(:disabled){ transform:translateY(-1px); box-shadow:0 4px 0 rgba(0,0,0,.28); }
-.btn:active:not(:disabled){ transform:translateY(2px); box-shadow:0 1px 0 rgba(0,0,0,.28); }
-.btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
-.btn-ember{ background:var(--ember); border-color:var(--ember-bright); }
-.btn-forest{ background:var(--forest); border-color:var(--forest-bright); }
-.btn-ghost{ background:transparent; color:var(--ink); border-color:var(--ink-soft); box-shadow:none; }
+
+/* ---------------- Buttons ----------------
+   The element is the ink outline; ::before is the bevelled face. Colour a
+   variant by setting the --btn-* properties. */
+.btn{
+  --btn-bg: var(--gold-bright);
+  --btn-hi: var(--gold-light);
+  --btn-lo: var(--gold-shade);
+  --btn-fg: var(--ink);
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:48px;
+  padding:9px 26px 10px;
+  border:0;
+  background:var(--ink);
+  clip-path:var(--step-8);
+  color:var(--btn-fg);
+  font-size:1.15rem;
+  font-weight:600;
+  line-height:1.2;
+  letter-spacing:.04em;
+  text-align:center;
+  text-transform:uppercase;
+}
+.btn::before{
+  content:"";
+  position:absolute;
+  inset:3px;
+  z-index:-1;
+  background:var(--btn-bg);
+  box-shadow:inset 0 4px 0 var(--btn-hi), inset 0 -5px 0 var(--btn-lo);
+  clip-path:var(--step-6);
+}
+.btn:hover:not(:disabled){ filter:brightness(1.1); }
+.btn:active:not(:disabled){ transform:translateY(2px); }
+.btn:disabled{ opacity:.5; cursor:not-allowed; }
+.btn:focus-visible{ outline:3px solid var(--btn-fg); outline-offset:-9px; }
+.btn-forest{ --btn-bg: var(--forest); --btn-hi: var(--forest-bright); --btn-lo: var(--forest-deep); --btn-fg: var(--cream); }
+.btn-ember{ --btn-bg: var(--ember); --btn-hi: var(--ember-bright); --btn-lo: var(--ember-deep); --btn-fg: var(--cream); }
+.btn-ghost{ --btn-bg: var(--parchment-dim); --btn-hi: var(--parchment-light); --btn-lo: var(--tan); --btn-fg: var(--ink); }
+.btn-tiny{ min-height:38px; padding:6px 14px 7px; font-size:.9rem; }
 
 /* ---------------- Character select ---------------- */
 .char-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px; }
@@ -117,7 +205,6 @@ button{ font-family:var(--font-display); cursor:pointer; }
   box-shadow:0 10px 24px var(--shadow-soft);
   border-color:var(--gold);
 }
-.char-card .emblem{ width:64px; height:64px; margin:0 auto 10px; color:var(--ink); }
 .char-card h3{ font-size:1.15rem; }
 .char-card p{ font-size:.92rem; color:var(--ink-soft); line-height:1.45; margin:8px 0 14px; }
 
@@ -130,7 +217,7 @@ button{ font-family:var(--font-display); cursor:pointer; }
 }
 .best-run-label{
   font-family:var(--font-display); font-size:.7rem; letter-spacing:.1em;
-  text-transform:uppercase; color:var(--gold); margin:0 0 3px;
+  text-transform:uppercase; color:var(--gold-deep); margin:0 0 3px;
 }
 .best-run-score{
   font-family:var(--font-display); font-size:1.05rem; color:var(--ink); margin:0 0 3px;
@@ -151,7 +238,7 @@ button{ font-family:var(--font-display); cursor:pointer; }
 
 .title-block{ text-align:center; }
 .title-block h1{ font-size:clamp(1.6rem, 4.5vw, 2.4rem); line-height:1.15; }
-.title-block .subtitle{ font-style:italic; color:var(--ink-soft); margin-top:8px; font-size:1.05rem; }
+.title-block .subtitle{ color:var(--ink-soft); margin-top:8px; font-size:1.05rem; }
 .rule{
   height:1px;
   margin:20px auto;
@@ -162,8 +249,37 @@ button{ font-family:var(--font-display); cursor:pointer; }
 
 /* ---------------- Hearts ---------------- */
 .hearts{ display:inline-flex; gap:4px; align-items:center; }
-.heart{ width:24px; height:22px; filter:drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-.heart.empty use{ stroke:var(--ink-soft); stroke-width:6; }
+.heart{ width:27px; height:27px; flex:none; }   /* 3px per art pixel */
+
+/* ---------------- Emblem medals ----------------
+   Art is a 13x13 grid: size the svg in multiples of 13px to stay crisp. */
+.seal, .medal{
+  --medal-bg: var(--parchment-dim);
+  position:relative;
+  isolation:isolate;
+  display:inline-flex;
+  flex:none;
+  align-items:center;
+  justify-content:center;
+  width:56px; height:56px;
+  background:var(--ink);
+  clip-path:var(--step-8);
+}
+.seal::before, .medal::before{
+  content:"";
+  position:absolute;
+  inset:3px;
+  z-index:-1;
+  background:var(--medal-bg);
+  box-shadow:inset 0 0 0 4px var(--gold-bright);
+  clip-path:var(--step-6);
+}
+.seal svg, .medal svg{ width:39px; height:39px; }
+.seal.enemy, .medal-night{ --medal-bg: var(--night); }
+.medal-lg, .big-seal .seal{ width:112px; height:112px; }
+.medal-lg svg, .big-seal .seal svg{ width:91px; height:91px; }
+.char-card .emblem{ width:72px; height:72px; margin:0 auto 10px; }
+.char-card .emblem svg{ width:52px; height:52px; }
 
 /* ---------------- Combatant panels ---------------- */
 .combat-row{
@@ -179,21 +295,9 @@ button{ font-family:var(--font-display); cursor:pointer; }
   display:flex; align-items:center; gap:12px;
   transition:box-shadow .2s ease;
 }
-.combatant .seal{
-  width:52px; height:52px; flex:0 0 auto;
-  border-radius:50%;
-  border:2px solid var(--ink);
-  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.35), transparent 60%), var(--parchment-dim);
-  display:flex; align-items:center; justify-content:center;
-  color:var(--ink);
-  box-shadow:inset 0 0 0 3px rgba(255,251,238,.4);
-}
-.combatant.enemy .seal{ color:var(--ember); border-color:var(--ember); }
-.combatant .seal svg{ width:30px; height:30px; }
 .combatant .name{ font-family:var(--font-display); font-size:.98rem; margin-bottom:4px; }
 .combatant.hit{ animation:hitshake .35s ease; }
-.combatant.enemy.hit .seal{ box-shadow:0 0 0 4px rgba(140,50,38,.45); }
-.combatant.player.hit .seal{ box-shadow:0 0 0 4px rgba(140,50,38,.45); }
+.combatant.hit .seal{ --medal-bg: var(--ember); }
 @keyframes hitshake{
   0%,100%{ transform:translateX(0); }
   20%{ transform:translateX(-6px); }
@@ -212,18 +316,18 @@ button{ font-family:var(--font-display); cursor:pointer; }
   margin-bottom:4px; flex-wrap:wrap; gap:6px;
 }
 .badge{
-  display:inline-block; padding:3px 10px; border-radius:20px;
-  font-family:var(--font-display); font-size:.68rem; letter-spacing:.08em;
-  text-transform:uppercase; color:#fff;
+  display:inline-block; padding:5px 14px; clip-path:var(--step-6);
+  font-family:var(--font-display); font-size:.85rem; letter-spacing:.08em;
+  text-transform:uppercase; background:var(--ink); color:var(--cream);
 }
 .badge.easy{ background:var(--forest); }
-.badge.medium{ background:var(--gold); color:var(--night); }
+.badge.medium{ background:var(--gold-bright); color:var(--ink); }
 .badge.hard{ background:var(--ember); }
 
 .score-strip{
   display:flex; justify-content:space-between; align-items:center;
-  font-family:var(--font-display); font-size:.8rem; letter-spacing:.05em;
-  color:var(--gold); margin:2px 0 8px;
+  font-family:var(--font-display); font-size:.95rem; letter-spacing:.05em;
+  color:var(--gold-deep); margin:2px 0 8px;
 }
 .score-strip .streak{ color:var(--ember); font-weight:600; }
 .score-strip .streak[hidden]{ display:none; }
@@ -235,41 +339,66 @@ button{ font-family:var(--font-display); cursor:pointer; }
   margin:14px 0 18px;
 }
 .timer-row{ display:flex; align-items:center; gap:10px; margin:10px 0 14px; }
+/* 15 blocks, one per second; the fill drains behind the dividers. */
 .timer-track{
-  flex:1; height:10px; border-radius:6px; overflow:hidden;
-  background:rgba(42,32,21,.15); border:1px solid rgba(42,32,21,.25);
+  position:relative; flex:1; height:22px; overflow:hidden;
+  background:#3a2c1e; border:4px solid var(--ink);
 }
-.timer-fill{ height:100%; background:var(--forest); width:100%; }
+.timer-track::after{
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(90deg, transparent 0 calc(100% / 15 - 4px), var(--ink) 0 calc(100% / 15));
+}
+.timer-fill{ height:100%; background:var(--forest-bright); width:100%; }
 .timer-num{
   font-family:var(--font-display); font-variant-numeric:tabular-nums;
   min-width:2.4ch; text-align:right; color:var(--ink-soft); font-size:.95rem;
 }
-.timer-row.warn .timer-fill{ background:var(--gold); }
-.timer-row.danger .timer-fill{ background:var(--ember); }
+.timer-row.warn .timer-fill{ background:var(--gold-bright); }
+.timer-row.danger .timer-fill{ background:var(--doom-fire); }
 .timer-row.danger .timer-num{ color:var(--ember); font-weight:600; }
 @keyframes timerpulse{ 0%,100%{ opacity:1; } 50%{ opacity:.55; } }
 .timer-row.danger{ animation:timerpulse 1s ease-in-out infinite; }
 @media (prefers-reduced-motion:reduce){ .timer-row.danger{ animation:none; } }
 
+/* Progress blocks, e.g. legs of a road. */
+.pips{ display:flex; flex-wrap:wrap; gap:4px; }
+.pip{ width:18px; height:12px; background:var(--ink-soft); border:3px solid var(--ink); }
+.pip.is-done{ background:var(--gold-bright); }
+.pip.is-current{ background:var(--cream); }
+
 .options{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
 @media (max-width:560px){ .options{ grid-template-columns:1fr; } }
 .option{
-  text-align:left;
+  --btn-bg: var(--parchment);
+  --btn-hi: var(--parchment-light);
+  --btn-lo: var(--parchment-deep);
+  justify-content:flex-start;
+  min-height:52px;
+  padding:10px 40px 12px 16px;
   font-family:var(--font-body);
-  font-size:1rem;
-  background:rgba(255,251,238,.6);
-  border:1px solid rgba(42,32,21,.3);
-  border-radius:8px;
-  padding:12px 14px;
-  color:var(--ink);
-  transition:background .15s ease, border-color .15s ease, transform .1s ease;
-  text-transform:none;
+  font-size:1.15rem;
+  font-weight:400;
   letter-spacing:normal;
+  text-align:left;
+  text-transform:none;
 }
-.option:hover:not(:disabled){ border-color:var(--gold); background:rgba(255,251,238,.85); }
-.option:disabled{ cursor:default; }
-.option.correct{ background:rgba(63,90,55,.28); border-color:var(--forest); font-weight:600; }
-.option.wrong{ background:rgba(140,50,38,.22); border-color:var(--ember); }
+.option:disabled{ cursor:default; opacity:1; }
+.option.correct{ --btn-bg: var(--forest); --btn-hi: var(--forest-bright); --btn-lo: var(--forest-deep); --btn-fg: var(--cream); }
+.option.wrong{ --btn-bg: var(--ember); --btn-hi: var(--ember-bright); --btn-lo: var(--ember-deep); --btn-fg: var(--cream); }
+/* A mark as well as a colour. Generated content keeps textContent untouched. */
+.option.correct::after{ content:"\2713"; position:absolute; right:14px; }
+.option.wrong::after{ content:"\2717"; position:absolute; right:14px; }
+/* data-key="A" adds a key tile on the left, which then carries the mark. */
+.option[data-key]{ padding-left:56px; padding-right:14px; }
+.option[data-key]::after{
+  content:attr(data-key);
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+  background:var(--gold-bright); color:var(--ink); border:3px solid var(--ink);
+  font-size:.95rem; font-weight:700;
+}
+.option[data-key].correct::after{ content:"\2713"; }
+.option[data-key].wrong::after{ content:"\2717"; }
 
 .feedback-banner{
   margin-top:16px; padding:12px 16px; border-radius:8px;
@@ -308,7 +437,7 @@ button{ font-family:var(--font-display); cursor:pointer; }
   font-family:var(--font-display); fill:rgba(234,223,194,.6); font-size:12px; letter-spacing:.1em;
 }
 .transition-copy{
-  font-style:italic; color:var(--ink-soft); font-size:1.02rem; line-height:1.5; margin:14px 0 18px;
+  color:var(--ink-soft); font-size:1.02rem; line-height:1.5; margin:14px 0 18px;
 }
 .leg-heading{ text-align:center; margin-bottom:4px; }
 .leg-heading .num{ color:var(--ink-soft); font-size:.85rem; letter-spacing:.1em; text-transform:uppercase; }
@@ -332,9 +461,6 @@ button{ font-family:var(--font-display); cursor:pointer; }
 .screen-toolbar{
   display:flex; justify-content:flex-end; margin-bottom:2px;
 }
-.btn-tiny{
-  padding:5px 12px; font-size:.68rem; letter-spacing:.06em; box-shadow:none;
-}
 .continue-card{
   background:rgba(63,90,55,.14);
   border:1px solid var(--forest);
@@ -352,19 +478,14 @@ button{ font-family:var(--font-display); cursor:pointer; }
 .modal-overlay{
   position:fixed; inset:0;
   background:rgba(23,19,15,.55);
-  backdrop-filter:blur(2px);
   display:flex; align-items:center; justify-content:center;
   padding:20px;
   z-index:1000;
   animation:fadein .15s ease;
 }
 .modal-card{
-  width:100%; max-width:420px;
-  background:linear-gradient(180deg, rgba(255,251,238,.98), rgba(255,251,238,.94));
-  border:1px solid rgba(42,32,21,.3);
-  border-radius:14px;
-  box-shadow:0 18px 50px var(--shadow-soft);
-  padding:24px 22px 20px;
+  width:100%; max-width:440px;
+  padding:26px 22px 24px;
   text-align:center;
 }
 .modal-card h3{ font-size:1.15rem; margin:0 0 10px; }
@@ -375,9 +496,8 @@ button{ font-family:var(--font-display); cursor:pointer; }
 /* ---------------- Install prompt ---------------- */
 .install-banner{
   display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-  background:rgba(169,122,47,.16); border:1px solid var(--gold);
-  border-radius:10px; padding:10px 14px; margin:0 0 16px;
-  font-size:.85rem;
+  padding:16px 18px; margin:14px 0 0;
+  font-size:1rem;
 }
 .install-banner button{ white-space:nowrap; }
 
@@ -423,17 +543,8 @@ button{ font-family:var(--font-display); cursor:pointer; }
 .in-battle .stage{
   max-width:min(880px, 56.4vw);
   padding:clamp(18px, 2.7vw, 40px);
-  background:linear-gradient(180deg, rgba(250,244,226,.9), rgba(236,232,208,.88));
-  border-color:rgba(255,251,238,.75);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
 }
 .in-battle .combatant{ background:rgba(255,251,238,.6); }
-.in-battle .option{ background:#faf5e6; }
-.in-battle .option:hover:not(:disabled){ background:#fffdf5; }
-.in-battle .option.correct{ background:#c9d3b4; }
-.in-battle .option.wrong{ background:#e3bfb0; }
-.in-battle .score-strip{ color:#7d5615; }
 
 /* Too narrow for fighters beside the card: the scene becomes a banner above it. */
 @media (max-width:900px){
@@ -449,3 +560,16 @@ button{ font-family:var(--font-display); cursor:pointer; }
   .fighter-enemy{ left:77%; }
 }
 @media (prefers-reduced-motion:reduce){ .fighter{ animation:none; } }
+
+/* ---------------- Motion and forced colours ---------------- */
+@media (prefers-reduced-motion:reduce){
+  .btn, .char-card{ transition:none; }
+  .btn:active:not(:disabled), .char-card:hover, .char-card:focus-visible{ transform:none; }
+  .feedback-banner{ animation:none; }
+}
+@media (forced-colors:active){
+  .panel, .stage, .modal-card, .install-banner, .btn, .seal, .medal, .badge{ clip-path:none; border:2px solid CanvasText; }
+  .panel::before, .panel::after, .stage::before, .stage::after,
+  .modal-card::before, .modal-card::after, .install-banner::before, .install-banner::after,
+  .btn::before, .seal::before, .medal::before, .timer-track::after{ display:none; }
+}
