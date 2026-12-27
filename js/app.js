@@ -337,25 +337,24 @@ function renderTransition(){
 
   app.innerHTML = '';
   app.appendChild(el(`
-    <div class="stage">
-      <div class="screen-toolbar">
-        <button class="btn btn-ghost btn-tiny" id="exit-btn">Exit to Menu</button>
-      </div>
-      <div class="leg-heading">
-        <p class="num">Leg ${leg.id} of ${leg.total}</p>
-        <h2>${leg.shortName}</h2>
-      </div>
-      <div class="map-wrap" id="map-wrap"></div>
-      <p class="transition-copy">${leg.flavor}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          ${seal(enemy.icon, 'enemy')}
-          <div>
-            <div class="name">A foe blocks the way:</div>
-            <div style="font-family:var(--font-display);font-weight:600;">${enemy.name}</div>
-          </div>
+    <div class="journey on-dark">
+      <header class="journey-head">
+        <button type="button" class="btn btn-ghost btn-tiny" id="exit-btn" aria-label="Exit to menu">◀ Menu</button>
+        <div class="leg-heading">
+          <p class="num">Leg ${leg.id} of ${leg.total}</p>
+          <h2 class="pixel-title">${leg.shortName}</h2>
         </div>
-        <button class="btn btn-ember" id="continue-btn" disabled>Continue the Journey →</button>
+        <div class="pips" role="img" aria-label="Leg ${leg.id} of ${leg.total}">${legPipsHTML(leg.id, leg.total)}</div>
+      </header>
+      <div class="map-wrap panel panel-night" id="map-wrap"></div>
+      <div class="foe-panel panel">
+        ${seal(enemy.icon, 'enemy')}
+        <div class="foe-copy">
+          <p class="label">A foe blocks the way</p>
+          <p class="foe-name">${enemy.name}</p>
+          <p class="transition-copy">${leg.flavor}</p>
+        </div>
+        <button type="button" class="btn btn-ember" id="continue-btn" disabled>Onward ▶</button>
       </div>
     </div>
   `));
@@ -395,6 +394,14 @@ function renderTransition(){
   });
 }
 
+/** One block per leg: walked, current, still ahead. */
+function legPipsHTML(current, total){
+  return Array.from({ length: total }, (_, i) => {
+    const state = i + 1 < current ? ' is-done' : i + 1 === current ? ' is-current' : '';
+    return `<span class="pip${state}"></span>`;
+  }).join('');
+}
+
 /** Illustrated battle art for the active leg, or null if it has none yet. */
 function currentScene(){
   return engine.legs[engine.legIndex].scene;
@@ -406,27 +413,25 @@ function renderQuestion(){
   showBattleScene(currentScene());
   app.innerHTML = '';
   app.appendChild(el(`
-    <div class="stage">
+    <div class="stage question">
       <div class="leg-strip">
-        <span>Leg ${v.legNum} of ${v.legTotal} — ${v.legShortName}</span>
-        <span style="display:flex;align-items:center;gap:10px;">
-          ${difficultyBadge(v.difficulty)}
-          <button class="btn btn-ghost btn-tiny" id="exit-btn">Exit to Menu</button>
-        </span>
+        <span class="leg-where">Leg ${v.legNum} of ${v.legTotal}<span class="leg-name"> · ${v.legShortName}</span></span>
+        ${difficultyBadge(v.difficulty)}
+        <button type="button" class="btn btn-ghost btn-tiny" id="exit-btn" aria-label="Exit to menu">Menu</button>
       </div>
       <div class="score-strip">
-        <span id="score-readout">Score: ${v.score}</span>
+        <span id="score-readout">Score ${v.score}</span>
         <span id="streak-readout" class="streak"${v.streak > 1 ? '' : ' hidden'}>Streak ×${v.streak}</span>
       </div>
       <div class="combat-row">
-        <div class="combatant player" id="player-panel">
+        <div class="combatant player panel" id="player-panel">
           ${seal(JOURNEYS[engine.character].icon)}
           <div>
             <div class="name">${JOURNEYS[engine.character].label}</div>
             ${heartsRow(v.player.halfHearts, v.player.maxHalfHearts, 'ember')}
           </div>
         </div>
-        <div class="combatant enemy" id="enemy-panel">
+        <div class="combatant enemy panel" id="enemy-panel">
           ${seal(v.enemy.icon, 'enemy')}
           <div>
             <div class="name">${v.enemy.name}</div>
@@ -447,8 +452,9 @@ function renderQuestion(){
   app.querySelector('#exit-btn').addEventListener('click', exitToMenu);
 
   const optionsWrap = app.querySelector('#options');
-  v.options.forEach(opt => {
-    const b = el(`<button class="btn option" type="button">${opt}</button>`);
+  v.options.forEach((opt, i) => {
+    // The A-D tag is drawn from data-key, so textContent stays the bare answer.
+    const b = el(`<button class="btn option" type="button" data-key="${'ABCD'[i] || i + 1}">${opt}</button>`);
     b.addEventListener('click', () => handleAnswer(opt, optionsWrap, v, false));
     optionsWrap.appendChild(b);
   });
@@ -534,7 +540,7 @@ function handleAnswer(selected, optionsWrap, view, isTimeout){
 
   // Refresh the running score/streak readout the same way.
   const scoreReadout = app.querySelector('#score-readout');
-  if (scoreReadout) scoreReadout.textContent = `Score: ${result.score}`;
+  if (scoreReadout) scoreReadout.textContent = `Score ${result.score}`;
   const streakReadout = app.querySelector('#streak-readout');
   if (streakReadout){
     streakReadout.hidden = result.streak <= 1;
@@ -542,19 +548,21 @@ function handleAnswer(selected, optionsWrap, view, isTimeout){
   }
 
   const slot = app.querySelector('#feedback-slot');
-  const dmgLine = result.correct
-    ? `${view.enemy.name} reels — a heart of damage dealt! +${result.pointsEarned} pts` +
+  const headline = result.correct
+    ? `Correct! ${view.enemy.name}: one heart of damage dealt.`
+    : `${isTimeout ? "Time's up." : 'Not quite.'} That costs half a heart.`;
+  const detail = result.correct
+    ? `+${result.pointsEarned} pts` +
       (result.streakBonus > 0 ? ` (includes +${result.streakBonus} streak bonus)` : '') +
-      (result.legBonus ? ` — leg cleared, +${result.legBonus} bonus!` : '')
-    : isTimeout
-      ? `Time's up — that costs half a heart. The answer was: ${result.correctAnswer}.`
-      : `A wrong turn costs you half a heart. The answer was: ${result.correctAnswer}.`;
+      (result.legBonus ? ` · leg cleared, +${result.legBonus} bonus!` : '')
+    : `The answer was: ${result.correctAnswer}.`;
   slot.appendChild(el(`
-    <div class="feedback-banner ${result.correct ? 'good' : 'bad'}">
-      <span>${result.correct ? '✓ Correct.' : (isTimeout ? '⏱ Too slow.' : '✗ Not quite.')} ${dmgLine}</span>
-      <button class="btn ${result.correct ? 'btn-forest' : 'btn-ember'}" id="next-btn">
-        ${nextButtonLabel(result.type)}
-      </button>
+    <div class="feedback-banner panel on-dark ${result.correct ? 'good panel-forest' : 'bad panel-ember'}" role="status">
+      <div class="feedback-copy">
+        <p class="feedback-head">${headline}</p>
+        <p>${detail}</p>
+      </div>
+      <button type="button" class="btn" id="next-btn">${nextButtonLabel(result.type)}</button>
     </div>
   `));
 
@@ -563,8 +571,8 @@ function handleAnswer(selected, optionsWrap, view, isTimeout){
 
 function nextButtonLabel(type){
   if (type === 'GAME_OVER') return 'See what became of the Ring';
-  if (type === 'LEG_CLEARED') return 'Onward →';
-  return 'Next Question →';
+  if (type === 'LEG_CLEARED') return 'Onward ▶';
+  return 'Next ▶';
 }
 
 function advanceAfterAnswer(type){

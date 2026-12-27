@@ -14,7 +14,9 @@ red-book-road/
 ├── manifest.json          Web app manifest (PWA installability)
 ├── service-worker.js     Offline app-shell cache
 ├── css/
-│   └── styles.css         All styling (parchment/wax-seal design system)
+│   ├── styles.css         All styling (pixel-art design system; reusable classes are
+│   │                       listed at the top of the file)
+│   └── sprites.css        Sizing and stance anchors for the battle sprite strips
 ├── js/
 │   ├── game-engine.js     Sim layer: state machine, hearts, damage, leg/question flow,
 │   │                       and the buildRunRecord/isNewBestRun helpers used to summarize
@@ -44,6 +46,8 @@ red-book-road/
 │   └── app.js               Render/controller layer: builds one GameEngine per character
 │                             group at boot, DOM rendering, the question timer, the
 │                             exit-to-menu/continue flow, and PWA install wiring.
+├── docs/
+│   └── sprite-list.md      Every backdrop and sprite the battle scenes use
 ├── art/sprite-sheets/      Source character sheets (not loaded by the game)
 ├── assets/
 │   ├── backdrops/          Painted battle backdrops
@@ -57,6 +61,8 @@ red-book-road/
     ├── game-engine.test.js  node:test unit tests for the sim layer
     ├── best-run.test.js      node:test unit tests for best-run persistence (fake storage)
     ├── illustrated-map.test.js  node:test unit tests for the trail and the painted map's route data
+    ├── battle-art.test.js   node:test checks that every leg's battle art exists, is precached,
+    │                         sized in CSS and listed in docs/sprite-list.md
     └── smoke-test.js         jsdom-driven end-to-end smoke test across the real files
 ```
 
@@ -83,7 +89,7 @@ then open the printed `http://localhost:...` URL.
 ## Running the tests
 
 ```
-node --test tests/game-engine.test.js tests/best-run.test.js tests/illustrated-map.test.js
+node --test tests/*.test.js
 ```
 
 `game-engine.test.js` covers the state machine (every transition,
@@ -135,7 +141,8 @@ shell so the game keeps working offline.
 1. Put the character sheet in `art/sprite-sheets/`, describe its frames in
    `scripts/make_sprites.py`, and run it (`pip install pillow` first). Frame order is
    always 2 idle, 3 attack, 2 hit.
-2. Add a `.sprite-<name>` rule in `css/styles.css` with the cell's aspect ratio and anchor.
+2. Add a `.sprite-<name>` rule in `css/sprites.css` with the cell's aspect ratio and anchor,
+   and list the file in `docs/sprite-list.md`.
 3. Put the backdrop in `assets/backdrops/` as a `.jpg`.
 4. Add `scene: { backdrop, player, enemy }` to the leg's metadata in `js/data.js`, and
    list the new files in `service-worker.js` (bumping `CACHE_NAME`).

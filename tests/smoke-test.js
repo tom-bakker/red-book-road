@@ -91,7 +91,8 @@ async function main(){
   console.log('continue card text:', continueCardText);
   if (!continueCardText.includes('Frodo')) throw new Error('Continue card should name the chosen character');
   if (!continueCardText.includes('Shire')) throw new Error('Continue card should name the current leg');
-  if (!continueCardText.includes('3 of 3 hearts')) throw new Error('Continue card should report hearts remaining (expected full health, no wrong answers yet)');
+  const cardHearts = q(doc, '.continue-card .hearts').getAttribute('aria-label');
+  if (cardHearts !== '3 of 3 hearts') throw new Error('Continue card should report hearts remaining (expected full health, no wrong answers yet)');
 
   const continueJourneyBtn = q(doc, '#continue-journey-btn');
   if (!continueJourneyBtn) throw new Error('Expected a Continue Journey button');
@@ -169,12 +170,12 @@ async function main(){
 
   if (q(doc, '#map-wrap image') || !q(doc, '#map-wrap .map-label')) throw new Error('Merry & Pippin should keep the hand-inked map');
 
-  // 8) A leg with no art yet must still play, on the plain page.
-  const plainLegBtn = q(doc, '#continue-btn');
-  plainLegBtn.disabled = false;
-  click(window, plainLegBtn);
-  if (!q(doc, '.prompt')) throw new Error('Expected a question on the un-illustrated leg');
-  if (q(doc, '.battle-scene')) throw new Error('Un-illustrated legs should not show a battle scene');
+  // 8) Every leg has a scene now (placeholder art until the real art arrives).
+  const legBtn = q(doc, '#continue-btn');
+  legBtn.disabled = false;
+  click(window, legBtn);
+  if (!q(doc, '.prompt')) throw new Error('Expected a question on the new journey');
+  if (!q(doc, ".battle-scene")) throw new Error("Expected a battle scene on the Amon Hen leg");
 
   console.log('MULTI-FILE SMOKE TEST PASSED');
   window.close();
