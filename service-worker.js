@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v8'; // bumped: card text contrast, H glyph
+const CACHE_NAME = 'red-book-road-v10'; // bumped: capital C from Jersey 25
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -62,7 +62,7 @@ const PRECACHE_ASSETS = [
 // Same URLs as the <link> tags in index.html.
 const FONT_STYLESHEETS = [
   'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap',
-  'https://fonts.googleapis.com/css2?family=Jersey+25&text=0123456789H&display=swap'
+  'https://fonts.googleapis.com/css2?family=Jersey+25&text=0123456789CH&display=swap'
 ];
 
 // Best effort: a blocked or unreachable font host must not fail the install,
