@@ -13,6 +13,7 @@
 const { JOURNEYS } = window.LOTR_DATA;
 const { buildIconDefsSVG } = window.LOTR_ICONS;
 const { buildMapSVG } = window.LOTR_MAP;
+const { preloadBattleScene, showBattleScene, clearBattleScene, playExchange } = window.LOTR_BATTLE_SCENE;
 const { loadBestRun, saveBestRunIfBetter } = window.LotrBestRun;
 
 // One GameEngine per character group, built once at boot — each group walks
@@ -181,6 +182,7 @@ function cancelTimersAndAnims(){
    when a journey is already underway) ---------- */
 function renderMainMenu(){
   cancelTimersAndAnims();
+  clearBattleScene();
   const inProgress = engine !== null && RESUMABLE_STATES.has(engine.state);
 
   app.innerHTML = '';
@@ -291,6 +293,8 @@ function goToLegStart(evt){
 
 function renderTransition(){
   cancelTimersAndAnims();
+  clearBattleScene();
+  preloadBattleScene(currentScene());
   const { leg, enemy } = currentLegInfo;
   const from = previousMapPoint || leg.mapPoint;
   const to = leg.mapPoint;
@@ -362,9 +366,15 @@ function renderTransition(){
   });
 }
 
+/** Illustrated battle art for the active leg, or null if it has none yet. */
+function currentScene(){
+  return engine.legs[engine.legIndex].scene;
+}
+
 /* ---------- Screen: question + inline feedback ---------- */
 function renderQuestion(){
   const v = currentQuestionView;
+  showBattleScene(currentScene());
   app.innerHTML = '';
   app.appendChild(el(`
     <div class="stage">
@@ -481,6 +491,8 @@ function handleAnswer(selected, optionsWrap, view, isTimeout){
     else if (b.textContent === selected && !result.correct) b.classList.add('wrong');
   });
 
+  playExchange(result.correct ? 'player' : 'enemy');
+
   const playerPanel = app.querySelector('#player-panel');
   const enemyPanel = app.querySelector('#enemy-panel');
   const hitPanel = result.correct ? enemyPanel : playerPanel;
@@ -548,6 +560,7 @@ function advanceAfterAnswer(type){
 /* ---------- Screen: game over ---------- */
 function renderGameOver(stats, saveResult){
   cancelTimersAndAnims();
+  clearBattleScene();
   app.innerHTML = '';
   app.appendChild(el(`
     <div class="stage end-screen">
@@ -571,6 +584,7 @@ function renderGameOver(stats, saveResult){
 /* ---------- Screen: victory ---------- */
 function renderVictory(stats, saveResult){
   cancelTimersAndAnims();
+  clearBattleScene();
   app.innerHTML = '';
   app.appendChild(el(`
     <div class="stage end-screen">

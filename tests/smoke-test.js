@@ -14,13 +14,13 @@ const { JSDOM } = require('jsdom');
 // jsdom's own internal VM context instead of going through script elements.
 async function boot(){
   const root = path.join(__dirname, '..');
-  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/app.js'];
+  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/battle-scene.js', 'js/app.js'];
   const html = `<!DOCTYPE html><html><head></head><body><div id="app"></div></body></html>`;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
     resources: 'usable',
     pretendToBeVisual: true,
-    url: 'file://' + root + '/index.html'
+    url: 'http://localhost/index.html' // file:// is an opaque origin, where jsdom blocks localStorage
   });
   const vmContext = dom.getInternalVMContext();
   for (const f of files){
@@ -68,6 +68,11 @@ async function main(){
   exitBtn = q(doc, '#exit-btn');
   if (!exitBtn) throw new Error('Expected an Exit to Menu button on the question screen');
 
+  // The Shire is illustrated: backdrop plus both fighters.
+  if (!q(doc, '.battle-backdrop')) throw new Error('Expected the Shire backdrop during the battle');
+  if (!q(doc, '.fighter-player.sprite-frodo-sam')) throw new Error('Expected the Frodo & Sam sprite');
+  if (!q(doc, '.fighter-enemy.sprite-black-rider')) throw new Error('Expected the Black Rider sprite');
+
   const promptBeforeExit = q(doc, '.prompt').textContent;
   const playerHeartsBeforeExit = q(doc, '#player-panel .hearts').innerHTML;
   console.log('question before exit:', promptBeforeExit);
@@ -77,6 +82,7 @@ async function main(){
   await new Promise(r => setTimeout(r, 30));
 
   if (q(doc, '.prompt')) throw new Error('Should have left the question screen after exiting to menu');
+  if (q(doc, '.battle-scene')) throw new Error('Battle scene should be cleared on the main menu');
   const continueCard = q(doc, '.continue-card');
   if (!continueCard) throw new Error('Expected a "journey in progress" continue card after exiting mid-question');
   const continueCardText = continueCard.textContent.replace(/\s+/g, ' ').trim();
@@ -111,6 +117,10 @@ async function main(){
   const options = qa(doc, '.option');
   click(window, options[0]);
   await new Promise(r => setTimeout(r, 30));
+  const wasCorrect = Boolean(q(doc, '.feedback-banner.good'));
+  const [attacker, defender] = wasCorrect ? ['player', 'enemy'] : ['enemy', 'player'];
+  if (!q(doc, `.fighter-${attacker}.is-attacking`)) throw new Error(`Expected the ${attacker} to attack`);
+  if (!q(doc, `.fighter-${defender}.is-hit`)) throw new Error(`Expected the ${defender} to be hit`);
   const nextBtn = q(doc, '#next-btn');
   if (!nextBtn) throw new Error('Expected a feedback Next button after answering');
   click(window, nextBtn);
@@ -154,6 +164,13 @@ async function main(){
   if (!legHeadingAfterRestart || !legHeadingAfterRestart.textContent.includes('Amon Hen')) {
     throw new Error('Start Anew onto Merry & Pippin should begin at their own leg 1 (Amon Hen), not the Shire');
   }
+
+  // 8) A leg with no art yet must still play, on the plain page.
+  const plainLegBtn = q(doc, '#continue-btn');
+  plainLegBtn.disabled = false;
+  click(window, plainLegBtn);
+  if (!q(doc, '.prompt')) throw new Error('Expected a question on the un-illustrated leg');
+  if (q(doc, '.battle-scene')) throw new Error('Un-illustrated legs should not show a battle scene');
 
   console.log('MULTI-FILE SMOKE TEST PASSED');
   window.close();

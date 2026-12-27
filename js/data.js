@@ -187,7 +187,9 @@ const FRODOSAM_LEG_META = {
     shortName: "The Shire & Old Forest",
     enemy: { name: "Black Riders (Nazgûl)", icon: "emblem-nazgul" },
     mapPoint: { x: 100, y: 120 },
-    flavor: "Your journey begins. Leaving Bag End behind, you and your companions slip quietly out of Hobbiton toward the wilds of the Old Forest."
+    flavor: "Your journey begins. Leaving Bag End behind, you and your companions slip quietly out of Hobbiton toward the wilds of the Old Forest.",
+    // Illustrated battle art: names of files in assets/backdrops and assets/sprites.
+    scene: { backdrop: "shire", player: "frodo-sam", enemy: "black-rider" }
   },
   "2. Bree & Weathertop": {
     shortName: "Bree & Weathertop",

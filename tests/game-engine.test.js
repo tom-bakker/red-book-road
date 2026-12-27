@@ -42,6 +42,13 @@ test('buildLegs groups questions in first-seen leg order and throws on missing m
   assert.throws(() => buildLegs(makeRawQuestions(), {}), /No leg metadata/);
 });
 
+test('buildLegs carries optional scene art and defaults to null', () => {
+  const scene = { backdrop: 'b', player: 'p', enemy: 'e' };
+  const legs = buildLegs(makeRawQuestions(), { ...META, A: { ...META.A, scene } });
+  assert.deepEqual(legs[0].scene, scene);
+  assert.equal(legs[1].scene, null);
+});
+
 test('heartsDisplay renders full/half/empty correctly', () => {
   assert.deepEqual(heartsDisplay(6, 6), ['full', 'full', 'full']);
   assert.deepEqual(heartsDisplay(5, 6), ['full', 'full', 'half']);
