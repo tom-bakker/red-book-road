@@ -8,16 +8,11 @@
 // rather than reading a single global route, since every journey now walks
 // a different path across the same shared map background.
 //
-// Route shape (Frodo & Sam, for reference): traces their own road from the
-// Shire to Mount Doom (not the composite route of the whole Fellowship) —
-// Rivendell, south along the Misty Mountains to Moria, Lothlórien, and down
-// to Amon Hen where the Fellowship breaks, then a deliberate bow west into
-// Rohan before bending back east through the Dead Marshes/Ithilien toward
-// Mordor: an intentional in-game detour, not a claim that Frodo and Sam
-// visited Edoras in the books. Because route segments are just drawn
-// waypoint-to-waypoint in order (see routeSegs below), placing a waypoint
-// off the direct line between its neighbors is all that's needed to render
-// a visible loop — no special-cased "detour" drawing logic required.
+// Frodo & Sam walk the painted map in illustrated-map.js instead.
+//
+// Route segments are just drawn waypoint-to-waypoint in order (see routeSegs
+// below), so placing a waypoint off the direct line between its neighbors is
+// all that's needed to render a visible detour.
 // ============================================================================
 'use strict';
 

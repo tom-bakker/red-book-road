@@ -182,11 +182,13 @@ const FRODOSAM_QUESTIONS = [
 {"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Hard","name":"What was the name of the ash-covered volcanic plateau of Mordor that Frodo and Sam had to cross to reach Mount Doom?","answer":"Gorgoroth","options":["Gorgoroth","Nurn","Udûn","Lithlad"]}
 ];
 
+// mapPoint and mapRoad are pixel positions on assets/maps/middle-earth.webp.
+// mapRoad lists the bends between the previous leg's stop and this one.
 const FRODOSAM_LEG_META = {
   "1. The Shire & Old Forest": {
     shortName: "The Shire & Old Forest",
     enemy: { name: "Black Riders (Nazgûl)", icon: "emblem-nazgul" },
-    mapPoint: { x: 100, y: 120 },
+    mapPoint: { x: 334, y: 233 },
     flavor: "Your journey begins. Leaving Bag End behind, you and your companions slip quietly out of Hobbiton toward the wilds of the Old Forest.",
     // Illustrated battle art: names of files in assets/backdrops and assets/sprites.
     scene: { backdrop: "shire", player: "frodo-sam", enemy: "black-rider" }
@@ -194,49 +196,62 @@ const FRODOSAM_LEG_META = {
   "2. Bree & Weathertop": {
     shortName: "Bree & Weathertop",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 230, y: 150 },
+    mapPoint: { x: 521, y: 203 },
+    // By the painted road to Bree, then on to Weathertop.
+    mapRoad: [[352, 229], [376, 218], [405, 213], [428, 214], [444, 220], [462, 216], [478, 205], [500, 202]],
     flavor: "Beyond the Shire's borders the road grows wary. Ahead lies the walled town of Bree, and the dark hill of Weathertop beyond it."
   },
   "3. Rivendell & The Council": {
     shortName: "Rivendell & The Council",
     enemy: { name: "The Nine Ringwraiths", icon: "emblem-ninewraiths" },
-    mapPoint: { x: 345, y: 110 },
+    mapPoint: { x: 646, y: 215 },
+    mapRoad: [[546, 202], [570, 206], [592, 215], [618, 216]],
     flavor: "Wounded and pursued, you flee east along the Road, chased by shadow, until the hidden valley of Rivendell opens before you."
   },
   "4. Misty Mountains & Moria": {
     shortName: "Misty Mountains & Moria",
     enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
-    mapPoint: { x: 400, y: 230 },
+    mapPoint: { x: 640, y: 338 },
+    // Down the mountains' western side to the gates of Moria.
+    mapRoad: [[670, 214], [679, 230], [660, 250], [634, 266], [610, 284], [601, 306], [608, 328]],
     flavor: "The Fellowship turns south along the mountains for the high pass of Caradhras — but the mountain refuses them, and the road turns instead into darkness underground."
   },
   "5. Lothlórien & Amon Hen": {
     shortName: "Lothlórien & Amon Hen",
     enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
-    mapPoint: { x: 460, y: 350 },
+    mapPoint: { x: 797, y: 336 },
+    mapRoad: [[666, 347], [696, 353], [726, 352], [750, 345], [774, 341]],
     flavor: "Grief-stricken, the Fellowship presses out of the mines into the golden woods beyond Moria's eastern gate, then south along the Anduin's shore to the shadow of Amon Hen."
   },
   "6. Rohan, Isengard & Helm's Deep": {
     shortName: "Rohan & Helm's Deep",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 270, y: 440 },
+    mapPoint: { x: 599, y: 453 },
+    // South along the Anduin past Amon Hen, then west across Rohan.
+    mapRoad: [[800, 364], [814, 394], [818, 430], [804, 462], [776, 483], [748, 491], [712, 498], [676, 501], [650, 498], [628, 489], [612, 480], [606, 466]],
     flavor: "At Amon Hen the Fellowship is scattered — but before your own road turns east, it bends west first. A detour across the plains of Rohan, to Edoras's golden hall and the horn-walls of Helm's Deep."
   },
   "7. Dead Marshes & Ithilien": {
     shortName: "Dead Marshes & Ithilien",
     enemy: { name: "Gollum", icon: "emblem-gollum" },
-    mapPoint: { x: 610, y: 420 },
+    mapPoint: { x: 887, y: 486 },
+    // Back over the same Rohan road, then east past the Emyn Muil.
+    mapRoad: [[606, 466], [612, 480], [628, 489], [650, 498], [676, 501], [712, 498], [748, 498], [786, 514], [818, 517], [838, 496], [862, 487]],
     flavor: "The Rohan road behind you, you and Sam turn east once more — alone but for a strange guide — into the reeking Dead Marshes and the tangled eaves of Ithilien, on Mordor's very doorstep."
   },
   "8. Gondor & Minas Tirith": {
     shortName: "Gondor & Minas Tirith",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 560, y: 495 },
+    mapPoint: { x: 861, y: 598 },
+    mapRoad: [[895, 502], [890, 528], [893, 554], [893, 576], [880, 592]],
     flavor: "Far to the west, the white city rises under siege — Minas Tirith, last hope of Men, ringed by the shadow of the East."
   },
   "9. Cirith Ungol, Mordor & Mount Doom": {
     shortName: "Cirith Ungol & Mount Doom",
     enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
-    mapPoint: { x: 790, y: 470 },
+    mapPoint: { x: 1004, y: 547 },
+    // By Cirith Ungol, then the ash road to the Mountain.
+    mapRoad: [[880, 597], [901, 597], [918, 604], [950, 606], [985, 605], [1005, 597], [1003, 581], [984, 575], [960, 575], [945, 566], [937, 549], [946, 539], [958, 542], [967, 551], [984, 553]],
     flavor: "Through ash and fume the final road climbs, past the watching Tower, to the fires at the Mountain's heart."
   }
 };
@@ -784,7 +799,9 @@ const JOURNEYS = {
     icon: "portrait-frodosam",
     blurb: "Ring-bearer and gardener, master and truest friend — one bears the weight of the Ring, the other refuses to let him bear it alone.",
     questions: FRODOSAM_QUESTIONS,
-    legMeta: FRODOSAM_LEG_META
+    legMeta: FRODOSAM_LEG_META,
+    // Painted map: names of files in assets/maps and assets/sprites.
+    illustratedMap: { image: "middle-earth", traveler: "frodo-sam" }
   },
   MerryPippin: {
     label: "Merry & Pippin",

@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v4'; // bumped: illustrated Shire battle scene
+const CACHE_NAME = 'red-book-road-v5'; // bumped: painted map for Frodo & Sam
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -15,8 +15,10 @@ const PRECACHE_ASSETS = [
   './js/data.js',
   './js/icons.js',
   './js/map.js',
+  './js/illustrated-map.js',
   './js/battle-scene.js',
   './js/app.js',
+  './assets/maps/middle-earth.webp',
   './assets/backdrops/shire.jpg',
   './assets/sprites/frodo-sam.webp',
   './assets/sprites/black-rider.webp',

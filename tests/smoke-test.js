@@ -14,7 +14,7 @@ const { JSDOM } = require('jsdom');
 // jsdom's own internal VM context instead of going through script elements.
 async function boot(){
   const root = path.join(__dirname, '..');
-  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/battle-scene.js', 'js/app.js'];
+  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/illustrated-map.js', 'js/battle-scene.js', 'js/app.js'];
   const html = `<!DOCTYPE html><html><head></head><body><div id="app"></div></body></html>`;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
@@ -54,6 +54,8 @@ async function main(){
   let heading = q(doc, '.leg-heading h2');
   console.log('leg heading:', heading.textContent);
   if (!heading.textContent.includes('Shire')) throw new Error('Expected the Shire as leg 1');
+
+  if (!q(doc, '#map-wrap image[href="assets/maps/middle-earth.webp"]')) throw new Error('Expected the painted map for Frodo & Sam');
 
   const continueLegBtn = q(doc, '#continue-btn');
   continueLegBtn.disabled = false;
@@ -164,6 +166,8 @@ async function main(){
   if (!legHeadingAfterRestart || !legHeadingAfterRestart.textContent.includes('Amon Hen')) {
     throw new Error('Start Anew onto Merry & Pippin should begin at their own leg 1 (Amon Hen), not the Shire');
   }
+
+  if (q(doc, '#map-wrap image') || !q(doc, '#map-wrap .map-label')) throw new Error('Merry & Pippin should keep the hand-inked map');
 
   // 8) A leg with no art yet must still play, on the plain page.
   const plainLegBtn = q(doc, '#continue-btn');

@@ -35,6 +35,10 @@ red-book-road/
 │   ├── map.js               The hand-inked route map SVG builder. Takes each journey's own
 │   │                       waypoints as a parameter rather than reading a single global
 │   │                       route, since every character group walks a different path.
+│   ├── illustrated-map.js   The painted map and its animated pixel-art trail, used by journeys
+│   │                       with an `illustratedMap` in data.js (Frodo & Sam so far). Roads
+│   │                       between stops come from each leg's `mapRoad`. Small screens
+│   │                       zoom in on the current leg.
 │   ├── battle-scene.js      The illustrated battle stage (backdrop + animated fighters),
 │   │                       shown on legs whose metadata in data.js has a `scene`.
 │   └── app.js               Render/controller layer: builds one GameEngine per character
@@ -43,6 +47,7 @@ red-book-road/
 ├── art/sprite-sheets/      Source character sheets (not loaded by the game)
 ├── assets/
 │   ├── backdrops/          Painted battle backdrops
+│   ├── maps/               Painted journey maps
 │   └── sprites/            Generated animation strips (see scripts/make_sprites.py)
 ├── icons/                  Generated PWA icons (see scripts/make_icons.py)
 ├── scripts/
@@ -51,6 +56,7 @@ red-book-road/
 └── tests/
     ├── game-engine.test.js  node:test unit tests for the sim layer
     ├── best-run.test.js      node:test unit tests for best-run persistence (fake storage)
+    ├── illustrated-map.test.js  node:test unit tests for the trail and the painted map's route data
     └── smoke-test.js         jsdom-driven end-to-end smoke test across the real files
 ```
 
@@ -77,7 +83,7 @@ then open the printed `http://localhost:...` URL.
 ## Running the tests
 
 ```
-node --test tests/game-engine.test.js tests/best-run.test.js
+node --test tests/game-engine.test.js tests/best-run.test.js tests/illustrated-map.test.js
 ```
 
 `game-engine.test.js` covers the state machine (every transition,
@@ -90,7 +96,7 @@ load, per-character isolation, corrupt-data and storage-failure handling)
 against a fake in-memory storage.
 
 There's also an end-to-end smoke test that boots the real files (game
-engine, data, icons, map, app) in a jsdom environment and drives the UI —
+engine, data, icons, maps, app) in a jsdom environment and drives the UI —
 character select, question answering, exit/resume, and "Start Anew" onto a
 different character group:
 
