@@ -288,6 +288,14 @@ button{ font-family:var(--font-display); cursor:pointer; }
   border:1px solid rgba(0,0,0,.5);
 }
 .map-wrap svg{ width:100%; height:auto; display:block; }
+/* Trail on the painted map (illustrated-map.js): tan like the painted roads,
+   outlined like the painted labels. */
+.trail{ fill:#f3dc9c; }
+.trail-edge{ fill:#4a2d1a; }
+/* Pale rim so the travelers stand out on dark ground such as Mordor. */
+.map-traveler{ filter:drop-shadow(0 0 1.5px #fff3cf) drop-shadow(0 0 1.5px #fff3cf); }
+.trail[data-trail="ahead"]{ opacity:.9; }
+.trail-edge[data-edge="ahead"]{ opacity:.55; }
 .map-label{
   font-family:var(--font-display); fill:var(--parchment); font-size:15px; letter-spacing:.03em;
 }

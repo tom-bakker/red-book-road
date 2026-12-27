@@ -13,6 +13,7 @@
 const { JOURNEYS } = window.LOTR_DATA;
 const { buildIconDefsSVG } = window.LOTR_ICONS;
 const { buildMapSVG } = window.LOTR_MAP;
+const { mountIllustratedMap } = window.LOTR_ILLUSTRATED_MAP;
 const { preloadBattleScene, showBattleScene, clearBattleScene, playExchange } = window.LOTR_BATTLE_SCENE;
 const { loadBestRun, saveBestRunIfBetter } = window.LotrBestRun;
 
@@ -291,13 +292,35 @@ function goToLegStart(evt){
   renderTransition();
 }
 
+/**
+ * Draws the active journey's map into mapWrap: painted if it has one,
+ * otherwise the hand-inked one.
+ * @returns {{travelMs:number, paint:function(number):void}} paint(progress)
+ *   shows the travelers that far (0-1) along the road into the current leg
+ */
+function mountMap(mapWrap, leg){
+  const legIndex = leg.id - 1;
+  const { illustratedMap } = JOURNEYS[engine.character];
+  if (illustratedMap) return mountIllustratedMap(mapWrap, { illustratedMap, legs: engine.legs, legIndex });
+
+  const waypoints = waypointsForEngine(engine);
+  const to = leg.mapPoint;
+  const from = previousMapPoint || to;
+  return {
+    travelMs: 1400,
+    paint(progress){
+      const markerX = from.x + (to.x - from.x) * progress;
+      const markerY = from.y + (to.y - from.y) * progress;
+      mapWrap.innerHTML = buildMapSVG({ waypoints, upToIndex: legIndex, previousMapPoint, markerX, markerY, showMarker: true });
+    }
+  };
+}
+
 function renderTransition(){
   cancelTimersAndAnims();
   clearBattleScene();
   preloadBattleScene(currentScene());
   const { leg, enemy } = currentLegInfo;
-  const from = previousMapPoint || leg.mapPoint;
-  const to = leg.mapPoint;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   app.innerHTML = '';
@@ -330,25 +353,19 @@ function renderTransition(){
   const mapWrap = app.querySelector('#map-wrap');
   const continueBtn = app.querySelector('#continue-btn');
 
-  const waypoints = waypointsForEngine(engine);
-  function paint(mx, my, showMarker){
-    mapWrap.innerHTML = buildMapSVG({ waypoints, upToIndex: leg.id - 1, previousMapPoint, markerX: mx, markerY: my, showMarker });
-  }
+  const { travelMs, paint } = mountMap(mapWrap, leg);
 
   if (reduceMotion || !previousMapPoint){
-    paint(to.x, to.y, true);
+    paint(1);
   } else {
-    paint(from.x, from.y, true);
-    const duration = 1400; // ms
+    paint(0);
     let startTime = null;
     function tick(now){
       if (startTime === null) startTime = now;
       const elapsed = now - startTime;
-      const dt = Math.min(elapsed / duration, 1); // clamped progress, not frame-count based
+      const dt = Math.min(elapsed / travelMs, 1); // clamped progress, not frame-count based
       const eased = dt < 0.5 ? 2*dt*dt : 1 - Math.pow(-2*dt+2, 2)/2; // easeInOutQuad
-      const mx = from.x + (to.x - from.x) * eased;
-      const my = from.y + (to.y - from.y) * eased;
-      paint(mx, my, true);
+      paint(eased);
       if (dt < 1){
         markerAnim = { rafId: requestAnimationFrame(tick) };
       } else {

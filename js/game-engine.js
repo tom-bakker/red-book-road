@@ -106,6 +106,7 @@
         shortName: meta.shortName,
         enemy: meta.enemy,
         mapPoint: meta.mapPoint,
+        mapRoad: meta.mapRoad || [], // optional: bends on the way here, for illustrated maps
         flavor: meta.flavor,
         scene: meta.scene || null, // optional: not every leg is illustrated yet
         questions: byLeg.get(legName)
