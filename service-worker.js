@@ -5,13 +5,14 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v5'; // bumped: painted map for Frodo & Sam
+const CACHE_NAME = 'red-book-road-v6'; // bumped: pixel-art UI foundation
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
   './js/game-engine.js',
+  './js/best-run.js',
   './js/data.js',
   './js/icons.js',
   './js/map.js',
@@ -26,11 +27,30 @@ const PRECACHE_ASSETS = [
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'
 ];
+// Same URLs as the <link> tags in index.html.
+const FONT_STYLESHEETS = [
+  'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap',
+  'https://fonts.googleapis.com/css2?family=Jersey+25&text=0123456789&display=swap'
+];
+
+// Best effort: a blocked or unreachable font host must not fail the install,
+// the page falls back to monospace.
+function precacheFonts(cache){
+  return Promise.allSettled(FONT_STYLESHEETS.map(async (url) => {
+    const response = await fetch(url);
+    if (!response.ok) return;
+    const css = await response.clone().text();
+    await cache.put(url, response);
+    // A set: several weights share one file, and addAll rejects duplicates.
+    const files = new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1]));
+    await cache.addAll([...files]);
+  }));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_ASSETS))
+      .then((cache) => cache.addAll(PRECACHE_ASSETS).then(() => precacheFonts(cache)))
       .then(() => self.skipWaiting())
   );
 });
@@ -48,7 +68,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    // ignoreVary: the precached font files were fetched with other headers.
+    caches.match(event.request, { ignoreVary: true }).then((cached) => {
       if (cached) return cached;
       return fetch(event.request)
         .then((response) => {
