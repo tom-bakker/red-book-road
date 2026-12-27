@@ -107,6 +107,7 @@
         enemy: meta.enemy,
         mapPoint: meta.mapPoint,
         flavor: meta.flavor,
+        scene: meta.scene || null, // optional: not every leg is illustrated yet
         questions: byLeg.get(legName)
       };
     });

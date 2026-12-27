@@ -35,11 +35,18 @@ red-book-road/
 │   ├── map.js               The hand-inked route map SVG builder. Takes each journey's own
 │   │                       waypoints as a parameter rather than reading a single global
 │   │                       route, since every character group walks a different path.
+│   ├── battle-scene.js      The illustrated battle stage (backdrop + animated fighters),
+│   │                       shown on legs whose metadata in data.js has a `scene`.
 │   └── app.js               Render/controller layer: builds one GameEngine per character
 │                             group at boot, DOM rendering, the question timer, the
 │                             exit-to-menu/continue flow, and PWA install wiring.
+├── art/sprite-sheets/      Source character sheets (not loaded by the game)
+├── assets/
+│   ├── backdrops/          Painted battle backdrops
+│   └── sprites/            Generated animation strips (see scripts/make_sprites.py)
 ├── icons/                  Generated PWA icons (see scripts/make_icons.py)
 ├── scripts/
+│   ├── make_sprites.py     Cuts the source sheets into evenly spaced animation strips
 │   └── make_icons.py       Regenerates the icon PNGs (original art, no external assets)
 └── tests/
     ├── game-engine.test.js  node:test unit tests for the sim layer
@@ -116,6 +123,16 @@ To actually get the install prompt:
 
 Once installed, the service worker (`service-worker.js`) precaches the app
 shell so the game keeps working offline.
+
+## Adding illustrated battle art to a leg
+
+1. Put the character sheet in `art/sprite-sheets/`, describe its frames in
+   `scripts/make_sprites.py`, and run it (`pip install pillow` first). Frame order is
+   always 2 idle, 3 attack, 2 hit.
+2. Add a `.sprite-<name>` rule in `css/styles.css` with the cell's aspect ratio and anchor.
+3. Put the backdrop in `assets/backdrops/` as a `.jpg`.
+4. Add `scene: { backdrop, player, enemy }` to the leg's metadata in `js/data.js`, and
+   list the new files in `service-worker.js` (bumping `CACHE_NAME`).
 
 ## Regenerating icons
 

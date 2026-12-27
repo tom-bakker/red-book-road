@@ -372,3 +372,72 @@ button{ font-family:var(--font-display); cursor:pointer; }
   font-size:.85rem;
 }
 .install-banner button{ white-space:nowrap; }
+
+/* ---------------- Illustrated battle scene ----------------
+   Mounted by battle-scene.js, only on legs that have art. Every sprite strip
+   is one row of 7 equal frames: 0-1 idle, 2-4 attack, 5-6 hit, so frame n
+   sits at background-position-x = n / 6. */
+.battle-backdrop{
+  position:fixed; inset:0; z-index:-1;
+  background-size:cover; background-position:center;
+}
+.fighter{
+  --sprite-height:min(18.5vw, 42vh, 460px);
+  position:fixed; bottom:19.5%; z-index:5;
+  height:var(--sprite-height);
+  background-size:700% 100%; background-repeat:no-repeat;
+  pointer-events:none;
+  animation:fighter-idle 1.6s step-end infinite;
+}
+/* translateX puts each sprite's stance anchor (see make_sprites.py) on `left`. */
+.sprite-frodo-sam{ aspect-ratio:595 / 368; transform:translateX(-42%); }
+.sprite-black-rider{ aspect-ratio:415 / 368; transform:translateX(-55.4%); }
+.fighter-player{ left:11.5%; }
+.fighter-enemy{ left:89.3%; animation-delay:-.5s; }
+.fighter.is-attacking{ animation:fighter-attack .78s step-end 1; }
+/* Delayed so the blow lands on the attacker's slash frame. */
+.fighter.is-hit{ animation:fighter-hit .72s step-end .26s 1; }
+
+@keyframes fighter-idle{
+  0%{ background-position-x:0%; }
+  50%,100%{ background-position-x:16.6667%; }
+}
+@keyframes fighter-attack{
+  0%{ background-position-x:33.3333%; }
+  33%{ background-position-x:50%; }
+  66%,100%{ background-position-x:66.6667%; }
+}
+@keyframes fighter-hit{
+  0%{ background-position-x:83.3333%; }
+  45%,100%{ background-position-x:100%; }
+}
+
+.in-battle .stage{
+  max-width:min(880px, 56.4vw);
+  padding:clamp(18px, 2.7vw, 40px);
+  background:linear-gradient(180deg, rgba(250,244,226,.9), rgba(236,232,208,.88));
+  border-color:rgba(255,251,238,.75);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+}
+.in-battle .combatant{ background:rgba(255,251,238,.6); }
+.in-battle .option{ background:#faf5e6; }
+.in-battle .option:hover:not(:disabled){ background:#fffdf5; }
+.in-battle .option.correct{ background:#c9d3b4; }
+.in-battle .option.wrong{ background:#e3bfb0; }
+.in-battle .score-strip{ color:#7d5615; }
+
+/* Too narrow for fighters beside the card: the scene becomes a banner above it. */
+@media (max-width:900px){
+  .in-battle{ --banner-height:min(56.25vw, 32vh); }
+  .in-battle #app{ align-items:flex-start; padding-top:calc(var(--banner-height) - 10px); }
+  .in-battle .stage{ max-width:880px; }
+  .battle-backdrop{ position:absolute; inset:0 0 auto; height:var(--banner-height); background-position:center 80%; }
+  .fighter{
+    --sprite-height:calc(var(--banner-height) * .56);
+    position:absolute; bottom:auto; top:calc(var(--banner-height) * .36);
+  }
+  .fighter-player{ left:26%; }
+  .fighter-enemy{ left:77%; }
+}
+@media (prefers-reduced-motion:reduce){ .fighter{ animation:none; } }

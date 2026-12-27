@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v3'; // bumped: four character-group journeys, new maps/icons/questions
+const CACHE_NAME = 'red-book-road-v4'; // bumped: illustrated Shire battle scene
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -15,7 +15,11 @@ const PRECACHE_ASSETS = [
   './js/data.js',
   './js/icons.js',
   './js/map.js',
+  './js/battle-scene.js',
   './js/app.js',
+  './assets/backdrops/shire.jpg',
+  './assets/sprites/frodo-sam.webp',
+  './assets/sprites/black-rider.webp',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'

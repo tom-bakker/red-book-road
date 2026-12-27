@@ -1,0 +1,82 @@
+// ============================================================================
+// battle-scene.js — The illustrated battle stage: a painted backdrop with the
+// two combatants' animated sprites. Lives outside #app so it survives the
+// question-to-question re-renders (no flicker, no restarted animations).
+// Which art a leg uses is content, not code: see `scene` in data.js. Frame
+// timing and layout live in styles.css; sprite strips are built by
+// scripts/make_sprites.py.
+// ============================================================================
+'use strict';
+
+(function(){
+'use strict';
+const ACTION_CLASSES = ['is-attacking', 'is-hit'];
+
+let mounted = null; // { scene, root }
+
+const backdropUrl = scene => `assets/backdrops/${scene.backdrop}.jpg`;
+const spriteUrl = name => `assets/sprites/${name}.webp`;
+
+function prefersReducedMotion(){
+  return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+/** Warms the browser cache so the art doesn't pop in as the battle opens. */
+function preloadBattleScene(scene){
+  if (!scene) return;
+  [backdropUrl(scene), spriteUrl(scene.player), spriteUrl(scene.enemy)].forEach(url => {
+    new Image().src = url;
+  });
+}
+
+function buildFighter(side, name){
+  const fighter = document.createElement('div');
+  fighter.className = `fighter fighter-${side} sprite-${name}`;
+  fighter.style.backgroundImage = `url("${spriteUrl(name)}")`;
+  // The idle loop never ends, so this only fires for attack and hit.
+  fighter.addEventListener('animationend', () => fighter.classList.remove(...ACTION_CLASSES));
+  return fighter;
+}
+
+function clearBattleScene(){
+  if (!mounted) return;
+  mounted.root.remove();
+  document.body.classList.remove('in-battle');
+  mounted = null;
+}
+
+/** Shows a leg's scene; legs without illustrated art yet keep the plain page. */
+function showBattleScene(scene){
+  if (mounted && mounted.scene === scene) return;
+  clearBattleScene();
+  if (!scene) return;
+
+  const root = document.createElement('div');
+  root.className = 'battle-scene';
+  root.setAttribute('aria-hidden', 'true');
+  const backdrop = document.createElement('div');
+  backdrop.className = 'battle-backdrop';
+  backdrop.style.backgroundImage = `url("${backdropUrl(scene)}")`;
+  root.append(backdrop, buildFighter('player', scene.player), buildFighter('enemy', scene.enemy));
+
+  document.body.prepend(root);
+  document.body.classList.add('in-battle');
+  mounted = { scene, root };
+}
+
+function restartAction(fighter, actionClass){
+  fighter.classList.remove(...ACTION_CLASSES);
+  void fighter.offsetWidth; // force a reflow so a repeated action replays
+  fighter.classList.add(actionClass);
+}
+
+/** Plays one exchange: the attacker swings and the other side takes the hit. */
+function playExchange(attackerSide){
+  if (!mounted || prefersReducedMotion()) return;
+  const defenderSide = attackerSide === 'player' ? 'enemy' : 'player';
+  restartAction(mounted.root.querySelector(`.fighter-${attackerSide}`), 'is-attacking');
+  restartAction(mounted.root.querySelector(`.fighter-${defenderSide}`), 'is-hit');
+}
+
+window.LOTR_BATTLE_SCENE = { preloadBattleScene, showBattleScene, clearBattleScene, playExchange };
+})();
