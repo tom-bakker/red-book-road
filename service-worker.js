@@ -5,12 +5,13 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v6'; // bumped: pixel-art UI foundation
+const CACHE_NAME = 'red-book-road-v8'; // bumped: card text contrast, H glyph
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './css/styles.css',
+  './css/sprites.css',
   './js/game-engine.js',
   './js/best-run.js',
   './js/data.js',
@@ -23,6 +24,37 @@ const PRECACHE_ASSETS = [
   './assets/backdrops/shire.jpg',
   './assets/sprites/frodo-sam.webp',
   './assets/sprites/black-rider.webp',
+  './assets/backdrops/weathertop.jpg',
+  './assets/backdrops/rivendell.jpg',
+  './assets/backdrops/moria.jpg',
+  './assets/backdrops/amon-hen.jpg',
+  './assets/backdrops/helms-deep.jpg',
+  './assets/backdrops/dead-marshes.jpg',
+  './assets/backdrops/minas-tirith.jpg',
+  './assets/backdrops/mount-doom.jpg',
+  './assets/backdrops/rohan-plains.jpg',
+  './assets/backdrops/fangorn.jpg',
+  './assets/backdrops/isengard.jpg',
+  './assets/backdrops/pelennor.jpg',
+  './assets/backdrops/paths-of-dead.jpg',
+  './assets/backdrops/black-gate.jpg',
+  './assets/backdrops/orthanc-pinnacle.jpg',
+  './assets/backdrops/zirakzigil.jpg',
+  './assets/sprites/witch-king.webp',
+  './assets/sprites/nine-ringwraiths.webp',
+  './assets/sprites/balrog.webp',
+  './assets/sprites/ugluk.webp',
+  './assets/sprites/saruman.webp',
+  './assets/sprites/gollum.webp',
+  './assets/sprites/sauron.webp',
+  './assets/sprites/merry-pippin.webp',
+  './assets/sprites/grishnakh.webp',
+  './assets/sprites/wormtongue.webp',
+  './assets/sprites/three-hunters.webp',
+  './assets/sprites/king-of-the-dead.webp',
+  './assets/sprites/corsairs.webp',
+  './assets/sprites/mouth-of-sauron.webp',
+  './assets/sprites/gandalf.webp',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'
@@ -30,7 +62,7 @@ const PRECACHE_ASSETS = [
 // Same URLs as the <link> tags in index.html.
 const FONT_STYLESHEETS = [
   'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap',
-  'https://fonts.googleapis.com/css2?family=Jersey+25&text=0123456789&display=swap'
+  'https://fonts.googleapis.com/css2?family=Jersey+25&text=0123456789H&display=swap'
 ];
 
 // Best effort: a blocked or unreachable font host must not fail the install,

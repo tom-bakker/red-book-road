@@ -130,35 +130,45 @@ function showConfirmModal({ title, message, confirmLabel, cancelLabel, confirmCl
    cached in a variable) since a card renders long after the run that set
    the record. */
 function describeLegReached(best){
-  return best.outcome === 'VICTORY'
-    ? `Victory — all ${best.legsTotal} legs`
-    : `Leg ${best.legReached} of ${best.legsTotal}`;
+  return best.outcome === 'VICTORY' ? 'Victory' : `Leg ${best.legReached} of ${best.legsTotal}`;
 }
 
-/** Compact best-run line shown under a character card on the main menu. */
+/** Compact best-run block on a character card. Spans only: it sits in a button. */
 function bestRunCardHTML(characterKey){
   const best = loadBestRun(window.localStorage, characterKey);
-  if (!best) return '';
+  if (!best){
+    return `
+      <span class="best-run">
+        <span class="best-run-label text-soft">Not yet walked</span>
+        <span class="best-run-detail">The road awaits.</span>
+      </span>
+    `;
+  }
   return `
-    <div class="best-run">
-      <p class="best-run-label">Best run</p>
-      <p class="best-run-score">${best.score.toLocaleString()} pts</p>
-      <p class="best-run-detail">${describeLegReached(best)} · streak ×${best.bestStreak} · ${best.correct} right / ${best.wrong} wrong</p>
-    </div>
+    <span class="best-run">
+      <span class="best-run-label">Best run</span>
+      <span class="best-run-score">${best.score.toLocaleString()} pts</span>
+      <span class="best-run-detail">${describeLegReached(best)}</span>
+    </span>
   `;
+}
+
+/** One boxed number on the end screens. */
+function statTileHTML(value, label){
+  return `<div class="stat panel panel-dim"><span class="n">${value}</span><span class="l">${label}</span></div>`;
 }
 
 /** Fuller best-run stat row shown on the game-over/victory screens. */
 function bestRunEndScreenHTML(best, justSet){
   if (!best) return '';
   return `
-    <div class="best-run best-run-end">
-      <p class="best-run-label">${justSet ? 'New best run for this road!' : 'Best run for this road'}</p>
+    <div class="best-run-end panel panel-bronze">
+      <p class="label">${justSet ? 'New best run for this road!' : 'Best run for this road'}</p>
       <div class="stat-row">
-        <div class="stat"><span class="n">${best.score.toLocaleString()}</span><span class="l">score</span></div>
-        <div class="stat"><span class="n">${describeLegReached(best)}</span><span class="l">reached</span></div>
-        <div class="stat"><span class="n">×${best.bestStreak}</span><span class="l">best streak</span></div>
-        <div class="stat"><span class="n">${best.correct}/${best.wrong}</span><span class="l">right/wrong</span></div>
+        ${statTileHTML(best.score.toLocaleString(), 'score')}
+        ${statTileHTML(describeLegReached(best), 'reached')}
+        ${statTileHTML(`×${best.bestStreak}`, 'streak')}
+        ${statTileHTML(`${best.correct}/${best.wrong}`, 'right / wrong')}
       </div>
     </div>
   `;
@@ -175,6 +185,23 @@ function cancelTimersAndAnims(){
   if (markerAnim) { cancelAnimationFrame(markerAnim.rafId); markerAnim = null; }
 }
 
+/** The "journey in progress" bar above the character cards. */
+function continueCardHTML(){
+  const { halfHearts, maxHalfHearts } = engine.player;
+  const leg = currentLegInfo && currentLegInfo.leg;
+  return `
+    <div class="continue-card panel panel-forest on-dark">
+      ${seal(JOURNEYS[engine.character].icon)}
+      <div class="continue-info">
+        <p class="label">Journey in progress · leg ${leg ? leg.id : '?'} of ${engine.legs.length}</p>
+        <h2>${JOURNEYS[engine.character].label} · ${leg ? leg.shortName : ''}</h2>
+      </div>
+      ${heartsRow(halfHearts, maxHalfHearts, 'ember')}
+      <button type="button" class="btn" id="continue-journey-btn">Continue ▶</button>
+    </div>
+  `;
+}
+
 /* ---------- Screen: main menu (character select, with a Continue option
    when a journey is already underway) ---------- */
 function renderMainMenu(){
@@ -184,41 +211,30 @@ function renderMainMenu(){
 
   app.innerHTML = '';
   app.appendChild(el(`
-    <div class="stage">
-      <div class="title-block">
-        <p class="eyebrow">A trivia crawl across Middle-earth</p>
-        <h1>The Red Book Road</h1>
+    <div class="menu-screen shire-backdrop on-dark">
+      <header class="title-block">
+        <p class="label">A trivia crawl across Middle-earth</p>
+        <h1 class="pixel-title">The Red Book Road</h1>
         <p class="subtitle">Four roads through the War of the Ring. Answer true, or pay in hearts.</p>
-      </div>
+      </header>
       <div id="install-slot"></div>
-      <div class="rule"></div>
-      ${inProgress ? `
-        <div class="continue-card">
-          <p class="eyebrow">Journey in progress</p>
-          <h3>${JOURNEYS[engine.character].label} — ${currentLegInfo ? currentLegInfo.leg.shortName : ''}</h3>
-          <p>${heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s=>s!=='empty').length} of 3 hearts remain · leg ${currentLegInfo ? currentLegInfo.leg.id : '?'} of ${engine.legs.length}</p>
-          <button class="btn btn-forest" id="continue-journey-btn">Continue Journey →</button>
-        </div>
-        <p class="menu-divider-copy">Or leave it behind and begin again:</p>
-      ` : `<p style="text-align:center;color:var(--ink-soft);margin:0 0 4px;">Choose who carries the tale:</p>`}
+      ${inProgress ? continueCardHTML() : ''}
       <div class="char-grid">
         ${Object.entries(JOURNEYS).map(([key, c]) => `
-          <button class="char-card" data-char="${key}" tabindex="0">
+          <button type="button" class="char-card panel" data-char="${key}">
             ${seal(c.icon, 'emblem')}
-            <p>
-              <h3>${c.label}</h3>
-              <p>${c.blurb}</p>
-            </p>
+            <span class="char-name">${c.label}</span>
+            <span class="char-blurb">${c.blurb}</span>
             ${bestRunCardHTML(key)}
-            <span class="btn btn-forest" style="display:inline-block;">${inProgress ? 'Start Anew' : 'Choose'}</span>
+            <span class="btn btn-forest">${inProgress ? 'Start Anew' : 'Choose'}</span>
           </button>
         `).join('')}
       </div>
-      <p class="footer-note">3 hearts to protect · half a heart lost per wrong answer or a slow answer · every leg of every road holds a foe</p>
-      <p class="credit-note">Trivia content draws on lore from <a href="https://tolkiengateway.net/" target="_blank" rel="noopener noreferrer">Tolkien Gateway</a>.</p>
+      <footer class="menu-footer panel panel-night">
+        <p class="footer-note">3 hearts to protect · half a heart lost per wrong or slow answer · every leg holds a foe</p>
+        <p class="credit-note">Trivia lore from <a href="https://tolkiengateway.net/" target="_blank" rel="noopener noreferrer">Tolkien Gateway</a></p>
+      </footer>
     </div>
-
-
   `));
 
   renderInstallSlot();
@@ -570,52 +586,92 @@ function advanceAfterAnswer(type){
   renderQuestion();
 }
 
-/* ---------- Screen: game over ---------- */
-function renderGameOver(stats, saveResult){
+/* ---------- End screens ---------- */
+/** The first frame of a sprite strip, or the emblem medal for a leg with no scene. */
+function endArtHTML(spriteName, alt, iconId, sealClass){
+  if (!spriteName) return `<div class="big-seal">${seal(iconId, sealClass)}</div>`;
+  return `<div class="end-sprite sprite-${spriteName}" role="img" aria-label="${alt}" style="background-image:url('assets/sprites/${spriteName}.webp')"></div>`;
+}
+
+/** Takes the cell shape from the file, as battle-scene.js does, so new art of any size isn't stretched. */
+function fitEndSprite(sprite, spriteName){
+  const strip = new Image();
+  strip.onload = () => { sprite.style.aspectRatio = `${strip.naturalWidth / 7} / ${strip.naturalHeight}`; };
+  strip.src = `assets/sprites/${spriteName}.webp`;
+}
+
+/** "Gandalf falls", but "Frodo & Sam fall". */
+function verbFor(label, singular, plural){
+  return label.includes('&') ? plural : singular;
+}
+
+function renderEndScreen({ modifier, spriteName, art, heading, subtitle, score, tiles, saveResult, button }){
   cancelTimersAndAnims();
   clearBattleScene();
   app.innerHTML = '';
   app.appendChild(el(`
-    <div class="stage end-screen">
-      <div class="big-seal">${seal('emblem-nazgul','enemy')}</div>
-      <h1>The Road Ends Here</h1>
-      <p class="subtitle">${JOURNEYS[engine.character].label} falls, and the tale goes untold — for now.</p>
-      <p class="final-score">Final Score: <strong>${stats.score}</strong></p>
-      <div class="stat-row">
-        <div class="stat"><span class="n">${engine.stats.legsCleared}</span><span class="l">of ${engine.legs.length} legs cleared</span></div>
-        <div class="stat"><span class="n">${stats.correct}</span><span class="l">correct answers</span></div>
-        <div class="stat"><span class="n">${stats.wrong}</span><span class="l">wrong answers</span></div>
-        <div class="stat"><span class="n">${stats.bestStreak}</span><span class="l">best streak</span></div>
+    <div class="end-wrap shire-backdrop">
+      <div class="stage end-screen ${modifier}">
+        ${art}
+        <h1 class="pixel-title">${heading}</h1>
+        <p class="subtitle">${subtitle}</p>
+        <p class="final-score">Final score <strong>${score.toLocaleString()}</strong></p>
+        <div class="stat-row">${tiles.map(([value, label]) => statTileHTML(value, label)).join('')}</div>
+        ${bestRunEndScreenHTML(saveResult.best, saveResult.saved)}
+        <button type="button" class="btn ${button.className}" id="${button.id}">${button.text}</button>
       </div>
-      ${bestRunEndScreenHTML(saveResult.best, saveResult.saved)}
-      <button class="btn btn-ember" id="retry-btn">Take Up the Ring Again</button>
     </div>
   `));
-  app.querySelector('#retry-btn').addEventListener('click', restart);
+  app.querySelector('#' + button.id).addEventListener('click', restart);
+  const sprite = app.querySelector('.end-sprite');
+  if (sprite) fitEndSprite(sprite, spriteName);
+}
+
+/* ---------- Screen: game over ---------- */
+function renderGameOver(stats, saveResult){
+  const { label } = JOURNEYS[engine.character];
+  // The foe that ended the run takes the stage.
+  const { enemy, scene } = engine.legs[engine.legIndex];
+  renderEndScreen({
+    modifier: 'game-over',
+    spriteName: scene && scene.enemy,
+    art: endArtHTML(scene && scene.enemy, enemy.name, enemy.icon, 'enemy'),
+    heading: 'The Road Ends Here',
+    subtitle: `${label} ${verbFor(label, 'falls', 'fall')}, and the tale goes untold, for now.`,
+    score: stats.score,
+    tiles: [
+      [engine.stats.legsCleared, `of ${engine.legs.length} legs`],
+      [stats.correct, 'correct'],
+      [stats.wrong, 'wrong'],
+      [stats.bestStreak, 'best streak']
+    ],
+    saveResult,
+    button: { id: 'retry-btn', className: 'btn-ember', text: 'Take Up the Ring Again' }
+  });
 }
 
 /* ---------- Screen: victory ---------- */
 function renderVictory(stats, saveResult){
-  cancelTimersAndAnims();
-  clearBattleScene();
-  app.innerHTML = '';
-  app.appendChild(el(`
-    <div class="stage end-screen">
-      <div class="big-seal">${seal(JOURNEYS[engine.character].icon)}</div>
-      <h1>The Ring is Unmade</h1>
-      <p class="subtitle">${JOURNEYS[engine.character].label} sees the tale through to its end.</p>
-      <p class="final-score">Final Score: <strong>${stats.score}</strong></p>
-      <div class="stat-row">
-        <div class="stat"><span class="n">${stats.legsCleared}</span><span class="l">legs completed</span></div>
-        <div class="stat"><span class="n">${stats.correct}</span><span class="l">correct answers</span></div>
-        <div class="stat"><span class="n">${stats.bestStreak}</span><span class="l">best streak</span></div>
-        <div class="stat"><span class="n">${heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s=>s!=='empty').length}</span><span class="l">hearts remaining</span></div>
-      </div>
-      ${bestRunEndScreenHTML(saveResult.best, saveResult.saved)}
-      <button class="btn btn-forest" id="again-btn">Walk the Road Again</button>
-    </div>
-  `));
-  app.querySelector('#again-btn').addEventListener('click', restart);
+  const journey = JOURNEYS[engine.character];
+  // The last leg: by now engine.legIndex is past the end of the road.
+  const { scene } = engine.legs[engine.legs.length - 1];
+  const heartsLeft = heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s => s !== 'empty').length;
+  renderEndScreen({
+    modifier: 'victory',
+    spriteName: scene && scene.player,
+    art: endArtHTML(scene && scene.player, journey.label, journey.icon),
+    heading: 'The Ring is Unmade',
+    subtitle: `${journey.label} ${verbFor(journey.label, 'sees', 'see')} the tale through to its end.`,
+    score: stats.score,
+    tiles: [
+      [stats.legsCleared, 'legs'],
+      [stats.correct, 'correct'],
+      [stats.bestStreak, 'best streak'],
+      [heartsLeft, 'hearts left']
+    ],
+    saveResult,
+    button: { id: 'again-btn', className: 'btn-forest', text: 'Walk the Road Again' }
+  });
 }
 
 function restart(){
@@ -644,7 +700,8 @@ function renderInstallSlot(){
   if (!deferredInstallPrompt) return;
   slot.appendChild(el(`
     <div class="install-banner">
-      <span>Install The Red Book Road as an app for quick, offline access.</span>
+      ${seal('portrait-frodosam')}
+      <span class="install-copy">Install The Red Book Road as an app for quick, offline access.</span>
       <button class="btn btn-forest btn-tiny" id="install-btn">Install</button>
     </div>
   `));

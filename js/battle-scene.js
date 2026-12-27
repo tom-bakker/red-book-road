@@ -3,14 +3,16 @@
 // two combatants' animated sprites. Lives outside #app so it survives the
 // question-to-question re-renders (no flicker, no restarted animations).
 // Which art a leg uses is content, not code: see `scene` in data.js. Frame
-// timing and layout live in styles.css; sprite strips are built by
-// scripts/make_sprites.py.
+// timing and layout live in styles.css, per-sprite stance anchors there and in
+// sprites.css. Art still to be painted is a placeholder at its final path: see
+// docs/sprite-list.md.
 // ============================================================================
 'use strict';
 
 (function(){
 'use strict';
 const ACTION_CLASSES = ['is-attacking', 'is-hit'];
+const FRAME_COUNT = 7;
 
 let mounted = null; // { scene, root }
 
@@ -29,10 +31,20 @@ function preloadBattleScene(scene){
   });
 }
 
+/** Takes the cell shape from the file, so new art of any size isn't stretched. */
+function fitToStrip(fighter, url){
+  const strip = new Image();
+  strip.onload = () => {
+    fighter.style.aspectRatio = `${strip.naturalWidth / FRAME_COUNT} / ${strip.naturalHeight}`;
+  };
+  strip.src = url;
+}
+
 function buildFighter(side, name){
   const fighter = document.createElement('div');
   fighter.className = `fighter fighter-${side} sprite-${name}`;
   fighter.style.backgroundImage = `url("${spriteUrl(name)}")`;
+  fitToStrip(fighter, spriteUrl(name));
   // The idle loop never ends, so this only fires for attack and hit.
   fighter.addEventListener('animationend', () => fighter.classList.remove(...ACTION_CLASSES));
   return fighter;
@@ -45,7 +57,7 @@ function clearBattleScene(){
   mounted = null;
 }
 
-/** Shows a leg's scene; legs without illustrated art yet keep the plain page. */
+/** Shows a leg's scene; a leg without one keeps the plain page. */
 function showBattleScene(scene){
   if (mounted && mounted.scene === scene) return;
   clearBattleScene();
