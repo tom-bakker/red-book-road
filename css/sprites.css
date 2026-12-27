@@ -1,0 +1,27 @@
+/* ============================================================================
+   sprites.css — Sizing for the strips added after Frodo & Sam and the Black
+   Riders (whose rules are in styles.css). Each strip is one row of 7 equal
+   frames. battle-scene.js re-reads the cell shape from the file, so the
+   aspect-ratio here only covers the moment before it loads; translateX is what
+   puts the stance anchor on the fighter's spot. Art anchored off-centre needs
+   its own translateX rule: -(anchor x / cell width).
+   ============================================================================ */
+
+/* Player groups: 595 x 368 cells, anchor in the middle. */
+.sprite-merry-pippin,
+.sprite-three-hunters,
+.sprite-gandalf{ aspect-ratio:595 / 368; transform:translateX(-50%); }
+
+/* Foes: 440 x 368 cells, anchor in the middle. */
+.sprite-witch-king,
+.sprite-nine-ringwraiths,
+.sprite-balrog,
+.sprite-ugluk,
+.sprite-saruman,
+.sprite-gollum,
+.sprite-sauron,
+.sprite-grishnakh,
+.sprite-wormtongue,
+.sprite-king-of-the-dead,
+.sprite-corsairs,
+.sprite-mouth-of-sauron{ aspect-ratio:440 / 368; transform:translateX(-50%); }
