@@ -1,7 +1,7 @@
 /* ============================================================
    RED BOOK ROAD: PIXEL-ART UI
-   Display and body face = Pixelify Sans, with Jersey 25 first in
-   the stack for digits and capitals C and H (loaded as a subset).
+   Display and body face = Jersey 25. It has one weight only, so
+   synthetic bold is off: it smears the pixel shapes.
    Surfaces are stepped-corner "pixel" panels on a night backing.
 
    Reusable classes
@@ -42,7 +42,7 @@
   --focus: var(--anduin);      /* lighten on dark surfaces, see .on-dark */
   --heart-ember: var(--ember);
   --heart-gold: var(--gold-bright);
-  --font-pixel: 'Jersey 25', 'Pixelify Sans', monospace;
+  --font-pixel: 'Jersey 25', monospace;
   --font-display: var(--font-pixel);
   --font-display-deco: var(--font-pixel);
   --font-body: var(--font-pixel);
@@ -54,7 +54,8 @@
   --step-12: polygon(0 12px, 6px 12px, 6px 6px, 12px 6px, 12px 0, calc(100% - 12px) 0, calc(100% - 12px) 6px, calc(100% - 6px) 6px, calc(100% - 6px) 12px, 100% 12px, 100% calc(100% - 12px), calc(100% - 6px) calc(100% - 12px), calc(100% - 6px) calc(100% - 6px), calc(100% - 12px) calc(100% - 6px), calc(100% - 12px) 100%, 12px 100%, 12px calc(100% - 6px), 6px calc(100% - 6px), 6px calc(100% - 12px), 0 calc(100% - 12px));
 }
 
-*{ box-sizing:border-box; font-variant-ligatures:none; }  /* Pixelify draws "fi" wrongly */
+*{ box-sizing:border-box; font-synthesis:none; }
+html{ font-size:120%; }  /* Jersey 25 runs small; scales every rem size */
 html,body{ height:100%; }
 body{
   margin:0;
