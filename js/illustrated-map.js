@@ -25,16 +25,16 @@ const CLOSE_UP = { width: 400, height: 300 };
 const TRAVELER_HEIGHT = 50;
 const CLOSE_UP_TRAVELER_SCALE = 0.7;
 const ROOM = 60;           // clear space kept round a leg in the close-up, for place names
-const FRAME_HEIGHT = 368, FRAME_COUNT = 7;
+const FRAME_HEIGHT = 368, FRAME_COUNT = 8;
 // Each strip's cell width, and how far across the cell the walker stands.
 const TRAVELERS = {
-  'frodo-sam': { width: 595, stance: 0.42 },
-  'merry-pippin': { width: 460, stance: 0.489 },
-  'merry-pippin-pre-rohan-gondor': { width: 462, stance: 0.444 },
-  'merry-pippin-isengard': { width: 325, stance: 0.563, scale: 1.3 },
-  'three-hunters': { width: 458, stance: 0.498 },
-  'gandalf': { width: 447, stance: 0.398 },
-  'gandalf-white': { width: 366, stance: 0.437 }
+  'frodo-sam': { width: 589, stance: 0.379 },
+  'merry-pippin': { width: 456, stance: 0.489 },
+  'merry-pippin-pre-rohan-gondor': { width: 452, stance: 0.442 },
+  'merry-pippin-isengard': { width: 294, stance: 0.5, scale: 1.3 },
+  'three-hunters': { width: 432, stance: 0.498 },
+  'gandalf': { width: 465, stance: 0.445 },
+  'gandalf-white': { width: 357, stance: 0.443 }
 };
 const STEP_LENGTH = 9;     // map pixels per footstep
 const STEP_HEIGHT = 3;

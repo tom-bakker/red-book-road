@@ -462,7 +462,7 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   text-align:center;
 }
 .end-screen .big-seal .seal{ display:flex; }
-.end-sprite{ height:120px; background-size:700% 100%; background-repeat:no-repeat; }
+.end-sprite{ height:120px; background-size:800% 100%; background-repeat:no-repeat; }
 /* Outranks the .sprite-* stance offsets, which are only for the battle stage. */
 .end-screen .end-sprite{ transform:none; }
 .end-screen h1{ font-size:clamp(1.9rem, 6vw, 2.7rem); margin-bottom:6px; color:var(--gold-light); }
@@ -514,8 +514,8 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
 
 /* ---------------- Illustrated battle scene ----------------
    Mounted by battle-scene.js, only on legs that have art. Every sprite strip
-   is one row of 7 equal frames: 0-1 idle, 2-4 attack, 5-6 hit, so frame n
-   sits at background-position-x = n / 6. */
+   is one row of 8 equal frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger,
+   7 down, so frame n sits at background-position-x = n / 7. */
 .battle-backdrop{
   position:fixed; inset:0; z-index:-1;
   background-size:cover; background-position:center;
@@ -524,31 +524,38 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   --sprite-height:min(18.5vw, 42vh, 460px);
   position:fixed; bottom:19.5%; z-index:5;
   height:var(--sprite-height);
-  background-size:700% 100%; background-repeat:no-repeat;
+  background-size:800% 100%; background-repeat:no-repeat;
   pointer-events:none;
   animation:fighter-idle 1.6s step-end infinite;
 }
 /* translateX puts each sprite's stance anchor (see make_sprites.py) on `left`. */
-.sprite-frodo-sam{ aspect-ratio:595 / 368; transform:translateX(-42%); }
-.sprite-black-rider{ aspect-ratio:415 / 368; transform:translateX(-55.4%); }
+.sprite-frodo-sam{ aspect-ratio:589 / 368; transform:translateX(-37.9%); }
+.sprite-black-rider{ aspect-ratio:423 / 368; transform:translateX(-53.9%); }
 .fighter-player{ left:11.5%; }
 .fighter-enemy{ left:89.3%; animation-delay:-.5s; }
 .fighter.is-attacking{ animation:fighter-attack .78s step-end 1; }
 /* Delayed so the blow lands on the attacker's slash frame. */
 .fighter.is-hit{ animation:fighter-hit .72s step-end .26s 1; }
+/* The blow that empties the hearts: the fighter goes down and stays down. */
+.fighter.is-dying{ animation:fighter-die 1.1s step-end .26s 1 forwards; }
 
 @keyframes fighter-idle{
   0%{ background-position-x:0%; }
-  50%,100%{ background-position-x:16.6667%; }
+  50%,100%{ background-position-x:14.2857%; }
 }
 @keyframes fighter-attack{
-  0%{ background-position-x:33.3333%; }
-  33%{ background-position-x:50%; }
-  66%,100%{ background-position-x:66.6667%; }
+  0%{ background-position-x:28.5714%; }
+  33%{ background-position-x:42.8571%; }
+  66%,100%{ background-position-x:57.1429%; }
 }
 @keyframes fighter-hit{
-  0%{ background-position-x:83.3333%; }
-  45%,100%{ background-position-x:100%; }
+  0%{ background-position-x:71.4286%; }
+  45%,100%{ background-position-x:85.7143%; }
+}
+@keyframes fighter-die{
+  0%{ background-position-x:71.4286%; }
+  35%{ background-position-x:85.7143%; }
+  70%,100%{ background-position-x:100%; }
 }
 
 .in-battle .stage{
@@ -569,7 +576,10 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   .fighter-player{ left:26%; }
   .fighter-enemy{ left:77%; }
 }
-@media (prefers-reduced-motion:reduce){ .fighter{ animation:none; } }
+@media (prefers-reduced-motion:reduce){
+  .fighter{ animation:none; }
+  .fighter.is-dying{ animation:none; background-position-x:100%; }
+}
 
 /* ---------------- Phone question ----------------
    Names and hearts sit side by side without emblems, as in the mock-up. */

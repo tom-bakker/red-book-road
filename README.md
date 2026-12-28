@@ -3,7 +3,7 @@
 A Lord of the Rings trivia crawl across Middle-earth during the War of the Ring, playable
 as one of four character groups, each walking its own road with its own legs, enemies, and
 questions: Frodo & Sam (Bag End to Mount Doom), Merry & Pippin (Amon Hen to the Scouring of
-the Shire), Aragorn, Legolas & Gimli (Amon Hen to the coronation), and Gandalf (his own
+the Shire), Aragorn, Legolas & Gimli (Amon Hen to the Black Gate), and Gandalf (his own
 captivity at Isengard to the Grey Havens).
 
 ## Project structure
@@ -136,8 +136,8 @@ shell so the game keeps working offline.
 ## Adding illustrated battle art to a leg
 
 1. Put the character sheet in `art/sprite-sheets/`, describe its frames in
-   `scripts/make_sprites.py`, and run it (`pip install pillow` first). Frame order is
-   always 2 idle, 3 attack, 2 hit.
+   `scripts/make_sprites.py`, and run it (`pip install pillow numpy scipy` first). Frame
+   order is always 2 idle, 3 attack, hit, stagger, down.
 2. Add a `.sprite-<name>` rule in `css/sprites.css` with the cell's aspect ratio and anchor,
    and list the file in `docs/sprite-list.md`.
 3. Put the backdrop in `assets/backdrops/` as a `.jpg`.

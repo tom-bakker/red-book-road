@@ -496,7 +496,9 @@ function handleAnswer(selected, optionsWrap, view, isTimeout){
     else if (b.textContent === selected && !result.correct) b.classList.add('wrong');
   });
 
-  playExchange(result.correct ? 'player' : 'enemy');
+  playExchange(result.correct ? 'player' : 'enemy', {
+    fatal: result.type === 'LEG_CLEARED' || result.type === 'GAME_OVER'
+  });
 
   const playerPanel = app.querySelector('#player-panel');
   const enemyPanel = app.querySelector('#enemy-panel');
@@ -574,7 +576,7 @@ function endArtHTML(spriteName, alt, iconId, sealClass){
 /** Takes the cell shape from the file, as battle-scene.js does, so new art of any size isn't stretched. */
 function fitEndSprite(sprite, spriteName){
   const strip = new Image();
-  strip.onload = () => { sprite.style.aspectRatio = `${strip.naturalWidth / 7} / ${strip.naturalHeight}`; };
+  strip.onload = () => { sprite.style.aspectRatio = `${strip.naturalWidth / 8} / ${strip.naturalHeight}`; };
   strip.src = `assets/sprites/${spriteName}.webp`;
 }
 
@@ -639,7 +641,7 @@ function renderVictory(stats, saveResult){
     spriteName: scene && scene.player,
     art: endArtHTML(scene && scene.player, journey.label, journey.icon),
     heading: 'The Ring is Unmade',
-    subtitle: `${journey.label} ${verbFor(journey.label, 'sees', 'see')} the tale through to its end.`,
+    subtitle: `${journey.epilogue ? journey.epilogue + ' ' : ''}${journey.label} ${verbFor(journey.label, 'sees', 'see')} the tale through to its end.`,
     score: stats.score,
     tiles: [
       [stats.legsCleared, 'legs'],
