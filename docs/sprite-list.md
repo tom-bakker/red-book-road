@@ -4,28 +4,32 @@ All battle art is finished: character and foe strips and every backdrop. To repl
 
 ## Sprite strips (finished)
 
-One row of 7 frames: 0-1 idle, 2-4 attack, 5-6 hit. Players face right, foes left, feet at y = 364. A replacement with a different cell width or anchor needs its rule in `css/sprites.css` updated.
+One row of 8 frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger, 7 down. A hit plays 5-6; the blow that empties the hearts plays 5-7 and holds on 7. Three sheets lack a frame and repeat one instead: the Black Rider and `merry-pippin.webp` have no fallen pose, and Gandalf the White has no separate hit. Players face right, foes left, feet at y = 364. A replacement with a different cell width or anchor needs its rule in `css/sprites.css` updated.
 
 | File | Cell (px) | Anchor x |
 |---|---|---|
-| `assets/sprites/merry-pippin.webp` | 460 × 368 | 225 |
-| `assets/sprites/merry-pippin-pre-rohan-gondor.webp` | 462 × 368 | 205 |
-| `assets/sprites/merry-pippin-isengard.webp` | 325 × 368 | 183 |
-| `assets/sprites/three-hunters.webp` | 458 × 368 | 228 |
-| `assets/sprites/gandalf.webp` | 447 × 368 | 178 |
-| `assets/sprites/gandalf-white.webp` | 366 × 368 | 160 |
-| `assets/sprites/witch-king.webp` | 405 × 368 | 249 |
-| `assets/sprites/nine-ringwraiths.webp` | 566 × 368 | 265 |
-| `assets/sprites/balrog.webp` | 509 × 368 | 267 |
-| `assets/sprites/ugluk.webp` | 410 × 368 | 246 |
-| `assets/sprites/grishnakh.webp` | 481 × 368 | 331 |
-| `assets/sprites/saruman.webp` | 507 × 368 | 291 |
-| `assets/sprites/gollum.webp` | 447 × 368 | 320 |
-| `assets/sprites/sauron.webp` | 475 × 368 | 241 |
-| `assets/sprites/wormtongue.webp` | 354 × 368 | 222 |
-| `assets/sprites/king-of-the-dead.webp` | 465 × 368 | 254 |
-| `assets/sprites/corsairs.webp` | 468 × 368 | 276 |
-| `assets/sprites/mouth-of-sauron.webp` | 382 × 368 | 232 |
+| `assets/sprites/merry-pippin.webp` | 456 × 368 | 223 |
+| `assets/sprites/merry-pippin-pre-rohan-gondor.webp` | 452 × 368 | 200 |
+| `assets/sprites/merry-pippin-isengard.webp` | 294 × 368 | 147 |
+| `assets/sprites/three-hunters.webp` | 432 × 368 | 215 |
+| `assets/sprites/gandalf.webp` | 465 × 368 | 207 |
+| `assets/sprites/gandalf-white.webp` | 357 × 368 | 158 |
+| `assets/sprites/witch-king.webp` | 465 × 368 | 253 |
+| `assets/sprites/nine-ringwraiths.webp` | 517 × 368 | 250 |
+| `assets/sprites/balrog.webp` | 478 × 368 | 250 |
+| `assets/sprites/ugluk.webp` | 442 × 368 | 242 |
+| `assets/sprites/grishnakh.webp` | 444 × 368 | 282 |
+| `assets/sprites/saruman.webp` | 410 × 368 | 236 |
+| `assets/sprites/gollum.webp` | 450 × 368 | 294 |
+| `assets/sprites/sauron.webp` | 419 × 368 | 232 |
+| `assets/sprites/wormtongue.webp` | 414 × 368 | 231 |
+| `assets/sprites/king-of-the-dead.webp` | 473 × 368 | 264 |
+| `assets/sprites/corsairs.webp` | 449 × 368 | 252 |
+| `assets/sprites/mouth-of-sauron.webp` | 370 × 368 | 205 |
+| `assets/sprites/shagrat.webp` | 426 × 368 | 232 |
+| `assets/sprites/shelob.webp` | 546 × 368 | 347 |
+| `assets/sprites/watcher.webp` | 420 × 368 | 245 |
+| `assets/sprites/boromir.webp` | 329 × 368 | 202 |
 
 `assets/sprites/frodo-sam.webp` and `assets/sprites/black-rider.webp` are sized in `css/styles.css`. Merry & Pippin use the pre-Rohan-Gondor strip in legs 1-3, the Treebeard (Isengard) strip in leg 4 and `merry-pippin.webp` in legs 5-6. Gandalf is the Grey in legs 1-4 and the White in legs 5-8.
 
@@ -39,23 +43,30 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 
 | Name | File | Used in (journey: legs) |
 |---|---|---|
-| Weathertop at night, ruined watchtower | `assets/backdrops/weathertop.jpg` | Frodo & Sam: 2 |
-| Rivendell valley, waterfalls | `assets/backdrops/rivendell.jpg` | Frodo & Sam: 3 |
-| Halls and bridge of Moria | `assets/backdrops/moria.jpg` | Frodo & Sam: 4; Gandalf: 3 |
+| Weathertop at night, ruined watchtower | `assets/backdrops/weathertop.jpg` | Frodo & Sam: 2; Gandalf: 2 |
+| Rivendell valley, waterfalls | `assets/backdrops/rivendell.jpg` | Not used at present |
+| Halls and bridge of Moria | `assets/backdrops/moria.jpg` | Gandalf: 3 |
 | Amon Hen, ruins on the wooded hill | `assets/backdrops/amon-hen.jpg` | Frodo & Sam: 5; Merry & Pippin: 1; Aragorn, Legolas & Gimli: 1 |
 | Open grassland of Rohan | `assets/backdrops/rohan-plains.jpg` | Merry & Pippin: 2; Aragorn, Legolas & Gimli: 2 |
-| Deep in Fangorn Forest | `assets/backdrops/fangorn.jpg` | Merry & Pippin: 3; Aragorn, Legolas & Gimli: 3; Gandalf: 5 |
+| Deep in Fangorn Forest | `assets/backdrops/fangorn.jpg` | Merry & Pippin: 3; Aragorn, Legolas & Gimli: 3 |
 | Orthanc and the ring of Isengard | `assets/backdrops/isengard.jpg` | Merry & Pippin: 4; Gandalf: 1, 6 |
-| Summit of Orthanc, night sky | `assets/backdrops/orthanc-pinnacle.jpg` | Gandalf: 2 |
-| Helm's Deep, the Deeping Wall | `assets/backdrops/helms-deep.jpg` | Frodo & Sam: 6; Aragorn, Legolas & Gimli: 4 |
+| Summit of Orthanc, night sky | `assets/backdrops/orthanc-pinnacle.jpg` | Not used at present |
+| Helm's Deep, the Deeping Wall | `assets/backdrops/helms-deep.jpg` | Aragorn, Legolas & Gimli: 4 |
 | Snow peak of Zirakzigil | `assets/backdrops/zirakzigil.jpg` | Gandalf: 4 |
-| The Dead Marshes | `assets/backdrops/dead-marshes.jpg` | Frodo & Sam: 7 |
-| Minas Tirith, the White City | `assets/backdrops/minas-tirith.jpg` | Frodo & Sam: 8; Aragorn, Legolas & Gimli: 8; Gandalf: 7 |
-| Pelennor Fields, city behind | `assets/backdrops/pelennor.jpg` | Merry & Pippin: 5; Aragorn, Legolas & Gimli: 6 |
+| The Dead Marshes | `assets/backdrops/dead-marshes.jpg` | Not used at present |
+| Minas Tirith, the White City | `assets/backdrops/minas-tirith.jpg` | Gandalf: 7 |
+| Pelennor Fields, city behind | `assets/backdrops/pelennor.jpg` | Merry & Pippin: 5 |
 | Paths of the Dead, green ghost light | `assets/backdrops/paths-of-dead.jpg` | Aragorn, Legolas & Gimli: 5 |
 | The Black Gate | `assets/backdrops/black-gate.jpg` | Aragorn, Legolas & Gimli: 7; Gandalf: 8 |
 | Mount Doom | `assets/backdrops/mount-doom.jpg` | Frodo & Sam: 9 |
 | The Shire and the Old Forest | `assets/backdrops/shire.jpg` | Frodo & Sam: 1; Merry & Pippin: 6 |
+| Ford of Bruinen, river in flood | `assets/backdrops/ford-of-bruinen.jpg` | Frodo & Sam: 3 |
+| Rocky maze of Emyn Muil | `assets/backdrops/emyn-muil.jpg` | Frodo & Sam: 6 |
+| Cirith Ungol, webbed tunnel | `assets/backdrops/cirith-ungol.jpg` | Frodo & Sam: 7 |
+| Inside the Tower of Cirith Ungol | `assets/backdrops/tower-cirith-ungol.jpg` | Frodo & Sam: 8 |
+| Quays of Pelargir, black sails | `assets/backdrops/pelargir.jpg` | Aragorn, Legolas & Gimli: 6 |
+| Golden hall of Meduseld | `assets/backdrops/meduseld.jpg` | Gandalf: 5 |
+| West-gate of Moria, the black lake | `assets/backdrops/west-gate.jpg` | Frodo & Sam: 4 |
 
 ## Map
 

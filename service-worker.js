@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v17'; // bumped: more legible font
+const CACHE_NAME = 'red-book-road-v21'; // bumped: new foes
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -39,6 +39,13 @@ const PRECACHE_ASSETS = [
   './assets/backdrops/black-gate.jpg',
   './assets/backdrops/orthanc-pinnacle.jpg',
   './assets/backdrops/zirakzigil.jpg',
+  './assets/backdrops/west-gate.jpg',
+  './assets/backdrops/ford-of-bruinen.jpg',
+  './assets/backdrops/emyn-muil.jpg',
+  './assets/backdrops/cirith-ungol.jpg',
+  './assets/backdrops/tower-cirith-ungol.jpg',
+  './assets/backdrops/pelargir.jpg',
+  './assets/backdrops/meduseld.jpg',
   './assets/sprites/witch-king.webp',
   './assets/sprites/nine-ringwraiths.webp',
   './assets/sprites/balrog.webp',
@@ -55,6 +62,10 @@ const PRECACHE_ASSETS = [
   './assets/sprites/king-of-the-dead.webp',
   './assets/sprites/corsairs.webp',
   './assets/sprites/mouth-of-sauron.webp',
+  './assets/sprites/shagrat.webp',
+  './assets/sprites/shelob.webp',
+  './assets/sprites/watcher.webp',
+  './assets/sprites/boromir.webp',
   './assets/sprites/gandalf.webp',
   './assets/sprites/gandalf-white.webp',
   './icons/icon-192.png',

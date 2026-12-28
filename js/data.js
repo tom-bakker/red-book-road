@@ -16,7 +16,7 @@
 //   - Merry & Pippin: from their capture at Amon Hen through the Scouring
 //     of the Shire.
 //   - Aragorn, Legolas & Gimli (the "Three Hunters"): from the breaking of
-//     the Fellowship at Amon Hen through the coronation at Minas Tirith.
+//     the Fellowship at Amon Hen to the Black Gate.
 //   - Gandalf: from his own captivity at Isengard (which, in the books,
 //     happens before he even reaches Rivendell) through the passing of the
 //     Ring and his final departure from Middle-earth.
@@ -44,6 +44,12 @@ const FRODOSAM_QUESTIONS = [
 {"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"What was Tom Bombadil's wife named?","answer":"Goldberry","options":["Goldberry","Elanor","Melian","Ioreth"]},
 {"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"Who trapped the hobbits in the Barrow-downs before Tom Bombadil came to their rescue?","answer":"A Barrow-wight","options":["A Ringwraith","A Barrow-wight","An Orc-captain","Old Man Willow"]},
 {"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"Where did Frodo and his friends cross the Brandywine River to escape the Nazgûl into Buckland?","answer":"Bucklebury Ferry","options":["Sarn Ford","The Great Bridge","Bucklebury Ferry","Stock Crossing"]},
+{"leg":"1. The Shire & Old Forest","difficulty":"Easy","name":"Who was Frodo's devoted gardener and closest companion who set out with him from Bag End?","answer":"Samwise Gamgee","options":["Samwise Gamgee","Meriadoc Brandybuck","Peregrin Took","Fredegar Bolger"]},
+{"leg":"1. The Shire & Old Forest","difficulty":"Easy","name":"What river forms the eastern border of the Shire, crossed by the hobbits via the Bucklebury Ferry?","answer":"The Brandywine","options":["The Brandywine","The Withywindle","The Shirebourn","The Water"]},
+{"leg":"1. The Shire & Old Forest","difficulty":"Medium","name":"What was the name of Frodo's father, who drowned with his wife in a boating accident on the Brandywine?","answer":"Drogo Baggins","options":["Drogo Baggins","Bungo Baggins","Otho Baggins","Rorimac Brandybuck"]},
+{"leg":"1. The Shire & Old Forest","difficulty":"Medium","name":"On what date did Bilbo vanish from his own eleventy-first birthday party using the One Ring?","answer":"September 22","options":["September 22","October 6","December 25","June 30"]},
+{"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"What was the name of the river flowing through the Old Forest, on whose bank Old Man Willow grew?","answer":"The Withywindle","options":["The Withywindle","The Shirebourn","The Brandywine","The Entwash"]},
+{"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"Who was the Mayor of Michel Delving at the time Frodo departed from the Shire?","answer":"Will Whitfoot","options":["Will Whitfoot","Odo Proudfoot","Flambard Bracegirdle","Hugo Bracegirdle"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Easy","name":"What is the name of the inn in Bree where Frodo met Strider?","answer":"The Prancing Pony","options":["The Green Dragon","The Prancing Pony","The Golden Perch","The Ivy Bush"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Easy","name":"Who was the landlord of The Prancing Pony in Bree?","answer":"Barliman Butterbur","options":["Nob","Bob","Barliman Butterbur","Ted Sandyman"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Medium","name":"What was Strider's actual name before he was known as King Elessar?","answer":"Aragorn, son of Arathorn","options":["Arathorn, son of Arador","Aragorn, son of Arathorn","Eldarion, son of Aragorn","Valandil, son of Isildur"]},
@@ -51,66 +57,6 @@ const FRODOSAM_QUESTIONS = [
 {"leg":"2. Bree & Weathertop","difficulty":"Medium","name":"With what weapon was Frodo wounded by the Witch-king on Weathertop?","answer":"A Morgul-blade","options":["A Morgul-blade","A Black Dart","An Orc Scimitar","An Angmar Spear"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Hard","name":"Who was the Bree local that spied on Frodo and conspired with Bill Ferny?","answer":"Harry Goatleaf","options":["Bill Ferny","Harry Goatleaf","Mat Heathertoes","Rowlie Appledore"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Hard","name":"What plant did Strider use to slow the spread of the Morgul-poison in Frodo's wound?","answer":"Athelas (Kingsfoil)","options":["Athelas (Kingsfoil)","Simbelmynë","Elanor","Niphredil"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Easy","name":"Who was the Lord of Rivendell who called the Council to decide the fate of the Ring?","answer":"Elrond","options":["Celeborn","Gil-galad","Elrond","Círdan"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Easy","name":"In the book, which Elven lord rode out from Rivendell to save Frodo from the Nazgûl at the Ford of Bruinen?","answer":"Glorfindel","options":["Arwen","Glorfindel","Haldir","Elladan"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Easy","name":"What was the name of Glorfindel's white horse that carried Frodo across the Ford of Bruinen?","answer":"Asfaloth","options":["Shadowfax","Asfaloth","Arod","Hasufel"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Medium","name":"What was the reforged sword of Elendil named when given to Aragorn in Rivendell?","answer":"Andúril","options":["Narsil","Andúril","Glamdring","Orcrist"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Medium","name":"How many total members made up the Fellowship of the Ring?","answer":"9","options":["7","8","9","10"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Medium","name":"Who accompanied Gimli the Dwarf to Rivendell to attend the Council?","answer":"Glóin","options":["Dwalin","Balin","Glóin","Oin"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Hard","name":"What gift did Bilbo give Frodo in Rivendell before the Fellowship departed?","answer":"Sting and the Mithril shirt","options":["Sting and the Mithril shirt","The Red Book and Sting","A pouch of pipe-weed and Sting","A ring of courage and Sting"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Hard","name":"What date did the Fellowship depart from Rivendell on their quest?","answer":"December 25","options":["October 24","December 25","January 15","September 22"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What mountain pass did the Fellowship attempt to cross before being forced into Moria by a snowstorm?","answer":"Caradhras (Redhorn Pass)","options":["Methedras","Caradhras (Redhorn Pass)","Bundushathûr","Zirakzigil"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What monster attacked the Fellowship outside the West-gate of Moria?","answer":"The Watcher in the Water","options":["A Cave Troll","The Watcher in the Water","The Balrog","Shelob"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What Elven password opened the Doors of Durin at the West-gate of Moria?","answer":"Mellon","options":["Elenila","Mellon","Namarie","Mae govannen"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"Whose tomb did the Fellowship discover in the Chamber of Mazarbul?","answer":"Balin","options":["Fundin","Thror","Balin","Ori"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"What ancient demon of flame and shadow did Gandalf face on the Bridge of Khazad-dûm?","answer":"Durin's Bane (A Balrog)","options":["Ancalagon","Glaurung","Durin's Bane (A Balrog)","Carcharoth"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"What was the name of Gandalf's sword, originally found in the troll-hoard in The Hobbit?","answer":"Glamdring","options":["Orcrist","Glamdring","Hadhafang","Herugrim"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"What were the three peaks that stood above Moria called in Khuzdul?","answer":"Barazinbar, Zirakzigil, and Bundushathûr","options":["Barazinbar, Zirakzigil, and Bundushathûr","Celebdil, Fanuidhol, and Amon Hen","Ered Luin, Ered Mithrin, and Mindolluin","Thangorodrim, Orodruin, and Erebor"]},
-{"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"Who was the dwarven scribe whose final written words in the Book of Mazarbul were 'They are coming'?","answer":"Ori","options":["Oin","Ori","Flói","Lóni"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"Who ruled the Elven realm of Lothlórien alongside Lord Celeborn?","answer":"Lady Galadriel","options":["Lúthien","Lady Galadriel","Arwen","Idril"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"What special Elven bread did the Fellowship receive from Lothlórien for their journey?","answer":"Lembas","options":["Cram","Lembas","Miruvor","Elven-wafers"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Medium","name":"What gift did Galadriel give to Samwise Gamgee in Lothlórien?","answer":"A box of earth from her garden and a Mallorn seed","options":["A vial of light","A golden belt","A box of earth from her garden and a Mallorn seed","A silver cloak-pin"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Medium","name":"What were the two giant carved stone statues depicting Isildur and Anárion along the Anduin called?","answer":"The Argonath (Pillars of the Kings)","options":["The Argonath (Pillars of the Kings)","The Gates of Sirion","The Hornburg Statues","The Pillars of Erech"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Medium","name":"On which hill did Boromir attempt to take the Ring from Frodo, leading to the breaking of the Fellowship?","answer":"Amon Hen","options":["Amon Lhaw","Amon Hen","Amon Sûl","Amon Serech"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"Which Marchwarden of Lothlórien first intercepted the Fellowship on the borders of Nimrodel?","answer":"Haldir","options":["Rumil","Orophin","Haldir","Legolas"]},
-{"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"What gift did Gimli request from Galadriel, which she granted him?","answer":"Three strands of her golden hair","options":["A dwarven ring","A silver belt","Three strands of her golden hair","An Elven dagger"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Easy","name":"Who was the King of Rohan during the War of the Ring?","answer":"Théoden","options":["Théodred","Eothain","Théoden","Eorl"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Easy","name":"What was the golden hall of the King of Rohan in Edoras called?","answer":"Meduseld","options":["Meduseld","Hornburg","Mundburg","Aldburg"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Easy","name":"Which tree-like ancient beings attacked and destroyed Saruman's fortress at Isengard?","answer":"Ents","options":["Huorns","Ents","Wargs","Wood-elves"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Medium","name":"What was Saruman's advisor named who secretly poisoned King Théoden's mind?","answer":"Gríma Wormtongue","options":["Lurtz","Uglúk","Gríma Wormtongue","Sharkey"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Medium","name":"What fortress in Helm's Deep was the site of the massive battle against Saruman's army?","answer":"The Hornburg","options":["Dunharrow","The Hornburg","Aglarond","Isengard"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Medium","name":"What horse was gifted to Gandalf, known as the Lord of all Horses?","answer":"Shadowfax","options":["Arod","Hasufel","Shadowfax","Firefoot"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Hard","name":"What was the name of Théoden's chief marshal and nephew who led the Riders of Rohan?","answer":"Éomer","options":["Éomer","Théodred","Erkenbrand","Elfhelm"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Hard","name":"What legendary Ent elder was the oldest living creature in Middle-earth?","answer":"Treebeard (Fangorn)","options":["Fimbrethil","Bregalad (Quickbeam)","Treebeard (Fangorn)","Leaflock"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Easy","name":"Who guided Frodo and Sam through the Dead Marshes toward Mordor?","answer":"Gollum (Sméagol)","options":["Gollum (Sméagol)","Faramir","Strider","Radagast"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Easy","name":"Who was Boromir's younger brother, the Captain of the Rangers of Ithilien?","answer":"Faramir","options":["Denethor","Faramir","Imrahil","Forlong"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Medium","name":"What hidden Ranger outpost behind a waterfall in Ithilien did Faramir take Frodo and Sam to?","answer":"Henneth Annûn","options":["Cair Andros","Henneth Annûn","Osgiliath","Erech"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Medium","name":"What creature did Samwise spot in Ithilien that fulfilled a boyhood hobbit dream?","answer":"An Oliphaunt (Mûmakil)","options":["A Dragon","An Oliphaunt (Mûmakil)","A Great Eagle","A Warg"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Hard","name":"What ancient battlefield lay submerged beneath the Dead Marshes?","answer":"Dagorlad (The Battle Plain of the Last Alliance)","options":["Dagor Aglareb","Dagorlad (The Battle Plain of the Last Alliance)","Tumhalad","Nirnaeth Arnoediad"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Easy","name":"What was the pool beneath Henneth Annûn where Gollum was captured fishing?","answer":"The Forbidden Pool (Pool of Henneth Annûn)","options":["Lake Evendim","Nen Hithoel","The Forbidden Pool (Pool of Henneth Annûn)","Mirrormere"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Easy","name":"What was the capital city of Gondor with seven levels carved into Mount Mindolluin?","answer":"Minas Tirith","options":["Minas Morgul","Osgiliath","Minas Tirith","Dol Amroth"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Easy","name":"Who was the Ruling Steward of Gondor during the siege of Minas Tirith?","answer":"Denethor II","options":["Denethor II","Ecthelion II","Boromir","Faramir"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Easy","name":"Who slew the Witch-king of Angmar on the Pelennor Fields?","answer":"Éowyn and Merry Brandybuck","options":["Aragorn and Gimli","Éowyn and Merry Brandybuck","Théoden and Éomer","Gandalf and Pippin"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Medium","name":"What path did Aragorn, Legolas, and Gimli take through the mountains to summon the Oathbreakers?","answer":"The Paths of the Dead","options":["The Pass of Cirith Ungol","The Paths of the Dead","The Redhorn Gate","The Gap of Rohan"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Medium","name":"What was the name of the prince of Dol Amroth who led the Swan Knights to Minas Tirith?","answer":"Prince Imrahil","options":["Prince Imrahil","Lord Forlong","Hirluin the Fair","Beregond"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Hard","name":"What giant battering ram, named after the underworld hammer of Morgoth, broke the Great Gate of Minas Tirith?","answer":"Grond","options":["Grond","Angrist","Belthronding","Dramaer"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Hard","name":"Who was the Guard of the Citadel in Minas Tirith who befriended Peregrin Took?","answer":"Beregond","options":["Bergil","Beregond","Ingold","Ioreth"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Easy","name":"What giant spider lurked in the pass of Cirith Ungol?","answer":"Shelob","options":["Ungoliant","Shelob","Saeros","Ancalagon"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Easy","name":"What was the volcano in Mordor where the One Ring was forged and could be destroyed?","answer":"Mount Doom (Orodruin)","options":["Erebor","Mount Doom (Orodruin)","Thangorodrim","Gundabad"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Easy","name":"Who ultimately fell into the fires of Mount Doom with the One Ring, destroying it?","answer":"Gollum","options":["Frodo","Sam","Gollum","Sauron"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Medium","name":"What weapon did Samwise Gamgee use to strike and mortally wound Shelob?","answer":"Sting and the Phial of Galadriel","options":["Sting and the Phial of Galadriel","Andúril","A Barrow-blade","Glamdring"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Medium","name":"Where did the Host of the West gather to distract Sauron while Frodo reached Mount Doom?","answer":"The Black Gate (Morannon)","options":["Minas Morgul","The Black Gate (Morannon)","Barad-dûr","Durthang"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Hard","name":"What was the name of the Orc captain of the Tower of Cirith Ungol who fought with Gorbag over Frodo's mithril coat?","answer":"Shagrat","options":["Shagrat","Gorbag","Lagduf","Muzgash"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Hard","name":"On what date in Middle-earth history was the One Ring destroyed and Sauron defeated?","answer":"March 25","options":["March 25","April 12","September 22","May 1"]},
-// --- Expansion batch: brings every leg up to 15 questions, researched from tolkiengateway.net ---
-// 1. The Shire & Old Forest
-{"leg":"1. The Shire & Old Forest","difficulty":"Easy","name":"Who was Frodo's devoted gardener and closest companion who set out with him from Bag End?","answer":"Samwise Gamgee","options":["Samwise Gamgee","Meriadoc Brandybuck","Peregrin Took","Fredegar Bolger"]},
-{"leg":"1. The Shire & Old Forest","difficulty":"Easy","name":"What river forms the eastern border of the Shire, crossed by the hobbits via the Bucklebury Ferry?","answer":"The Brandywine","options":["The Brandywine","The Withywindle","The Shirebourn","The Water"]},
-{"leg":"1. The Shire & Old Forest","difficulty":"Medium","name":"What was the name of Frodo's father, who drowned with his wife in a boating accident on the Brandywine?","answer":"Drogo Baggins","options":["Drogo Baggins","Bungo Baggins","Otho Baggins","Rorimac Brandybuck"]},
-{"leg":"1. The Shire & Old Forest","difficulty":"Medium","name":"On what date did Bilbo vanish from his own eleventy-first birthday party using the One Ring?","answer":"September 22","options":["September 22","October 6","December 25","June 30"]},
-{"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"What was the name of the river flowing through the Old Forest, on whose bank Old Man Willow grew?","answer":"The Withywindle","options":["The Withywindle","The Shirebourn","The Brandywine","The Entwash"]},
-{"leg":"1. The Shire & Old Forest","difficulty":"Hard","name":"Who was the Mayor of Michel Delving at the time Frodo departed from the Shire?","answer":"Will Whitfoot","options":["Will Whitfoot","Odo Proudfoot","Flambard Bracegirdle","Hugo Bracegirdle"]},
-// 2. Bree & Weathertop
 {"leg":"2. Bree & Weathertop","difficulty":"Easy","name":"How many hobbit companions had joined Frodo by the time the group arrived in Bree?","answer":"Three","options":["Two","Three","Four","Five"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Easy","name":"What was the name of the pony bought in Bree to replace the company's stolen mounts, and later kept by Sam?","answer":"Bill","options":["Bill","Bumpkin","Asfaloth","Bracken"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Easy","name":"What fatal mistake did Frodo make atop Weathertop that made him visible to the Ringwraiths in their own world?","answer":"He put on the One Ring","options":["He put on the One Ring","He lit a torch","He shouted his true name","He drew Sting and charged"]},
@@ -119,15 +65,29 @@ const FRODOSAM_QUESTIONS = [
 {"leg":"2. Bree & Weathertop","difficulty":"Hard","name":"What was the name of Barliman Butterbur's hobbit servant at The Prancing Pony, distinct from the stable-hand Bob?","answer":"Nob","options":["Nob","Mat","Harry","Rowlie"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Hard","name":"How many Ringwraiths took part in the assault on the hobbits' camp atop Weathertop?","answer":"Five","options":["Four","Five","Eight","Nine"]},
 {"leg":"2. Bree & Weathertop","difficulty":"Hard","name":"What did Frodo cry out in Elvish as he was struck down by the Witch-king on Weathertop?","answer":"O Elbereth! Gilthoniel!","options":["O Elbereth! Gilthoniel!","Aiya Eärendil!","Namárië!","Mae govannen!"]},
-// 3. Rivendell & The Council
-{"leg":"3. Rivendell & The Council","difficulty":"Easy","name":"What is the Elvish name for the valley and refuge of Rivendell?","answer":"Imladris","options":["Imladris","Lothlórien","Eryn Lasgalen","Ost-in-Edhil"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Easy","name":"Who was Elrond's daughter, an Elf-maiden dwelling in Rivendell during Frodo's stay?","answer":"Arwen","options":["Arwen","Idril","Lúthien","Nimrodel"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Medium","name":"At the Council of Elrond, which wizard revealed that he had been imprisoned atop Orthanc by Saruman?","answer":"Gandalf","options":["Gandalf","Radagast","Elrond","Saruman"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Medium","name":"Which Man of Gondor came to the Council of Elrond seeking to interpret a prophetic dream about a broken sword and a halfling?","answer":"Boromir","options":["Boromir","Faramir","Denethor","Imrahil"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Hard","name":"What was the name of the Rivendell hall filled with song and firelight where Frodo was reunited with Bilbo after his recovery?","answer":"The Hall of Fire","options":["The Hall of Fire","The Council Chamber","The Hall of Records","The Golden Hall"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Hard","name":"What were the names of Elrond's twin sons, who were away hunting Orcs in the Misty Mountains during the Council?","answer":"Elladan and Elrohir","options":["Elladan and Elrohir","Amrothos and Erchirion","Celegorm and Curufin","Gildor and Glorfindel"]},
-{"leg":"3. Rivendell & The Council","difficulty":"Hard","name":"What broken relic, displayed at the Council of Elrond, confirmed part of Boromir's dream concerning 'the Sword that was broken'?","answer":"The Shards of Narsil","options":["The Shards of Narsil","The Ring of Barahir","The Elendilmir","The Horn of Gondor"]},
-// 4. Misty Mountains & Moria
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Easy","name":"Who was the Lord of Rivendell who called the Council to decide the fate of the Ring?","answer":"Elrond","options":["Celeborn","Gil-galad","Elrond","Círdan"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Easy","name":"In the book, which Elven lord rode out from Rivendell to save Frodo from the Nazgûl at the Ford of Bruinen?","answer":"Glorfindel","options":["Arwen","Glorfindel","Haldir","Elladan"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Easy","name":"What was the name of Glorfindel's white horse that carried Frodo across the Ford of Bruinen?","answer":"Asfaloth","options":["Shadowfax","Asfaloth","Arod","Hasufel"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Medium","name":"What was the reforged sword of Elendil named when given to Aragorn in Rivendell?","answer":"Andúril","options":["Narsil","Andúril","Glamdring","Orcrist"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Medium","name":"How many total members made up the Fellowship of the Ring?","answer":"9","options":["7","8","9","10"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Medium","name":"Who accompanied Gimli the Dwarf to Rivendell to attend the Council?","answer":"Glóin","options":["Dwalin","Balin","Glóin","Oin"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Hard","name":"What gift did Bilbo give Frodo in Rivendell before the Fellowship departed?","answer":"Sting and the Mithril shirt","options":["Sting and the Mithril shirt","The Red Book and Sting","A pouch of pipe-weed and Sting","A ring of courage and Sting"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Hard","name":"What date did the Fellowship depart from Rivendell on their quest?","answer":"December 25","options":["October 24","December 25","January 15","September 22"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Easy","name":"What is the Elvish name for the valley and refuge of Rivendell?","answer":"Imladris","options":["Imladris","Lothlórien","Eryn Lasgalen","Ost-in-Edhil"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Easy","name":"Who was Elrond's daughter, an Elf-maiden dwelling in Rivendell during Frodo's stay?","answer":"Arwen","options":["Arwen","Idril","Lúthien","Nimrodel"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Medium","name":"At the Council of Elrond, which wizard revealed that he had been imprisoned atop Orthanc by Saruman?","answer":"Gandalf","options":["Gandalf","Radagast","Elrond","Saruman"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Medium","name":"Which Man of Gondor came to the Council of Elrond seeking to interpret a prophetic dream about a broken sword and a halfling?","answer":"Boromir","options":["Boromir","Faramir","Denethor","Imrahil"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Hard","name":"What was the name of the Rivendell hall filled with song and firelight where Frodo was reunited with Bilbo after his recovery?","answer":"The Hall of Fire","options":["The Hall of Fire","The Council Chamber","The Hall of Records","The Golden Hall"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Hard","name":"What were the names of Elrond's twin sons, who were away hunting Orcs in the Misty Mountains during the Council?","answer":"Elladan and Elrohir","options":["Elladan and Elrohir","Amrothos and Erchirion","Celegorm and Curufin","Gildor and Glorfindel"]},
+{"leg":"3. Ford of Bruinen & Rivendell","difficulty":"Hard","name":"What broken relic, displayed at the Council of Elrond, confirmed part of Boromir's dream concerning 'the Sword that was broken'?","answer":"The Shards of Narsil","options":["The Shards of Narsil","The Ring of Barahir","The Elendilmir","The Horn of Gondor"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What mountain pass did the Fellowship attempt to cross before being forced into Moria by a snowstorm?","answer":"Caradhras (Redhorn Pass)","options":["Methedras","Caradhras (Redhorn Pass)","Bundushathûr","Zirakzigil"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What monster attacked the Fellowship outside the West-gate of Moria?","answer":"The Watcher in the Water","options":["A Cave Troll","The Watcher in the Water","The Balrog","Shelob"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What Elven password opened the Doors of Durin at the West-gate of Moria?","answer":"Mellon","options":["Elenila","Mellon","Namarie","Mae govannen"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"Whose tomb did the Fellowship discover in the Chamber of Mazarbul?","answer":"Balin","options":["Fundin","Thror","Balin","Ori"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"What ancient demon of flame and shadow did Gandalf face on the Bridge of Khazad-dûm?","answer":"Durin's Bane (A Balrog)","options":["Ancalagon","Glaurung","Durin's Bane (A Balrog)","Carcharoth"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"What was the name of Gandalf's sword, originally found in the troll-hoard in The Hobbit?","answer":"Glamdring","options":["Orcrist","Glamdring","Hadhafang","Herugrim"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"What were the three peaks that stood above Moria called in Khuzdul?","answer":"Barazinbar, Zirakzigil, and Bundushathûr","options":["Barazinbar, Zirakzigil, and Bundushathûr","Celebdil, Fanuidhol, and Amon Hen","Ered Luin, Ered Mithrin, and Mindolluin","Thangorodrim, Orodruin, and Erebor"]},
+{"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"Who was the dwarven scribe whose final written words in the Book of Mazarbul were 'They are coming'?","answer":"Ori","options":["Oin","Ori","Flói","Lóni"]},
 {"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"What was the ancient Dwarf-kingdom, also called Khazad-dûm, that the Fellowship traveled through beneath the Misty Mountains?","answer":"Moria","options":["Moria","Erebor","Nogrod","Belegost"]},
 {"leg":"4. Misty Mountains & Moria","difficulty":"Easy","name":"Which member of the Fellowship was eager to enter Moria to seek news of his kinsfolk?","answer":"Gimli","options":["Gimli","Legolas","Boromir","Aragorn"]},
 {"leg":"4. Misty Mountains & Moria","difficulty":"Medium","name":"What piece of armour, secretly worn beneath his clothes, saved Frodo from a deadly spear-thrust by a cave-troll in Moria?","answer":"A mithril shirt","options":["A mithril shirt","An Elven cloak","A dwarf-made helm","A Rivendell blade"]},
@@ -135,7 +95,13 @@ const FRODOSAM_QUESTIONS = [
 {"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"What magical substance, visible only by starlight or moonlight, formed the inscription on the Doors of Durin?","answer":"Ithildin","options":["Ithildin","Mithril","Galvorn","Silverlode"]},
 {"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"What did Gimli show Frodo and Sam reflected in the still waters of Mirrormere near Moria's East-gate?","answer":"Durin's Crown","options":["Durin's Crown","The Evening Star","Eärendil's light","The Silmaril"]},
 {"leg":"4. Misty Mountains & Moria","difficulty":"Hard","name":"Where was Balin killed by an orc-archer's arrow, having gone out alone and unguarded?","answer":"At the shore of Mirrormere","options":["At the shore of Mirrormere","In the Chamber of Mazarbul","At the West-gate","On the Bridge of Khazad-dûm"]},
-// 5. Lothlórien & Amon Hen
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"Who ruled the Elven realm of Lothlórien alongside Lord Celeborn?","answer":"Lady Galadriel","options":["Lúthien","Lady Galadriel","Arwen","Idril"]},
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"What special Elven bread did the Fellowship receive from Lothlórien for their journey?","answer":"Lembas","options":["Cram","Lembas","Miruvor","Elven-wafers"]},
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Medium","name":"What gift did Galadriel give to Samwise Gamgee in Lothlórien?","answer":"A box of earth from her garden and a Mallorn seed","options":["A vial of light","A golden belt","A box of earth from her garden and a Mallorn seed","A silver cloak-pin"]},
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Medium","name":"What were the two giant carved stone statues depicting Isildur and Anárion along the Anduin called?","answer":"The Argonath (Pillars of the Kings)","options":["The Argonath (Pillars of the Kings)","The Gates of Sirion","The Hornburg Statues","The Pillars of Erech"]},
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Medium","name":"On which hill did Boromir attempt to take the Ring from Frodo, leading to the breaking of the Fellowship?","answer":"Amon Hen","options":["Amon Lhaw","Amon Hen","Amon Sûl","Amon Serech"]},
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"Which Marchwarden of Lothlórien first intercepted the Fellowship on the borders of Nimrodel?","answer":"Haldir","options":["Rumil","Orophin","Haldir","Legolas"]},
+{"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"What gift did Gimli request from Galadriel, which she granted him?","answer":"Three strands of her golden hair","options":["A dwarven ring","A silver belt","Three strands of her golden hair","An Elven dagger"]},
 {"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"What is the name of the great golden-leaved trees unique to the woods of Lothlórien?","answer":"Mallorn","options":["Mallorn","Huorn","Ent-tree","Fangorn"]},
 {"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"What magical basin did Galadriel use to show Frodo and Sam visions of things that may yet come to pass?","answer":"The Mirror of Galadriel","options":["The Mirror of Galadriel","The Palantír","The Phial of Galadriel","A silver ewer"]},
 {"leg":"5. Lothlórien & Amon Hen","difficulty":"Easy","name":"Where did the Fellowship sleep during their first night in Lothlórien, built high in the branches of the trees?","answer":"On flets (talan)","options":["On flets (talan)","In caves","In longhouses","In tents"]},
@@ -144,42 +110,66 @@ const FRODOSAM_QUESTIONS = [
 {"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"When Frodo offered Galadriel the One Ring, what did she declare she would do instead of taking it?","answer":"Remain Galadriel, and diminish","options":["Remain Galadriel, and diminish","Take it and rule all","Destroy it herself","Give it to Celeborn"]},
 {"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"What was the name of the hill of 'hearing' that stood opposite Amon Hen on the eastern bank of the Anduin?","answer":"Amon Lhaw","options":["Amon Lhaw","Amon Sûl","Amon Din","Tol Brandir"]},
 {"leg":"5. Lothlórien & Amon Hen","difficulty":"Hard","name":"What was the name of the sheer, unclimbable island of rock in the Anduin near the Falls of Rauros, close to Amon Hen?","answer":"Tol Brandir","options":["Tol Brandir","Cair Andros","Tolfalas","The Argonath"]},
-// 6. Rohan, Isengard & Helm's Deep
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Easy","name":"What is the name of the horse-people of Rohan, renowned as the finest riders in Middle-earth?","answer":"The Rohirrim","options":["The Rohirrim","The Rangers","The Dúnedain","The Éothéod"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Easy","name":"What was the name of Saruman's tall black tower at the centre of Isengard?","answer":"Orthanc","options":["Orthanc","Barad-dûr","Minas Morgul","Dol Guldur"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Medium","name":"Who was Théoden's niece, a shieldmaiden of Rohan who longed to ride to war rather than be left behind?","answer":"Éowyn","options":["Éowyn","Idis","Freda","Elfhild"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Medium","name":"What was the name of Théoden's son, mortally wounded defending the Fords of Isen before the Fellowship reached Rohan?","answer":"Théodred","options":["Théodred","Éomund","Elfhelm","Erkenbrand"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Hard","name":"Who was the doorward of Meduseld who required Aragorn and his companions to surrender their weapons before meeting Théoden?","answer":"Háma","options":["Háma","Gamling","Erkenbrand","Widfara"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Hard","name":"After which legendary King of Rohan, said to have slain Orcs with his bare hands, were the Hornburg and Helm's Deep named?","answer":"Helm Hammerhand","options":["Helm Hammerhand","Eorl the Young","Brego","Fréaláf Hildeson"]},
-{"leg":"6. Rohan, Isengard & Helm's Deep","difficulty":"Hard","name":"What was the name of the outer trench and rampart before Helm's Deep, breached by Saruman's forces during the battle?","answer":"Helm's Dike","options":["Helm's Dike","The Deeping Wall","The Rammas Echor","Entwash Dike"]},
-// 7. Dead Marshes & Ithilien
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Easy","name":"What eerie sight did Gollum warn Frodo and Sam not to look at or touch within the pools of the Dead Marshes?","answer":"The faces of dead warriors","options":["The faces of dead warriors","Will-o'-the-wisps","Sleeping Orcs","Sunken treasure"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Easy","name":"What nicknames did Sam give to Gollum's two quarrelling personalities?","answer":"Slinker and Stinker","options":["Slinker and Stinker","Sneak and Snarl","Grim and Grub","Snaga and Sméagol"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Medium","name":"What dish did Sam prepare using two coneys in Ithilien, wishing aloud that he also had potatoes?","answer":"Stewed rabbit","options":["Stewed rabbit","Mushroom soup","Fish stew","Venison pie"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Medium","name":"Under Gondorian law, what was the penalty for anyone found looking into the Forbidden Pool without leave?","answer":"Death","options":["Death","Banishment from Ithilien","Imprisonment","A heavy fine"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Medium","name":"What kind of gift, cut from a wood beloved of Gondor's woodwrights, did Faramir give Frodo and Sam as they left Ithilien?","answer":"Walking-staves of lebethron","options":["Walking-staves of lebethron","Elven travelling cloaks","Extra lembas bread","Coils of Elven rope"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Hard","name":"Which two Rangers of Ithilien stood guard over Frodo and Sam at Henneth Annûn while Faramir led an ambush nearby?","answer":"Mablung and Damrod","options":["Mablung and Damrod","Anborn and Damrod","Mablung and Anborn","Beregond and Anborn"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Hard","name":"What term did Gollum use for the flickering lights that appeared over the Dead Marshes at night?","answer":"Candles of corpses","options":["Candles of corpses","Marsh-fire","The Dead-lights","Will-o'-the-wisps"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Hard","name":"Which enemy soldiers, marching to reinforce Mordor, did Faramir's Rangers ambush in North Ithilien on the day Frodo and Sam were captured?","answer":"The Haradrim","options":["The Haradrim","The Easterlings","The Corsairs of Umbar","Orcs of Cirith Ungol"]},
-{"leg":"7. Dead Marshes & Ithilien","difficulty":"Hard","name":"Which Ranger, stationed to guard the Forbidden Pool, nearly shot Gollum before Frodo intervened?","answer":"Anborn","options":["Anborn","Damrod","Mablung","Beregond"]},
-// 8. Gondor & Minas Tirith
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Easy","name":"What withered symbol of Gondor's kingship stood in the Court of the Fountain in Minas Tirith?","answer":"The White Tree","options":["The White Tree","The Argonath","The Silver Rod","The Steward's Chair"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Easy","name":"What token, sent only in the direst need, did Denethor dispatch to Rohan to summon Théoden's aid?","answer":"The Red Arrow","options":["The Red Arrow","The White Rod","The Steward's Seal","The Horn of Gondor"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Medium","name":"What chain of signal fires, lit across the mountains, was used to summon Rohan's aid to Gondor?","answer":"The Beacons of Gondor","options":["The Beacons of Gondor","The Watch-fires of Amon Dîn","The Red Arrow","The Horns of the Mark"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Medium","name":"What task did Denethor send Faramir to perform that led to him being grievously wounded and borne back on a bier?","answer":"Defend Osgiliath","options":["Defend Osgiliath","Ride to Rohan for aid","Guard the Paths of the Dead","Escort Éowyn to safety"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Medium","name":"What was the name of the healing house in Minas Tirith where Éowyn, Merry, and Faramir were treated after the battle?","answer":"The Houses of Healing","options":["The Houses of Healing","The Infirmary of the Citadel","The Court of the Fountain","The Halls of Mending"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Hard","name":"During the siege, what gruesome projectiles did the forces of Mordor catapult over the walls of Minas Tirith to demoralize its defenders?","answer":"The heads of slain soldiers","options":["The heads of slain soldiers","Flaming boulders","Diseased carcasses","Poisoned arrows"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Hard","name":"What was the name of the great outer wall enclosing the Pelennor Fields, breached by Sauron's forces before the siege reached the city gates?","answer":"The Rammas Echor","options":["The Rammas Echor","The Deeping Wall","Helm's Dike","The Anórien Wall"]},
-{"leg":"8. Gondor & Minas Tirith","difficulty":"Hard","name":"What sound broke the tension at dawn, just before the horns of the Rohirrim, as the Witch-king prepared to enter the broken Gate of Minas Tirith?","answer":"The crowing of a cock","options":["The crowing of a cock","The howl of wolves","A clap of thunder","The cry of an eagle"]},
-// 9. Cirith Ungol, Mordor & Mount Doom
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Easy","name":"Who carried Frodo on his back up the final slopes of Mount Doom when Frodo could no longer walk?","answer":"Sam","options":["Sam","Gollum","Gandalf","Aragorn"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Easy","name":"What did Frodo and Sam disguise themselves as, using cast-off gear, to cross the plains of Mordor undetected?","answer":"Orcs","options":["Orcs","Rangers","Corsairs of Umbar","Haradrim"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Medium","name":"Believing Frodo to be dead from Shelob's poison, what did Sam decide to do with the One Ring?","answer":"Take it and continue the quest himself","options":["Take it and continue the quest himself","Destroy it immediately","Bury it beside Frodo","Give it to Gollum"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Medium","name":"At the very brink of the Cracks of Doom, what did Frodo unexpectedly declare, refusing to destroy the Ring?","answer":"He claimed the Ring as his own","options":["He claimed the Ring as his own","He threw the Ring at Gollum","He begged Sam to take it","He handed it to Gollum"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Medium","name":"How did Gollum finally reclaim the One Ring from Frodo at the Cracks of Doom?","answer":"By biting off Frodo's finger","options":["By biting off Frodo's finger","By wrestling it from his hand","By tricking him into giving it up","By stabbing him and taking it"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Hard","name":"What rumor about a mysterious intruder spread fear among the Orc-garrisons of Mordor after Sam's fight with Shelob?","answer":"A great Elf-warrior was loose in the land","options":["A great Elf-warrior was loose in the land","The Dark Lord had returned in disguise","A Nazgûl had gone rogue","A dragon had entered Mordor"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Hard","name":"What was the Sindarin name for Shelob's lair, the tunnel through which Frodo and Sam passed?","answer":"Torech Ungol","options":["Torech Ungol","Cirith Gorgor","Morgul Vale","Udûn"]},
-{"leg":"9. Cirith Ungol, Mordor & Mount Doom","difficulty":"Hard","name":"What was the name of the ash-covered volcanic plateau of Mordor that Frodo and Sam had to cross to reach Mount Doom?","answer":"Gorgoroth","options":["Gorgoroth","Nurn","Udûn","Lithlad"]}
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Easy","name":"Who guided Frodo and Sam through the Dead Marshes toward Mordor?","answer":"Gollum (Sméagol)","options":["Gollum (Sméagol)","Faramir","Strider","Radagast"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Easy","name":"Who was Boromir's younger brother, the Captain of the Rangers of Ithilien?","answer":"Faramir","options":["Denethor","Faramir","Imrahil","Forlong"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Medium","name":"What hidden Ranger outpost behind a waterfall in Ithilien did Faramir take Frodo and Sam to?","answer":"Henneth Annûn","options":["Cair Andros","Henneth Annûn","Osgiliath","Erech"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Medium","name":"What creature did Samwise spot in Ithilien that fulfilled a boyhood hobbit dream?","answer":"An Oliphaunt (Mûmakil)","options":["A Dragon","An Oliphaunt (Mûmakil)","A Great Eagle","A Warg"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Hard","name":"What ancient battlefield lay submerged beneath the Dead Marshes?","answer":"Dagorlad (The Battle Plain of the Last Alliance)","options":["Dagor Aglareb","Dagorlad (The Battle Plain of the Last Alliance)","Tumhalad","Nirnaeth Arnoediad"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Easy","name":"What was the pool beneath Henneth Annûn where Gollum was captured fishing?","answer":"The Forbidden Pool (Pool of Henneth Annûn)","options":["Lake Evendim","Nen Hithoel","The Forbidden Pool (Pool of Henneth Annûn)","Mirrormere"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Easy","name":"What eerie sight did Gollum warn Frodo and Sam not to look at or touch within the pools of the Dead Marshes?","answer":"The faces of dead warriors","options":["The faces of dead warriors","Will-o'-the-wisps","Sleeping Orcs","Sunken treasure"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Easy","name":"What nicknames did Sam give to Gollum's two quarrelling personalities?","answer":"Slinker and Stinker","options":["Slinker and Stinker","Sneak and Snarl","Grim and Grub","Snaga and Sméagol"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Medium","name":"What dish did Sam prepare using two coneys in Ithilien, wishing aloud that he also had potatoes?","answer":"Stewed rabbit","options":["Stewed rabbit","Mushroom soup","Fish stew","Venison pie"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Medium","name":"Under Gondorian law, what was the penalty for anyone found looking into the Forbidden Pool without leave?","answer":"Death","options":["Death","Banishment from Ithilien","Imprisonment","A heavy fine"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Medium","name":"What kind of gift, cut from a wood beloved of Gondor's woodwrights, did Faramir give Frodo and Sam as they left Ithilien?","answer":"Walking-staves of lebethron","options":["Walking-staves of lebethron","Elven travelling cloaks","Extra lembas bread","Coils of Elven rope"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Hard","name":"Which two Rangers of Ithilien stood guard over Frodo and Sam at Henneth Annûn while Faramir led an ambush nearby?","answer":"Mablung and Damrod","options":["Mablung and Damrod","Anborn and Damrod","Mablung and Anborn","Beregond and Anborn"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Hard","name":"What term did Gollum use for the flickering lights that appeared over the Dead Marshes at night?","answer":"Candles of corpses","options":["Candles of corpses","Marsh-fire","The Dead-lights","Will-o'-the-wisps"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Hard","name":"Which enemy soldiers, marching to reinforce Mordor, did Faramir's Rangers ambush in North Ithilien on the day Frodo and Sam were captured?","answer":"The Haradrim","options":["The Haradrim","The Easterlings","The Corsairs of Umbar","Orcs of Cirith Ungol"]},
+{"leg":"6. Emyn Muil, Dead Marshes & Ithilien","difficulty":"Hard","name":"Which Ranger, stationed to guard the Forbidden Pool, nearly shot Gollum before Frodo intervened?","answer":"Anborn","options":["Anborn","Damrod","Mablung","Beregond"]},
+{"leg":"7. Cirith Ungol","difficulty":"Easy","name":"What giant spider lurked in the pass of Cirith Ungol?","answer":"Shelob","options":["Ungoliant","Shelob","Saeros","Ancalagon"]},
+{"leg":"7. Cirith Ungol","difficulty":"Medium","name":"What weapon did Samwise Gamgee use to strike and mortally wound Shelob?","answer":"Sting and the Phial of Galadriel","options":["Sting and the Phial of Galadriel","Andúril","A Barrow-blade","Glamdring"]},
+{"leg":"7. Cirith Ungol","difficulty":"Medium","name":"Believing Frodo to be dead from Shelob's poison, what did Sam decide to do with the One Ring?","answer":"Take it and continue the quest himself","options":["Take it and continue the quest himself","Destroy it immediately","Bury it beside Frodo","Give it to Gollum"]},
+{"leg":"7. Cirith Ungol","difficulty":"Hard","name":"What was the Sindarin name for Shelob's lair, the tunnel through which Frodo and Sam passed?","answer":"Torech Ungol","options":["Torech Ungol","Cirith Gorgor","Morgul Vale","Udûn"]},
+{"leg":"7. Cirith Ungol","difficulty":"Easy","name":"Who led Frodo and Sam into the tunnel of Shelob, meaning to betray them?","answer":"Gollum","options":["Gollum","Faramir","Shagrat","Gorbag"]},
+{"leg":"7. Cirith Ungol","difficulty":"Easy","name":"What gift from Galadriel did Frodo hold aloft to drive Shelob back in the darkness?","answer":"The Phial","options":["A mallorn seed","The Phial","A silver belt","An Elven brooch"]},
+{"leg":"7. Cirith Ungol","difficulty":"Easy","name":"What did Frodo use to hew through the great web that barred the way out of Shelob's tunnel?","answer":"Sting","options":["A flaming torch","Sam's cooking knife","Sting","Andúril"]},
+{"leg":"7. Cirith Ungol","difficulty":"Medium","name":"Which city of the Ringwraiths did the hobbits pass before climbing to Cirith Ungol?","answer":"Minas Morgul","options":["Minas Tirith","Barad-dûr","Dol Guldur","Minas Morgul"]},
+{"leg":"7. Cirith Ungol","difficulty":"Medium","name":"Who rode at the head of the army that Frodo watched march out of the Morgul Vale?","answer":"The Witch-king","options":["The Witch-king","The Mouth of Sauron","Gothmog","Shagrat"]},
+{"leg":"7. Cirith Ungol","difficulty":"Medium","name":"What had Shelob's sting actually done to Frodo?","answer":"Left him in a deathlike sleep","options":["Killed him outright","Left him in a deathlike sleep","Turned him into a wraith","Blinded him for good"]},
+{"leg":"7. Cirith Ungol","difficulty":"Medium","name":"What did Sam learn by overhearing the Orcs Shagrat and Gorbag?","answer":"Frodo was still alive","options":["Sauron had found the Ring","Gollum had been captured","Frodo was still alive","Faramir had followed them"]},
+{"leg":"7. Cirith Ungol","difficulty":"Hard","name":"How was Shelob dealt her deepest wound?","answer":"Her own downward thrust drove her onto Sting","options":["Sam's arrow pierced her eye","Frodo severed her head","Gollum turned on her","Her own downward thrust drove her onto Sting"]},
+{"leg":"7. Cirith Ungol","difficulty":"Hard","name":"Which monstrous spider of the Elder Days was Shelob the last child of?","answer":"Ungoliant","options":["Ungoliant","Carcharoth","Glaurung","Thuringwethil"]},
+{"leg":"7. Cirith Ungol","difficulty":"Hard","name":"What were the two climbs up to Cirith Ungol called?","answer":"The Straight Stair and the Winding Stair","options":["The Endless Stair and the Short Stair","The Straight Stair and the Winding Stair","The High Stair and the Low Stair","The North Stair and the South Stair"]},
+{"leg":"7. Cirith Ungol","difficulty":"Hard","name":"By what title did the Orcs of the pass speak of Shelob?","answer":"Her Ladyship","options":["The Old Mother","The Black Queen","Her Ladyship","The Mistress of Webs"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Hard","name":"What was the name of the Orc captain of the Tower of Cirith Ungol who fought with Gorbag over Frodo's mithril coat?","answer":"Shagrat","options":["Shagrat","Gorbag","Lagduf","Muzgash"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Easy","name":"What did Frodo and Sam disguise themselves as, using cast-off gear, to cross the plains of Mordor undetected?","answer":"Orcs","options":["Orcs","Rangers","Corsairs of Umbar","Haradrim"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Hard","name":"What rumor about a mysterious intruder spread fear among the Orc-garrisons of Mordor after Sam's fight with Shelob?","answer":"A great Elf-warrior was loose in the land","options":["A great Elf-warrior was loose in the land","The Dark Lord had returned in disguise","A Nazgûl had gone rogue","A dragon had entered Mordor"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Easy","name":"Who climbed the Tower of Cirith Ungol alone to rescue Frodo?","answer":"Sam","options":["Sam","Gollum","Faramir","Gandalf"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Easy","name":"When Sam reached the Tower, what had become of most of its Orcs?","answer":"They had slain one another","options":["They had marched to the Black Gate","They had slain one another","They were asleep","They had fled to Minas Morgul"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Easy","name":"What did Frodo believe the Orcs had taken, though Sam had kept it safe?","answer":"The One Ring","options":["The Red Book","The Phial","The One Ring","A box of earth"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Medium","name":"What guarded the gate of the Tower with an unseen will?","answer":"The Two Watchers","options":["The Argonath","A pair of cave-trolls","The Púkel-men","The Two Watchers"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Medium","name":"What did Sam hold up to break the will that barred the Tower gate?","answer":"The Phial of Galadriel","options":["The Phial of Galadriel","The One Ring","A burning brand","An Elven brooch"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Medium","name":"What did Sam do in the Tower that drew a faint answer from Frodo?","answer":"He sang","options":["He blew a horn","He sang","He knocked on every door","He lit a beacon"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Medium","name":"Where in the Tower was Frodo being held?","answer":"In a topmost chamber reached through a trap-door","options":["In a flooded cellar","In a cage above the gate","In a topmost chamber reached through a trap-door","In the guardroom by the stables"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Medium","name":"What happened as Sam and Frodo broke out through the gate of the Tower?","answer":"The Watchers raised a cry and a Nazgûl answered","options":["The gate collapsed on Snaga","Shagrat's archers opened fire","Gollum barred the way","The Watchers raised a cry and a Nazgûl answered"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Hard","name":"What was the name of the Orc who raised his whip against Frodo as Sam arrived?","answer":"Snaga","options":["Snaga","Lugdush","Muzgash","Mauhúr"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Hard","name":"To which place did Shagrat flee with tokens taken from Frodo?","answer":"Barad-dûr","options":["Isengard","Barad-dûr","Dol Guldur","The Morgul Vale"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Hard","name":"When Frodo snatched the Ring back from Sam in a sudden fit, what did he call him?","answer":"A thief","options":["A traitor","A fool","A thief","A spy"]},
+{"leg":"8. The Tower of Cirith Ungol","difficulty":"Hard","name":"What vision did the Ring offer Sam to tempt him near the Tower?","answer":"Turning Gorgoroth into a great garden","options":["Ruling Gondor as Steward","Becoming Mayor of the Shire","Commanding the Army of the Dead","Turning Gorgoroth into a great garden"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Easy","name":"What was the volcano in Mordor where the One Ring was forged and could be destroyed?","answer":"Mount Doom (Orodruin)","options":["Erebor","Mount Doom (Orodruin)","Thangorodrim","Gundabad"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Easy","name":"Who ultimately fell into the fires of Mount Doom with the One Ring, destroying it?","answer":"Gollum","options":["Frodo","Sam","Gollum","Sauron"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Medium","name":"Where did the Host of the West gather to distract Sauron while Frodo reached Mount Doom?","answer":"The Black Gate (Morannon)","options":["Minas Morgul","The Black Gate (Morannon)","Barad-dûr","Durthang"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Hard","name":"On what date in Middle-earth history was the One Ring destroyed and Sauron defeated?","answer":"March 25","options":["March 25","April 12","September 22","May 1"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Easy","name":"Who carried Frodo on his back up the final slopes of Mount Doom when Frodo could no longer walk?","answer":"Sam","options":["Sam","Gollum","Gandalf","Aragorn"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Medium","name":"At the very brink of the Cracks of Doom, what did Frodo unexpectedly declare, refusing to destroy the Ring?","answer":"He claimed the Ring as his own","options":["He claimed the Ring as his own","He threw the Ring at Gollum","He begged Sam to take it","He handed it to Gollum"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Medium","name":"How did Gollum finally reclaim the One Ring from Frodo at the Cracks of Doom?","answer":"By biting off Frodo's finger","options":["By biting off Frodo's finger","By wrestling it from his hand","By tricking him into giving it up","By stabbing him and taking it"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Hard","name":"What was the name of the ash-covered volcanic plateau of Mordor that Frodo and Sam had to cross to reach Mount Doom?","answer":"Gorgoroth","options":["Gorgoroth","Nurn","Udûn","Lithlad"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Easy","name":"Who sprang upon Frodo and Sam on the slopes of Mount Doom?","answer":"Gollum","options":["Gollum","Shagrat","The Mouth of Sauron","Shelob"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Easy","name":"What was the name of Sauron's great fortress, which fell when the Ring was destroyed?","answer":"Barad-dûr","options":["Orthanc","Barad-dûr","Minas Morgul","Dol Guldur"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Easy","name":"Who bore Frodo and Sam away from the burning mountain?","answer":"The Eagles","options":["The Ents","The Rohirrim","The Eagles","The Dead Men of Dunharrow"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Medium","name":"What did Sam sorrowfully cast away to lighten their load on the way to the mountain?","answer":"His cooking pans","options":["The Phial","His box of earth","Sting","His cooking pans"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Medium","name":"Where did Sam awake to find Gandalf and hear that the Shadow had departed?","answer":"Ithilien, near the Field of Cormallen","options":["Ithilien, near the Field of Cormallen","Rivendell","The Houses of Healing","Lothlórien"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Hard","name":"What were the chambers of fire within Mount Doom called?","answer":"Sammath Naur","options":["Rath Dínen","Sammath Naur","Torech Ungol","Amon Amarth"]},
+{"leg":"9. Mordor & Mount Doom","difficulty":"Hard","name":"How did the hobbits escape the Orc company that swept them up on the road in Mordor?","answer":"They slipped away in a crush of troops","options":["Sam killed the captain","They used the Ring","They slipped away in a crush of troops","Gollum led a diversion"]}
 ];
 
 // mapPoint and mapRoad are pixel positions on assets/maps/middle-earth.webp.
@@ -201,61 +191,61 @@ const FRODOSAM_LEG_META = {
     flavor: "Beyond the Shire's borders the road grows wary. Ahead lies the walled town of Bree, and the dark hill of Weathertop beyond it.",
     scene: { backdrop: "weathertop", player: "frodo-sam", enemy: "witch-king" }
   },
-  "3. Rivendell & The Council": {
-    shortName: "Rivendell & The Council",
+  "3. Ford of Bruinen & Rivendell": {
+    shortName: "Ford of Bruinen & Rivendell",
     enemy: { name: "The Nine Ringwraiths", icon: "emblem-ninewraiths" },
     mapPoint: { x: 582, y: 216 },
     mapRoad: [[505, 234], [548, 231]],
     flavor: "Wounded and pursued, you flee east along the Road, chased by shadow, until the hidden valley of Rivendell opens before you.",
-    scene: { backdrop: "rivendell", player: "frodo-sam", enemy: "nine-ringwraiths" }
+    scene: { backdrop: "ford-of-bruinen", player: "frodo-sam", enemy: "nine-ringwraiths" }
   },
   "4. Misty Mountains & Moria": {
     shortName: "Misty Mountains & Moria",
-    enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
+    enemy: { name: "The Watcher in the Water", icon: "emblem-watcher" },
     mapPoint: { x: 555, y: 304 },
     mapRoad: [[579, 242], [563, 267], [566, 288]],
-    flavor: "The Fellowship turns south along the mountains for the high pass of Caradhras — but the mountain refuses them, and the road turns instead into darkness underground.",
-    scene: { backdrop: "moria", player: "frodo-sam", enemy: "balrog" }
+    flavor: "The mountain refuses you the high pass, and the road turns to the West-gate of Moria — where something stirs beneath the black water before the doors.",
+    scene: { backdrop: "west-gate", player: "frodo-sam", enemy: "watcher" }
   },
   "5. Lothlórien & Amon Hen": {
     shortName: "Lothlórien & Amon Hen",
-    enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
+    enemy: { name: "Boromir", icon: "emblem-boromir" },
     mapPoint: { x: 818, y: 542 },
     mapRoad: [[625, 324], [665, 336], [715, 343], [742, 378], [774, 406], [802, 449], [828, 478]],
-    flavor: "Grief-stricken, the Fellowship presses out of the mines into the golden woods beyond Moria's eastern gate, then south along the Anduin's shore to the shadow of Amon Hen.",
-    scene: { backdrop: "amon-hen", player: "frodo-sam", enemy: "ugluk" }
+    flavor: "Through the golden woods and down the Anduin to Amon Hen — where the Ring has been whispering to one of your own companions, and he follows you up the hill.",
+    scene: { backdrop: "amon-hen", player: "frodo-sam", enemy: "boromir" }
   },
-  "6. Rohan, Isengard & Helm's Deep": {
-    shortName: "Rohan & Helm's Deep",
-    enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 571, y: 564 },
-    mapRoad: [[800, 503], [739, 511], [679, 519], [636, 538]],
-    flavor: "At Amon Hen the Fellowship is scattered — but before your own road turns east, it bends west first. A detour across the plains of Rohan, to Edoras's golden hall and the horn-walls of Helm's Deep.",
-    scene: { backdrop: "helms-deep", player: "frodo-sam", enemy: "saruman" }
-  },
-  "7. Dead Marshes & Ithilien": {
-    shortName: "Dead Marshes & Ithilien",
+  "6. Emyn Muil, Dead Marshes & Ithilien": {
+    shortName: "Emyn Muil & Dead Marshes",
     enemy: { name: "Gollum", icon: "emblem-gollum" },
     mapPoint: { x: 922, y: 543 },
-    mapRoad: [[644, 532], [712, 526], [780, 505], [844, 505]],
-    flavor: "The Rohan road behind you, you and Sam turn east once more — alone but for a strange guide — into the reeking Dead Marshes and the tangled eaves of Ithilien, on Mordor's very doorstep.",
-    scene: { backdrop: "dead-marshes", player: "frodo-sam", enemy: "gollum" }
+    mapRoad: [[844, 505], [890, 512]],
+    flavor: "The Fellowship is broken, and you and Sam go on alone — down the knife-edged hills of Emyn Muil, where something pale is creeping after you, and into the reeking marshes beyond.",
+    scene: { backdrop: "emyn-muil", player: "frodo-sam", enemy: "gollum" }
   },
-  "8. Gondor & Minas Tirith": {
-    shortName: "Gondor & Minas Tirith",
-    enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 831, y: 599 },
-    mapRoad: [[894, 532], [868, 566]],
-    flavor: "Far to the west, the white city rises under siege — Minas Tirith, last hope of Men, ringed by the shadow of the East.",
-    scene: { backdrop: "minas-tirith", player: "frodo-sam", enemy: "witch-king" }
+  "7. Cirith Ungol": {
+    shortName: "Cirith Ungol",
+    enemy: { name: "Shelob", icon: "emblem-shelob" },
+    mapPoint: { x: 903, y: 592 },
+    mapRoad: [[906, 570]],
+    flavor: "Up the endless stairs above the Morgul Vale your guide leads you, to a black tunnel that reeks of old evil. Something hungry waits within.",
+    scene: { backdrop: "cirith-ungol", player: "frodo-sam", enemy: "shelob" }
   },
-  "9. Cirith Ungol, Mordor & Mount Doom": {
-    shortName: "Cirith Ungol & Mount Doom",
-    enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
+  "8. The Tower of Cirith Ungol": {
+    shortName: "The Tower of Cirith Ungol",
+    enemy: { name: "Shagrat", icon: "emblem-uruk" },
+    mapPoint: { x: 936, y: 600 },
+    mapRoad: [[919, 591]],
+    flavor: "Frodo is taken, stung and senseless, into the orc tower above the pass. Sam has the Ring, a little Elven blade, and no intention of leaving without his master.",
+    scene: { backdrop: "tower-cirith-ungol", player: "frodo-sam", enemy: "shagrat" }
+  },
+  "9. Mordor & Mount Doom": {
+    shortName: "Mordor & Mount Doom",
+    enemy: { name: "Gollum", icon: "emblem-gollum" },
     mapPoint: { x: 1011, y: 624 },
-    mapRoad: [[864, 632], [907, 605], [961, 599], [1001, 613]],
-    flavor: "Through ash and fume the final road climbs, past the watching Tower, to the fires at the Mountain's heart.",
-    scene: { backdrop: "mount-doom", player: "frodo-sam", enemy: "sauron" }
+    mapRoad: [[972, 603]],
+    flavor: "Through ash and fume the final road climbs to the fires at the Mountain's heart — and you are not climbing it alone.",
+    scene: { backdrop: "mount-doom", player: "frodo-sam", enemy: "gollum" }
   }
 };
 
@@ -378,19 +368,19 @@ const MERRYPIPPIN_LEG_META = {
   },
   "2. The Ride Across Rohan": {
     shortName: "The Ride Across Rohan",
-    enemy: { name: "Grishnákh", icon: "emblem-uruk" },
+    enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
     mapPoint: { x: 766, y: 472 },
     mapRoad: [[813, 478]],
     flavor: "Slung across an orc's back, you're driven hard across the plains of Rohan, orc-factions snarling over your fate — while unseen, three hunters ride the same grass in pursuit.",
-    scene: { backdrop: "rohan-plains", player: "merry-pippin-pre-rohan-gondor", enemy: "grishnakh" }
+    scene: { backdrop: "rohan-plains", player: "merry-pippin-pre-rohan-gondor", enemy: "ugluk" }
   },
   "3. Fangorn Forest & Treebeard": {
     shortName: "Fangorn Forest & Treebeard",
-    enemy: { name: "Saruman the White", icon: "emblem-hand" },
+    enemy: { name: "Grishnákh", icon: "emblem-uruk" },
     mapPoint: { x: 714, y: 449 },
     mapRoad: [[739, 461]],
-    flavor: "Free of your captors, you flee into the ancient, wary dark of Fangorn — and find the forest itself is watching you back.",
-    scene: { backdrop: "fangorn", player: "merry-pippin-pre-rohan-gondor", enemy: "saruman" }
+    flavor: "At the eaves of Fangorn, Grishnákh's hands close on you in the dark. Slip his grasp, and flee into the ancient forest — where something is watching.",
+    scene: { backdrop: "fangorn", player: "merry-pippin-pre-rohan-gondor", enemy: "grishnakh" }
   },
   "4. The Ents March on Isengard": {
     shortName: "The Ents March on Isengard",
@@ -410,17 +400,17 @@ const MERRYPIPPIN_LEG_META = {
   },
   "6. The Scouring of the Shire": {
     shortName: "The Scouring of the Shire",
-    enemy: { name: "Gríma Wormtongue", icon: "emblem-wormtongue" },
+    enemy: { name: "Saruman (Sharkey)", icon: "emblem-hand" },
     mapPoint: { x: 336, y: 233 },
     mapRoad: [[773, 606], [672, 512], [575, 485], [512, 430], [482, 349], [427, 296], [378, 259]],
     flavor: "Home at last — but the Shire you left is not the Shire you return to. Ruffians patrol the lanes, and a familiar evil has taken root at Bag End.",
-    scene: { backdrop: "shire", player: "merry-pippin", enemy: "wormtongue" }
+    scene: { backdrop: "shire", player: "merry-pippin", enemy: "saruman" }
   }
 };
 
 // ---------------------------------------------------------------------------
 // Aragorn, Legolas & Gimli (the "Three Hunters") — from the breaking of the
-// Fellowship at Amon Hen through the coronation at Minas Tirith.
+// Fellowship at Amon Hen to the Black Gate.
 // ---------------------------------------------------------------------------
 const THREEHUNTERS_QUESTIONS = [
 {"leg":"1. Amon Hen & The Breaking of the Fellowship","difficulty":"Easy","name":"Which two hobbits chose to go on alone to Mordor after the breaking of the Fellowship?","answer":"Frodo and Sam","options":["Frodo and Sam","Merry and Pippin","Frodo and Merry","Sam and Pippin"]},
@@ -458,12 +448,12 @@ const THREEHUNTERS_QUESTIONS = [
 {"leg":"5. The Paths of the Dead","difficulty":"Hard","name":"Who brought Aragorn a black banner made by Arwen, along with word urging him onto the Paths of the Dead?","answer":"Elladan and Elrohir (Elrond's sons)","options":["Elladan and Elrohir (Elrond's sons)","Legolas and Gimli","Halbarad and the Rangers of the North","Glorfindel"]},
 {"leg":"5. The Paths of the Dead","difficulty":"Hard","name":"At what ancient stone did Aragorn formally summon the Army of the Dead to answer their oath?","answer":"The Stone of Erech","options":["The Stone of Erech","The Argonath","The Hallows of Rath Dínen","The Black Stone of Amon Sûl"]},
 
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Easy","name":"What enemy fleet sailed up the Anduin toward the besieged city of Minas Tirith?","answer":"The Corsairs of Umbar","options":["The Corsairs of Umbar","The Swan Knights' fleet","The Ships of the Elves","The Black Fleet of Angmar"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Easy","name":"Whose banner did Aragorn unfurl aboard the captured ships, revealing his identity to the defenders of Gondor?","answer":"The banner of the King (made by Arwen)","options":["The banner of the King (made by Arwen)","The White Tree of Gondor's old standard","Boromir's personal banner","The banner of the Dúnedain Rangers"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Medium","name":"How did Aragorn and the Army of the Dead deal with the Corsairs' fleet before it could reach Minas Tirith?","answer":"They boarded and routed the ships at Pelargir","options":["They boarded and routed the ships at Pelargir","They sank the fleet with fire-arrows","They negotiated the Corsairs' surrender","They let the fleet pass and struck later"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Medium","name":"After the Corsairs were dealt with, whom did Aragorn finally release from their long oath?","answer":"The Army of the Dead","options":["The Army of the Dead","The captured Corsair slaves","The Rangers of the North","The Riders of Rohan"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Hard","name":"What port town on the Anduin did Aragorn and the Dead capture from the Corsairs?","answer":"Pelargir","options":["Pelargir","Umbar itself","Dol Amroth","Osgiliath"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Hard","name":"Who did Aragorn free from the Corsairs' captured ships, who then joined his march to Minas Tirith?","answer":"Enslaved men of Gondor's southern fiefs","options":["Enslaved men of Gondor's southern fiefs","Elves of Lothlórien","Dwarves of Erebor","Hobbits of the Shire"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Easy","name":"What enemy fleet sailed up the Anduin toward the besieged city of Minas Tirith?","answer":"The Corsairs of Umbar","options":["The Corsairs of Umbar","The Swan Knights' fleet","The Ships of the Elves","The Black Fleet of Angmar"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Easy","name":"Whose banner did Aragorn unfurl aboard the captured ships, revealing his identity to the defenders of Gondor?","answer":"The banner of the King (made by Arwen)","options":["The banner of the King (made by Arwen)","The White Tree of Gondor's old standard","Boromir's personal banner","The banner of the Dúnedain Rangers"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Medium","name":"How did Aragorn and the Army of the Dead deal with the Corsairs' fleet before it could reach Minas Tirith?","answer":"They boarded and routed the ships at Pelargir","options":["They boarded and routed the ships at Pelargir","They sank the fleet with fire-arrows","They negotiated the Corsairs' surrender","They let the fleet pass and struck later"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Medium","name":"After the Corsairs were dealt with, whom did Aragorn finally release from their long oath?","answer":"The Army of the Dead","options":["The Army of the Dead","The captured Corsair slaves","The Rangers of the North","The Riders of Rohan"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Hard","name":"What port town on the Anduin did Aragorn and the Dead capture from the Corsairs?","answer":"Pelargir","options":["Pelargir","Umbar itself","Dol Amroth","Osgiliath"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Hard","name":"Who did Aragorn free from the Corsairs' captured ships, who then joined his march to Minas Tirith?","answer":"Enslaved men of Gondor's southern fiefs","options":["Enslaved men of Gondor's southern fiefs","Elves of Lothlórien","Dwarves of Erebor","Hobbits of the Shire"]},
 
 {"leg":"7. The Black Gate","difficulty":"Easy","name":"Why did the Captains of the West march the remaining army to the Black Gate after Pelennor Fields?","answer":"To draw Sauron's Eye away from Frodo and Sam's approach to Mount Doom","options":["To draw Sauron's Eye away from Frodo and Sam's approach to Mount Doom","To conquer Mordor outright","To rescue prisoners held at the Gate","To negotiate a permanent peace"]},
 {"leg":"7. The Black Gate","difficulty":"Easy","name":"What is the other name for the Black Gate of Mordor?","answer":"The Morannon","options":["The Morannon","Cirith Ungol","The Gate of the Dead","Durthang"]},
@@ -472,12 +462,6 @@ const THREEHUNTERS_QUESTIONS = [
 {"leg":"7. The Black Gate","difficulty":"Hard","name":"How did the Captains of the West respond to the Mouth of Sauron's terms?","answer":"Rejected the terms outright and prepared for battle","options":["Rejected the terms outright and prepared for battle","Agreed to Sauron's terms to save the hobbits","Beheaded the Mouth of Sauron on the spot","Retreated immediately"]},
 {"leg":"7. The Black Gate","difficulty":"Hard","name":"What ultimately gave the Captains of the West victory at the Black Gate, turning certain defeat into salvation?","answer":"The destruction of the One Ring at Mount Doom","options":["The destruction of the One Ring at Mount Doom","The arrival of the Elves of Lothlórien","A surprise attack by the Ents","Reinforcements from the Dwarves of Erebor"]},
 
-{"leg":"8. The Return of the King","difficulty":"Easy","name":"What title did Aragorn formally claim after his coronation in Minas Tirith?","answer":"King Elessar","options":["King Elessar","King Isildur II","The White King","Lord of the Dúnedain"]},
-{"leg":"8. The Return of the King","difficulty":"Easy","name":"Who placed the crown upon Aragorn's head at his coronation?","answer":"Gandalf","options":["Gandalf","Frodo","Faramir","Elrond"]},
-{"leg":"8. The Return of the King","difficulty":"Medium","name":"Who did Aragorn marry shortly after his coronation, fulfilling a promise made long before?","answer":"Arwen Undómiel","options":["Arwen Undómiel","Éowyn of Rohan","Galadriel","Ioreth of Gondor"]},
-{"leg":"8. The Return of the King","difficulty":"Medium","name":"What healing herb, once thought a mere weed, proved vital in curing the wounded after the siege?","answer":"Athelas (Kingsfoil)","options":["Athelas (Kingsfoil)","Lembas","Miruvor","Elanor"]},
-{"leg":"8. The Return of the King","difficulty":"Hard","name":"What title did Faramir receive from King Elessar, along with lordship of Ithilien?","answer":"Prince of Ithilien","options":["Prince of Ithilien","Warden of the Black Gate","Lord of Osgiliath","Marshal of the Rammas"]},
-{"leg":"8. The Return of the King","difficulty":"Hard","name":"What did Legolas and Gimli do together after the war's end, as a token of their friendship?","answer":"Legolas brought Gimli to see the Glittering Caves, and Gimli took Legolas into Fangorn","options":["Legolas brought Gimli to see the Glittering Caves, and Gimli took Legolas into Fangorn","They dueled for sport","They founded a joint kingdom","They sailed to Valinor together immediately"]},
 // --- Expansion batch: brings every leg up to 15 questions, researched from tolkiengateway.net ---
 // 1. Amon Hen & The Breaking of the Fellowship
 {"leg":"1. Amon Hen & The Breaking of the Fellowship","difficulty":"Easy","name":"What did Frodo do to escape from Boromir after he tried to seize the Ring at Amon Hen?","answer":"Put on the Ring and vanished","options":["Put on the Ring and vanished","Fought Boromir off with Sting","Called out for Aragorn's help","Dove into the river and swam away"]},
@@ -530,15 +514,15 @@ const THREEHUNTERS_QUESTIONS = [
 {"leg":"5. The Paths of the Dead","difficulty":"Hard","name":"How was Prince Baldor believed to have met his end just beyond the Dark Door?","answer":"His legs were broken by unseen foes and he was left to die in the darkness","options":["His legs were broken by unseen foes and he was left to die in the darkness","He was turned to stone","He starved after being lost for years","He fell into a bottomless chasm"]},
 {"leg":"5. The Paths of the Dead","difficulty":"Hard","name":"During whose reign did Malbeth the Seer first utter his prophecy of the Paths of the Dead?","answer":"Arvedui, last king of Arthedain","options":["Arvedui, last king of Arthedain","Isildur","Eärnil II","Elendil"]},
 // 6. Pelennor Fields & The Corsairs of Umbar
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Easy","name":"What did the defenders on the Pelennor Fields at first fear when they saw black-sailed ships sailing up the Anduin?","answer":"That the ships carried fresh Corsair reinforcements for Mordor","options":["That the ships carried fresh Corsair reinforcements for Mordor","That the ships were abandoning the battle","That the ships belonged to Elves fleeing west","That the ships were a mirage conjured by Sauron"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Easy","name":"Who was the Lord of Lamedon that answered Aragorn's call and marched his men to join the host at Pelargir?","answer":"Angbor","options":["Angbor","Imrahil","Forlong","Hirluin"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Easy","name":"About how long did Aragorn's ride from the Stone of Erech to Pelargir take?","answer":"Three days and nights, almost without rest","options":["Three days and nights, almost without rest","A single day and night","About two weeks","One full month"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Medium","name":"What epithet was Angbor given for his willingness to face the Army of the Dead without fear?","answer":"Angbor the Fearless","options":["Angbor the Fearless","Angbor the Bold","Angbor Ironheart","Angbor Stormcrow"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Medium","name":"From which town did Angbor march to answer Aragorn's summons?","answer":"Calembel","options":["Calembel","Linhir","Erech","Tarlang's Neck"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Medium","name":"Besides Legolas and Gimli, who else accompanied Aragorn through the Paths of the Dead and on to Pelargir?","answer":"Halbarad and the Grey Company of Rangers","options":["Halbarad and the Grey Company of Rangers","Éomer and his Riders","Faramir's men of Ithilien","Imrahil's Swan Knights"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Hard","name":"How did the Corsairs of Umbar react when they saw the Army of the Dead boarding their ships at Pelargir?","answer":"Terror; many leapt overboard or fled in panic","options":["Terror; many leapt overboard or fled in panic","They surrendered peacefully","They fought fiercely and repelled the attack","They negotiated a truce with Aragorn"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Hard","name":"What did Aragorn do with the captured Corsair ships once Pelargir was secured?","answer":"Used them to ferry his growing host and freed slaves up the Anduin to Minas Tirith","options":["Used them to ferry his growing host and freed slaves up the Anduin to Minas Tirith","Burned them to deny them to the enemy","Sent them back to Umbar as a peace offering","Left them anchored and marched on foot"]},
-{"leg":"6. Pelennor Fields & The Corsairs of Umbar","difficulty":"Hard","name":"How did the folk of Gondor's southern fiefs generally react to Aragorn's approach at the head of the Army of the Dead?","answer":"With terror, fleeing before the Grey Host","options":["With terror, fleeing before the Grey Host","With joyous welcome as their rightful king","With indifference","With open rebellion"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Easy","name":"What did the defenders on the Pelennor Fields at first fear when they saw black-sailed ships sailing up the Anduin?","answer":"That the ships carried fresh Corsair reinforcements for Mordor","options":["That the ships carried fresh Corsair reinforcements for Mordor","That the ships were abandoning the battle","That the ships belonged to Elves fleeing west","That the ships were a mirage conjured by Sauron"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Easy","name":"Who was the Lord of Lamedon that answered Aragorn's call and marched his men to join the host at Pelargir?","answer":"Angbor","options":["Angbor","Imrahil","Forlong","Hirluin"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Easy","name":"About how long did Aragorn's ride from the Stone of Erech to Pelargir take?","answer":"Three days and nights, almost without rest","options":["Three days and nights, almost without rest","A single day and night","About two weeks","One full month"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Medium","name":"What epithet was Angbor given for his willingness to face the Army of the Dead without fear?","answer":"Angbor the Fearless","options":["Angbor the Fearless","Angbor the Bold","Angbor Ironheart","Angbor Stormcrow"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Medium","name":"From which town did Angbor march to answer Aragorn's summons?","answer":"Calembel","options":["Calembel","Linhir","Erech","Tarlang's Neck"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Medium","name":"Besides Legolas and Gimli, who else accompanied Aragorn through the Paths of the Dead and on to Pelargir?","answer":"Halbarad and the Grey Company of Rangers","options":["Halbarad and the Grey Company of Rangers","Éomer and his Riders","Faramir's men of Ithilien","Imrahil's Swan Knights"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Hard","name":"How did the Corsairs of Umbar react when they saw the Army of the Dead boarding their ships at Pelargir?","answer":"Terror; many leapt overboard or fled in panic","options":["Terror; many leapt overboard or fled in panic","They surrendered peacefully","They fought fiercely and repelled the attack","They negotiated a truce with Aragorn"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Hard","name":"What did Aragorn do with the captured Corsair ships once Pelargir was secured?","answer":"Used them to ferry his growing host and freed slaves up the Anduin to Minas Tirith","options":["Used them to ferry his growing host and freed slaves up the Anduin to Minas Tirith","Burned them to deny them to the enemy","Sent them back to Umbar as a peace offering","Left them anchored and marched on foot"]},
+{"leg":"6. Pelargir & The Corsairs of Umbar","difficulty":"Hard","name":"How did the folk of Gondor's southern fiefs generally react to Aragorn's approach at the head of the Army of the Dead?","answer":"With terror, fleeing before the Grey Host","options":["With terror, fleeing before the Grey Host","With joyous welcome as their rightful king","With indifference","With open rebellion"]},
 // 7. The Black Gate
 {"leg":"7. The Black Gate","difficulty":"Easy","name":"What was the Mouth of Sauron's origin, before he became the Dark Lord's herald?","answer":"A Black Númenórean who entered Sauron's service","options":["A Black Númenórean who entered Sauron's service","A captured Orc-chieftain","A renegade Wizard","A Nazgûl in disguise"]},
 {"leg":"7. The Black Gate","difficulty":"Easy","name":"What title did the Mouth of Sauron hold in Barad-dûr?","answer":"Lieutenant of the Dark Tower","options":["Lieutenant of the Dark Tower","Steward of Mordor","Warden of the Black Gate","Herald of the Nine"]},
@@ -549,49 +533,39 @@ const THREEHUNTERS_QUESTIONS = [
 {"leg":"7. The Black Gate","difficulty":"Hard","name":"What had become of the Mouth of Sauron's original identity by the time he served as herald at the Black Gate?","answer":"His true name was forgotten, even by himself","options":["His true name was forgotten, even by himself","He still used his Númenórean birth-name openly","He had taken the name of a fallen King","He was known only by a number"]},
 {"leg":"7. The Black Gate","difficulty":"Hard","name":"What natural obstacle lay between the Host of the West's position and the Black Gate itself?","answer":"A mire of mud and stinking pools","options":["A mire of mud and stinking pools","A field of jagged black glass","A river of molten rock","A wall of thorns"]},
 {"leg":"7. The Black Gate","difficulty":"Hard","name":"How many soldiers had the Host of the West originally numbered when it first set out, before losses and detachments shrank it?","answer":"About seven thousand","options":["About seven thousand","About three thousand","About twenty thousand","About one thousand"]},
-// 8. The Return of the King
-{"leg":"8. The Return of the King","difficulty":"Easy","name":"Who, as the last Ruling Steward of Gondor, formally offered the crown to Aragorn before the coronation?","answer":"Faramir","options":["Faramir","Denethor","Imrahil","Beregond"]},
-{"leg":"8. The Return of the King","difficulty":"Easy","name":"What did Aragorn discover growing on the slopes of Mount Mindolluin shortly after his coronation?","answer":"A sapling of the White Tree","options":["A sapling of the White Tree","A hidden spring of healing water","An ancient stone throne","A buried Silmaril"]},
-{"leg":"8. The Return of the King","difficulty":"Easy","name":"What became of the old, withered White Tree once Aragorn planted the new sapling in its place?","answer":"It was laid to rest in the Houses of the Dead","options":["It was laid to rest in the Houses of the Dead","It was burned to ashes","It was thrown into the Anduin","It was replanted in Ithilien"]},
-{"leg":"8. The Return of the King","difficulty":"Medium","name":"Who guided Aragorn up to the high hallow on Mindolluin where the White Tree sapling was found?","answer":"Gandalf","options":["Gandalf","Faramir","Legolas","Imrahil"]},
-{"leg":"8. The Return of the King","difficulty":"Medium","name":"Which three wounded companions did Aragorn personally heal with athelas in the Houses of Healing?","answer":"Faramir, Éowyn, and Merry","options":["Faramir, Éowyn, and Merry","Frodo, Sam, and Pippin","Théoden, Éomer, and Gimli","Denethor, Boromir, and Faramir"]},
-{"leg":"8. The Return of the King","difficulty":"Medium","name":"What old saying of the healers of Gondor was recalled when Aragorn proved able to cure the Black Breath?","answer":"The hands of the king are the hands of a healer","options":["The hands of the king are the hands of a healer","A king's touch cures all sorrow","Only the pure of heart may heal","The White Tree blooms for a true king"]},
-{"leg":"8. The Return of the King","difficulty":"Hard","name":"In which month did the newly-planted White Tree burst into bloom, shortly after Aragorn's coronation?","answer":"June","options":["June","October","December","March"]},
-{"leg":"8. The Return of the King","difficulty":"Hard","name":"Where had the line of the new White Tree sapling ultimately descended from?","answer":"The line of Nimloth","options":["The line of Nimloth","The line of Telperion","The line of Galathilion in Valinor directly","The line of the Party Tree"]},
-{"leg":"8. The Return of the King","difficulty":"Hard","name":"What did Aragorn do when Faramir offered to surrender his white rod of the Stewardship?","answer":"He bade Faramir keep it, saying the office would remain his and his heirs'","options":["He bade Faramir keep it, saying the office would remain his and his heirs'","He accepted it and named a new Steward","He broke the rod in two","He passed it to Gandalf for safekeeping"]}
 ];
 
 const THREEHUNTERS_LEG_META = {
   "1. Amon Hen & The Breaking of the Fellowship": {
     shortName: "Amon Hen",
-    enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
+    enemy: { name: "Orcs of Amon Hen", icon: "emblem-uruk" },
     mapPoint: { x: 818, y: 542 },
-    flavor: "Boromir lies dead, Frodo and Sam gone east alone, and Merry and Pippin taken captive. The Fellowship is broken — and you three alone must choose which road to follow.",
+    flavor: "Orcs still prowl the woods of Amon Hen. Boromir's horn is calling, Frodo and Sam are gone, and you three must fight your way through to the lake.",
     scene: { backdrop: "amon-hen", player: "three-hunters", enemy: "ugluk" }
   },
   "2. The Hunt Across Rohan": {
     shortName: "The Hunt Across Rohan",
-    enemy: { name: "Grishnákh", icon: "emblem-uruk" },
+    enemy: { name: "Uglúk's Orc-band", icon: "emblem-uruk" },
     mapPoint: { x: 766, y: 472 },
     mapRoad: [[813, 478]],
     flavor: "Four days and nights the Three Hunters run, tireless, across the endless grass of the Riddermark, reading every broken blade of grass the orcs left behind.",
-    scene: { backdrop: "rohan-plains", player: "three-hunters", enemy: "grishnakh" }
+    scene: { backdrop: "rohan-plains", player: "three-hunters", enemy: "ugluk" }
   },
   "3. Fangorn & The White Wizard": {
     shortName: "Fangorn & The White Wizard",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
     mapPoint: { x: 714, y: 449 },
     mapRoad: [[739, 461]],
-    flavor: "The trail leads into the eaves of Fangorn — and there, among the ancient trees, an old man in white steps from the shadows, and for a heartbeat you fear the worst.",
+    flavor: "The trail leads into Fangorn. By your campfire an old man in a hat and cloak appeared and was gone, and your horses with him. Saruman, you fear, is abroad.",
     scene: { backdrop: "fangorn", player: "three-hunters", enemy: "saruman" }
   },
   "4. The Battle of the Hornburg": {
     shortName: "The Battle of the Hornburg",
-    enemy: { name: "Saruman the White", icon: "emblem-hand" },
+    enemy: { name: "Saruman's Uruk-hai", icon: "emblem-uruk" },
     mapPoint: { x: 571, y: 564 },
     mapRoad: [[700, 478], [646, 512]],
     flavor: "Saruman's army marches on Helm's Deep. Behind its ancient walls, you three take your stand alongside the Riders of Rohan through the longest night of the war.",
-    scene: { backdrop: "helms-deep", player: "three-hunters", enemy: "saruman" }
+    scene: { backdrop: "helms-deep", player: "three-hunters", enemy: "ugluk" }
   },
   "5. The Paths of the Dead": {
     shortName: "The Paths of the Dead",
@@ -601,29 +575,21 @@ const THREEHUNTERS_LEG_META = {
     flavor: "With Gondor besieged and no time to ride the long way round, Aragorn turns to the one road no living man dares take — the road beneath the mountain, where the dead still wait.",
     scene: { backdrop: "paths-of-dead", player: "three-hunters", enemy: "king-of-the-dead" }
   },
-  "6. Pelennor Fields & The Corsairs of Umbar": {
-    shortName: "Pelennor Fields",
+  "6. Pelargir & The Corsairs of Umbar": {
+    shortName: "Pelargir",
     enemy: { name: "The Corsairs of Umbar", icon: "emblem-corsairs" },
-    mapPoint: { x: 853, y: 665 },
-    mapRoad: [[726, 620], [793, 640]],
-    flavor: "Down the Anduin come black-sailed ships bearing the enemy's reinforcements — until the ships turn out to fly a different banner altogether, and the tide of the battle turns.",
-    scene: { backdrop: "pelennor", player: "three-hunters", enemy: "corsairs" }
+    mapPoint: { x: 815, y: 690 },
+    mapRoad: [[726, 640], [770, 675]],
+    flavor: "At Pelargir on the Anduin the black-sailed fleet of Umbar lies ready to strike Gondor from the south. Aragorn leads the Grey Host down upon it.",
+    scene: { backdrop: "pelargir", player: "three-hunters", enemy: "corsairs" }
   },
   "7. The Black Gate": {
     shortName: "The Black Gate",
     enemy: { name: "The Mouth of Sauron", icon: "emblem-mouthofsauron" },
     mapPoint: { x: 1009, y: 570 },
-    mapRoad: [[874, 625], [895, 577], [935, 593], [982, 589]],
+    mapRoad: [[853, 665], [874, 625], [895, 577], [935, 593], [982, 589]],
     flavor: "With the city saved, the Captains of the West march not to safety but to Mordor's very door — a last, desperate gambit to hold Sauron's Eye on the battlefield, and off two small hobbits.",
     scene: { backdrop: "black-gate", player: "three-hunters", enemy: "mouth-of-sauron" }
-  },
-  "8. The Return of the King": {
-    shortName: "The Return of the King",
-    enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
-    mapPoint: { x: 831, y: 599 },
-    mapRoad: [[961, 595], [911, 594]],
-    flavor: "Sauron's Eye is thrown down and the Ring unmade. What is left is not battle but healing — and, at long last, a crowning in the White City.",
-    scene: { backdrop: "minas-tirith", player: "three-hunters", enemy: "sauron" }
   }
 };
 
@@ -640,12 +606,12 @@ const GANDALF_QUESTIONS = [
 {"leg":"1. Isengard — Betrayed by Saruman","difficulty":"Hard","name":"What order of Wizards, along with Gandalf and Saruman, was sent to Middle-earth to oppose Sauron?","answer":"The Istari","options":["The Istari","The Maiar Guard","The White Council","The Valar's Envoys"]},
 {"leg":"1. Isengard — Betrayed by Saruman","difficulty":"Hard","name":"What message had Radagast unwittingly delivered to Gandalf that lured him to Isengard in the first place?","answer":"A summons from Saruman requesting his aid","options":["A summons from Saruman requesting his aid","A warning about the Nazgûl","News of Bilbo's death","A map to the Shire"]},
 
-{"leg":"2. Rescue by Gwaihir","difficulty":"Easy","name":"What great Eagle rescued Gandalf from the top of Orthanc?","answer":"Gwaihir the Windlord","options":["Gwaihir the Windlord","Landroval","Meneldor","Thorondor"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Easy","name":"Where did Gwaihir carry Gandalf after lifting him from Orthanc?","answer":"To Edoras","options":["To Edoras","Straight to Rivendell","To the Shire","To Minas Tirith"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Medium","name":"How had word reached the Eagles that Gandalf needed rescuing?","answer":"Radagast the Brown carried the message to Gwaihir","options":["Radagast the Brown carried the message to Gwaihir","Frodo sent a messenger bird","Saruman himself repented and called them","Elrond foresaw it and sent them"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Medium","name":"What horse did Gandalf acquire in Rohan shortly after his rescue, one that would become his steadfast companion?","answer":"Shadowfax","options":["Shadowfax","Hasufel","Snowmane","Firefoot"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Hard","name":"What did Gandalf say of Shadowfax's price when Théoden's Master of the Horse objected to giving him away?","answer":"That Shadowfax had chosen Gandalf, and no price could be set on him","options":["That Shadowfax had chosen Gandalf, and no price could be set on him","That he would pay for the horse in gold from Rivendell","That Théoden owed him a debt from a past favor","That Shadowfax was already Gandalf's by an old treaty"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Hard","name":"What was the effect of Gandalf's delay at Isengard on his journey to the Council of Elrond?","answer":"He arrived late, after Frodo already had","options":["He arrived late, after Frodo already had","He arrived early, well before Frodo","He arrived at exactly the same time as Frodo","He never made it to the Council at all"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Easy","name":"What great Eagle rescued Gandalf from the top of Orthanc?","answer":"Gwaihir the Windlord","options":["Gwaihir the Windlord","Landroval","Meneldor","Thorondor"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Easy","name":"Where did Gwaihir carry Gandalf after lifting him from Orthanc?","answer":"To Edoras","options":["To Edoras","Straight to Rivendell","To the Shire","To Minas Tirith"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Medium","name":"How had word reached the Eagles that Gandalf needed rescuing?","answer":"Radagast the Brown carried the message to Gwaihir","options":["Radagast the Brown carried the message to Gwaihir","Frodo sent a messenger bird","Saruman himself repented and called them","Elrond foresaw it and sent them"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Medium","name":"What horse did Gandalf acquire in Rohan shortly after his rescue, one that would become his steadfast companion?","answer":"Shadowfax","options":["Shadowfax","Hasufel","Snowmane","Firefoot"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Hard","name":"What did Gandalf say of Shadowfax's price when Théoden's Master of the Horse objected to giving him away?","answer":"That Shadowfax had chosen Gandalf, and no price could be set on him","options":["That Shadowfax had chosen Gandalf, and no price could be set on him","That he would pay for the horse in gold from Rivendell","That Théoden owed him a debt from a past favor","That Shadowfax was already Gandalf's by an old treaty"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Hard","name":"What was the effect of Gandalf's delay at Isengard on his journey to the Council of Elrond?","answer":"He arrived late, after Frodo already had","options":["He arrived late, after Frodo already had","He arrived early, well before Frodo","He arrived at exactly the same time as Frodo","He never made it to the Council at all"]},
 
 {"leg":"3. Moria — The Fall into Shadow","difficulty":"Easy","name":"What ancient terror did Gandalf face alone on the Bridge of Khazad-dûm to let the Fellowship escape?","answer":"The Balrog (Durin's Bane)","options":["The Balrog (Durin's Bane)","The Watcher in the Water","A Cave Troll","Shelob"]},
 {"leg":"3. Moria — The Fall into Shadow","difficulty":"Easy","name":"What command did Gandalf famously give the Balrog on the bridge?","answer":"\"You shall not pass!\"","options":["\"You shall not pass!\"","\"Begone, foul spirit!\"","\"Flee, or be destroyed!\"","\"I command thee, halt!\""]},
@@ -661,12 +627,12 @@ const GANDALF_QUESTIONS = [
 {"leg":"4. The Peak of Zirakzigil","difficulty":"Hard","name":"What new name and station did Gandalf take on after his resurrection, replacing Saruman's former rank?","answer":"Gandalf the White","options":["Gandalf the White","Gandalf the Grey (unchanged)","Gandalf Stormcrow","Gandalf the Elder"]},
 {"leg":"4. The Peak of Zirakzigil","difficulty":"Hard","name":"How did Gandalf describe the time he spent \"sent back\" before waking on the mountaintop?","answer":"He wandered outside time, remembering little of it","options":["He wandered outside time, remembering little of it","He slept exactly one full year","He spent the time in the Halls of Mandos consciously","He remained fully conscious the entire time"]},
 
-{"leg":"5. Fangorn — The White Rider","difficulty":"Easy","name":"Who did Gandalf reunite with in Fangorn Forest after his return?","answer":"Aragorn, Legolas, and Gimli","options":["Aragorn, Legolas, and Gimli","Frodo and Sam","Merry and Pippin, only","Théoden and Éomer"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Easy","name":"What did Gandalf reveal to his old companions about Merry and Pippin's fate?","answer":"They were safe with the Ents","options":["They were safe with the Ents","They had been killed","They had reached Minas Tirith","They were still captive"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Medium","name":"What urgent message did Gandalf bring, prompting the company to ride swiftly to Edoras?","answer":"That King Théoden was under Saruman's malign influence and needed to be freed","options":["That King Théoden was under Saruman's malign influence and needed to be freed","That Rohan had already fallen to Mordor","That Saruman had abandoned Isengard entirely","That Frodo needed rescue immediately"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Medium","name":"What did the Three Hunters notice right away about Gandalf's transformed appearance?","answer":"He was clothed all in white and seemed more powerful than before","options":["He was clothed all in white and seemed more powerful than before","He looked much older and frailer","He no longer carried a staff","He had grown a new, longer beard only"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Hard","name":"Which of the Three Hunters first recognized Gandalf despite his transformed appearance?","answer":"Aragorn","options":["Aragorn","Legolas","Gimli","None of them recognized him at first"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Hard","name":"What did Gandalf say had changed about his role and purpose since his death and return?","answer":"He was sent back with greater purpose, to finish his task","options":["He was sent back with greater purpose, to finish his task","He no longer had any interest in the Ring's fate","He now served Saruman's old order directly","He had lost most of his former power"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Easy","name":"Who did Gandalf reunite with in Fangorn Forest after his return?","answer":"Aragorn, Legolas, and Gimli","options":["Aragorn, Legolas, and Gimli","Frodo and Sam","Merry and Pippin, only","Théoden and Éomer"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Easy","name":"What did Gandalf reveal to his old companions about Merry and Pippin's fate?","answer":"They were safe with the Ents","options":["They were safe with the Ents","They had been killed","They had reached Minas Tirith","They were still captive"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Medium","name":"What urgent message did Gandalf bring, prompting the company to ride swiftly to Edoras?","answer":"That King Théoden was under Saruman's malign influence and needed to be freed","options":["That King Théoden was under Saruman's malign influence and needed to be freed","That Rohan had already fallen to Mordor","That Saruman had abandoned Isengard entirely","That Frodo needed rescue immediately"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Medium","name":"What did the Three Hunters notice right away about Gandalf's transformed appearance?","answer":"He was clothed all in white and seemed more powerful than before","options":["He was clothed all in white and seemed more powerful than before","He looked much older and frailer","He no longer carried a staff","He had grown a new, longer beard only"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Hard","name":"Which of the Three Hunters first recognized Gandalf despite his transformed appearance?","answer":"Aragorn","options":["Aragorn","Legolas","Gimli","None of them recognized him at first"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Hard","name":"What did Gandalf say had changed about his role and purpose since his death and return?","answer":"He was sent back with greater purpose, to finish his task","options":["He was sent back with greater purpose, to finish his task","He no longer had any interest in the Ring's fate","He now served Saruman's old order directly","He had lost most of his former power"]},
 
 {"leg":"6. The Fall of Saruman","difficulty":"Easy","name":"What did Gandalf strip from Saruman when he confronted him atop the ruined Orthanc?","answer":"His staff and his authority as head of the Wizards' order","options":["His staff and his authority as head of the Wizards' order","His voice entirely","His memories","His White robes only, nothing else"]},
 {"leg":"6. The Fall of Saruman","difficulty":"Easy","name":"What persuasive power did Saruman still retain even after his fall, nearly swaying Théoden and Gimli?","answer":"The Voice of Saruman","options":["The Voice of Saruman","A ring of invisibility","A palantír's compulsion","Illusion magic"]},
@@ -700,15 +666,15 @@ const GANDALF_QUESTIONS = [
 {"leg":"1. Isengard — Betrayed by Saruman","difficulty":"Hard","name":"By what Sindarin name was Saruman known before Men called him by his common Westron name?","answer":"Curunír","options":["Curunír","Aiwendil","Alatar","Pallando"]},
 {"leg":"1. Isengard — Betrayed by Saruman","difficulty":"Hard","name":"What artifact had ensnared Saruman's mind and turned him to Sauron's service, years before Gandalf's captivity at Isengard?","answer":"The palantír of Orthanc","options":["The palantír of Orthanc","The One Ring","A Silmaril","The Mirror of Galadriel"]},
 // 2. Rescue by Gwaihir
-{"leg":"2. Rescue by Gwaihir","difficulty":"Easy","name":"What kind of creature was Gwaihir, who rescued Gandalf from Orthanc's pinnacle?","answer":"A Great Eagle","options":["A Great Eagle","A Dragon","A Giant Moth","A Griffin"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Easy","name":"In what season did Gwaihir's rescue of Gandalf from Orthanc take place?","answer":"Autumn","options":["Autumn","Winter","Spring","Summer"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Easy","name":"What did Gandalf have to do for two days before Shadowfax finally allowed him near?","answer":"Chase and tame him across the fields","options":["Chase and tame him across the fields","Feed him treats until he trusted him","Sing to him until he calmed down","Battle him in single combat"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Medium","name":"Why could Gwaihir not carry Gandalf all the way to safety after rescuing him from Orthanc?","answer":"He could not bear his weight for a long journey, so he left him at Edoras to find a steed","options":["He could not bear his weight for a long journey, so he left him at Edoras to find a steed","He was being pursued by Nazgûl","He was needed elsewhere in battle","Gandalf ordered him to turn back"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Medium","name":"About how far did Shadowfax carry Gandalf in roughly five days as he raced north?","answer":"Around 600 miles","options":["Around 600 miles","Around 100 miles","Around 1,500 miles","Around 50 miles"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Medium","name":"When the Nazgûl found Gandalf near Weathertop, what did Shadowfax do to aid the Ring-bearer's escape?","answer":"Carried Gandalf far to the north to draw the Ringwraiths away in pursuit","options":["Carried Gandalf far to the north to draw the Ringwraiths away in pursuit","Carried Gandalf straight to the Shire to warn the hobbits","Threw Gandalf off and fled alone","Carried Gandalf into Rivendell immediately"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Hard","name":"Besides news of Gandalf's plight, what other tidings had the Eagles gathered on their flights that Radagast wished to share?","answer":"Wolves and Orcs mustering, the movements of the Nine Riders, and Gollum's escape from Mirkwood","options":["Wolves and Orcs mustering, the movements of the Nine Riders, and Gollum's escape from Mirkwood","The location of the One Ring","The fall of Isengard","The death of Théodred"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Hard","name":"What kinship did Gwaihir hold to Thorondor, mightiest of the Eagles of the First Age?","answer":"He was a descendant of Thorondor","options":["He was a descendant of Thorondor","He was Thorondor himself, reborn","He was unrelated to Thorondor","He was Thorondor's rival"]},
-{"leg":"2. Rescue by Gwaihir","difficulty":"Hard","name":"How many miles did Gandalf reportedly chase Shadowfax across the fields of Rohan before taming him?","answer":"Over twenty miles","options":["Over twenty miles","About two miles","Nearly a hundred miles","Less than a mile"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Easy","name":"What kind of creature was Gwaihir, who rescued Gandalf from Orthanc's pinnacle?","answer":"A Great Eagle","options":["A Great Eagle","A Dragon","A Giant Moth","A Griffin"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Easy","name":"In what season did Gwaihir's rescue of Gandalf from Orthanc take place?","answer":"Autumn","options":["Autumn","Winter","Spring","Summer"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Easy","name":"What did Gandalf have to do for two days before Shadowfax finally allowed him near?","answer":"Chase and tame him across the fields","options":["Chase and tame him across the fields","Feed him treats until he trusted him","Sing to him until he calmed down","Battle him in single combat"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Medium","name":"Why could Gwaihir not carry Gandalf all the way to safety after rescuing him from Orthanc?","answer":"He could not bear his weight for a long journey, so he left him at Edoras to find a steed","options":["He could not bear his weight for a long journey, so he left him at Edoras to find a steed","He was being pursued by Nazgûl","He was needed elsewhere in battle","Gandalf ordered him to turn back"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Medium","name":"About how far did Shadowfax carry Gandalf in roughly five days as he raced north?","answer":"Around 600 miles","options":["Around 600 miles","Around 100 miles","Around 1,500 miles","Around 50 miles"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Medium","name":"When the Nazgûl found Gandalf near Weathertop, what did Shadowfax do to aid the Ring-bearer's escape?","answer":"Carried Gandalf far to the north to draw the Ringwraiths away in pursuit","options":["Carried Gandalf far to the north to draw the Ringwraiths away in pursuit","Carried Gandalf straight to the Shire to warn the hobbits","Threw Gandalf off and fled alone","Carried Gandalf into Rivendell immediately"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Hard","name":"Besides news of Gandalf's plight, what other tidings had the Eagles gathered on their flights that Radagast wished to share?","answer":"Wolves and Orcs mustering, the movements of the Nine Riders, and Gollum's escape from Mirkwood","options":["Wolves and Orcs mustering, the movements of the Nine Riders, and Gollum's escape from Mirkwood","The location of the One Ring","The fall of Isengard","The death of Théodred"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Hard","name":"What kinship did Gwaihir hold to Thorondor, mightiest of the Eagles of the First Age?","answer":"He was a descendant of Thorondor","options":["He was a descendant of Thorondor","He was Thorondor himself, reborn","He was unrelated to Thorondor","He was Thorondor's rival"]},
+{"leg":"2. Rescue & Weathertop","difficulty":"Hard","name":"How many miles did Gandalf reportedly chase Shadowfax across the fields of Rohan before taming him?","answer":"Over twenty miles","options":["Over twenty miles","About two miles","Nearly a hundred miles","Less than a mile"]},
 // 3. Moria — The Fall into Shadow
 {"leg":"3. Moria — The Fall into Shadow","difficulty":"Easy","name":"What race of miners unwittingly awakened the Balrog while delving too deep for mithril?","answer":"The Dwarves of Khazad-dûm","options":["The Dwarves of Khazad-dûm","The Elves of Eregion","The Men of Gondor","The Goblins of the Misty Mountains"]},
 {"leg":"3. Moria — The Fall into Shadow","difficulty":"Easy","name":"What sword did Gandalf wield against the Balrog on the Bridge of Khazad-dûm?","answer":"Glamdring","options":["Glamdring","Andúril","Sting","Orcrist"]},
@@ -730,15 +696,15 @@ const GANDALF_QUESTIONS = [
 {"leg":"4. The Peak of Zirakzigil","difficulty":"Hard","name":"Tolkien said the peak of Celebdil was inspired by a real mountain view from his youth in which country?","answer":"Switzerland","options":["Switzerland","Norway","Scotland","Austria"]},
 {"leg":"4. The Peak of Zirakzigil","difficulty":"Hard","name":"Of the three peaks that stood above Khazad-dûm, which two flanked Celebdil (Zirakzigil)?","answer":"Caradhras (Redhorn) and Fanuidhol (Cloudyhead)","options":["Caradhras (Redhorn) and Fanuidhol (Cloudyhead)","Methedras and Amon Sûl","Dol Guldur and Amon Lanc","Orthanc and Barad-dûr"]},
 // 5. Fangorn — The White Rider
-{"leg":"5. Fangorn — The White Rider","difficulty":"Easy","name":"How did Legolas and Gimli first react to the mysterious white-clad figure they encountered in Fangorn?","answer":"They prepared to attack, drawing bow and axe","options":["They prepared to attack, drawing bow and axe","They bowed low in immediate reverence","They fled the forest in terror","They offered him food and rest"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Easy","name":"What horse came to Gandalf of its own accord at the edge of Fangorn Forest?","answer":"Shadowfax","options":["Shadowfax","Hasufel","Arod","Brego"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Easy","name":"In what forest did Aragorn, Legolas, and Gimli search for Merry and Pippin, only to find Gandalf instead?","answer":"Fangorn Forest","options":["Fangorn Forest","Mirkwood","Lothlórien","The Old Forest"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Medium","name":"By what Elvish name did Aragorn address Gandalf upon recognizing him in Fangorn?","answer":"Mithrandir","options":["Mithrandir","Olórin","Incánus","Tharkûn"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Medium","name":"Before recognizing him as Gandalf, whom did Aragorn's companions at first believe the white-robed stranger to be?","answer":"Saruman","options":["Saruman","Radagast","Denethor","A Ringwraith"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Medium","name":"By what name did the Rohirrim commonly refer to Fangorn Forest?","answer":"Entwood","options":["Entwood","Greenwood","Old Forest","Mirkwood"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Hard","name":"In earlier, friendlier days, what had Treebeard allowed Saruman to do freely within Fangorn Forest?","answer":"Walk in the forest and talk with him, learning old lore","options":["Walk in the forest and talk with him, learning old lore","Fell any tree he desired","Build a second stronghold there","Command the Ents as soldiers"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Hard","name":"What ominous black crow-like birds are noted as native dwellers of Fangorn Forest?","answer":"Crebain","options":["Crebain","Fell beasts","Nazgûl-moths","Ravens of Erebor"]},
-{"leg":"5. Fangorn — The White Rider","difficulty":"Hard","name":"On what day did Aragorn, Legolas, and Gimli enter Fangorn Forest, where they would find Gandalf instead of the hobbits?","answer":"1 March, T.A. 3019","options":["1 March, T.A. 3019","15 February, T.A. 3019","10 March, T.A. 3019","5 April, T.A. 3019"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Easy","name":"How did Legolas and Gimli first react to the mysterious white-clad figure they encountered in Fangorn?","answer":"They prepared to attack, drawing bow and axe","options":["They prepared to attack, drawing bow and axe","They bowed low in immediate reverence","They fled the forest in terror","They offered him food and rest"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Easy","name":"What horse came to Gandalf of its own accord at the edge of Fangorn Forest?","answer":"Shadowfax","options":["Shadowfax","Hasufel","Arod","Brego"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Easy","name":"In what forest did Aragorn, Legolas, and Gimli search for Merry and Pippin, only to find Gandalf instead?","answer":"Fangorn Forest","options":["Fangorn Forest","Mirkwood","Lothlórien","The Old Forest"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Medium","name":"By what Elvish name did Aragorn address Gandalf upon recognizing him in Fangorn?","answer":"Mithrandir","options":["Mithrandir","Olórin","Incánus","Tharkûn"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Medium","name":"Before recognizing him as Gandalf, whom did Aragorn's companions at first believe the white-robed stranger to be?","answer":"Saruman","options":["Saruman","Radagast","Denethor","A Ringwraith"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Medium","name":"By what name did the Rohirrim commonly refer to Fangorn Forest?","answer":"Entwood","options":["Entwood","Greenwood","Old Forest","Mirkwood"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Hard","name":"In earlier, friendlier days, what had Treebeard allowed Saruman to do freely within Fangorn Forest?","answer":"Walk in the forest and talk with him, learning old lore","options":["Walk in the forest and talk with him, learning old lore","Fell any tree he desired","Build a second stronghold there","Command the Ents as soldiers"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Hard","name":"What ominous black crow-like birds are noted as native dwellers of Fangorn Forest?","answer":"Crebain","options":["Crebain","Fell beasts","Nazgûl-moths","Ravens of Erebor"]},
+{"leg":"5. Fangorn & Edoras — The White Rider","difficulty":"Hard","name":"On what day did Aragorn, Legolas, and Gimli enter Fangorn Forest, where they would find Gandalf instead of the hobbits?","answer":"1 March, T.A. 3019","options":["1 March, T.A. 3019","15 February, T.A. 3019","10 March, T.A. 3019","5 April, T.A. 3019"]},
 // 6. The Fall of Saruman
 {"leg":"6. The Fall of Saruman","difficulty":"Easy","name":"Who overwhelmed and flooded Isengard just before its lord's final confrontation with Gandalf?","answer":"The Ents of Fangorn Forest","options":["The Ents of Fangorn Forest","The Rohirrim cavalry","The Army of the Dead","Gondorian soldiers"]},
 {"leg":"6. The Fall of Saruman","difficulty":"Easy","name":"Besides Théoden, Éomer, Gandalf, and Aragorn, which two other companions joined the parley at Orthanc's foot?","answer":"Legolas and Gimli","options":["Legolas and Gimli","Merry and Pippin","Frodo and Sam","Boromir and Faramir"]},
@@ -779,19 +745,19 @@ const GANDALF_LEG_META = {
     flavor: "You ride to Isengard seeking counsel from Saruman the White, head of your order — and find instead a captor. The White Wizard's true colors, it seems, are no longer white at all.",
     scene: { backdrop: "isengard", player: "gandalf", enemy: "saruman" }
   },
-  "2. Rescue by Gwaihir": {
-    shortName: "Rescue by Gwaihir",
-    enemy: { name: "The Nazgûl (scouting below)", icon: "emblem-nazgul" },
-    mapPoint: { x: 501, y: 380 },
-    mapRoad: [[538, 413]],
-    flavor: "Trapped on the pinnacle of Orthanc with no stair down, you have only the sky and a desperate hope that word of your plight has reached a very old friend.",
-    scene: { backdrop: "orthanc-pinnacle", player: "gandalf", enemy: "black-rider" }
+  "2. Rescue & Weathertop": {
+    shortName: "Rescue & Weathertop",
+    enemy: { name: "The Nazgûl", icon: "emblem-nazgul" },
+    mapPoint: { x: 512, y: 226 },
+    mapRoad: [[546, 420], [488, 350], [478, 282]],
+    flavor: "Borne from Orthanc on the wings of Gwaihir, you ride Shadowfax hard for the North — and on the dark summit of Weathertop, the Nazgûl close in.",
+    scene: { backdrop: "weathertop", player: "gandalf", enemy: "black-rider" }
   },
   "3. Moria — The Fall into Shadow": {
     shortName: "Moria — The Fall",
     enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
     mapPoint: { x: 555, y: 304 },
-    mapRoad: [[524, 351], [546, 319]],
+    mapRoad: [[582, 216], [563, 267]],
     flavor: "On the Bridge of Khazad-dûm, you turn to face the terror that has hunted the Fellowship through the dark — alone, so the others may run.",
     scene: { backdrop: "moria", player: "gandalf", enemy: "balrog" }
   },
@@ -803,21 +769,21 @@ const GANDALF_LEG_META = {
     flavor: "At the world's roof, upon a peak of eternal snow, the fight that began on the bridge of Moria finally ends — and something in you ends with it, and begins again.",
     scene: { backdrop: "zirakzigil", player: "gandalf", enemy: "balrog" }
   },
-  "5. Fangorn — The White Rider": {
-    shortName: "Fangorn — The White Rider",
-    enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 714, y: 449 },
-    mapRoad: [[692, 324], [732, 376]],
-    flavor: "Reborn and renamed, you step from the trees of Fangorn to meet three old companions — who, for one heart-stopping moment, mistake you for your old rival.",
-    scene: { backdrop: "fangorn", player: "gandalf-white", enemy: "saruman" }
+  "5. Fangorn & Edoras — The White Rider": {
+    shortName: "Fangorn & Edoras",
+    enemy: { name: "Gríma Wormtongue", icon: "emblem-wormtongue" },
+    mapPoint: { x: 650, y: 545 },
+    mapRoad: [[692, 324], [732, 376], [714, 449], [685, 505]],
+    flavor: "Reborn and renamed, you meet three old companions in Fangorn and ride with them to Edoras, where a whisperer at the king's side holds Rohan in thrall.",
+    scene: { backdrop: "meduseld", player: "gandalf-white", enemy: "wormtongue" }
   },
   "6. The Fall of Saruman": {
     shortName: "The Fall of Saruman",
-    enemy: { name: "Gríma Wormtongue", icon: "emblem-wormtongue" },
+    enemy: { name: "Saruman the White", icon: "emblem-hand" },
     mapPoint: { x: 581, y: 450 },
-    mapRoad: [[646, 472], [593, 464]],
-    flavor: "The wizard who once imprisoned you is himself imprisoned now — trapped in his flooded tower, stripped of allies, with only his sniveling servant left to turn against him.",
-    scene: { backdrop: "isengard", player: "gandalf-white", enemy: "wormtongue" }
+    mapRoad: [[622, 505]],
+    flavor: "The wizard who once imprisoned you is himself imprisoned now, in a flooded tower stripped of allies — yet his voice is not spent, and his staff is not yet broken.",
+    scene: { backdrop: "isengard", player: "gandalf-white", enemy: "saruman" }
   },
   "7. The Siege of Minas Tirith": {
     shortName: "The Siege of Minas Tirith",
@@ -829,11 +795,11 @@ const GANDALF_LEG_META = {
   },
   "8. The Black Gate & The Passing of the Ring": {
     shortName: "The Black Gate",
-    enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
+    enemy: { name: "The Mouth of Sauron", icon: "emblem-mouthofsauron" },
     mapPoint: { x: 1009, y: 570 },
     mapRoad: [[871, 583], [941, 593]],
     flavor: "The last throw of the dice: march the remnant of the West's strength to Mordor's door itself, and buy Frodo the only thing left to give him — time.",
-    scene: { backdrop: "black-gate", player: "gandalf-white", enemy: "sauron" }
+    scene: { backdrop: "black-gate", player: "gandalf-white", enemy: "mouth-of-sauron" }
   }
 };
 
@@ -857,7 +823,8 @@ const JOURNEYS = {
     icon: "portrait-threehunters",
     blurb: "Ranger, Elf, and Dwarf — the Three Hunters, bound by an unbreakable friendship and a relentless chase across Middle-earth.",
     questions: THREEHUNTERS_QUESTIONS,
-    legMeta: THREEHUNTERS_LEG_META
+    legMeta: THREEHUNTERS_LEG_META,
+    epilogue: "Sauron is thrown down, and in the White City Aragorn is crowned King Elessar."
   },
   Gandalf: {
     label: "Gandalf",

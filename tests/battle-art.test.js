@@ -45,3 +45,18 @@ test('the sprite list documents every asset a scene uses', () => {
   const list = read('docs/sprite-list.md');
   for (const asset of assets) assert.ok(list.includes(asset), `${asset} is not in docs/sprite-list.md`);
 });
+
+test('every sprite strip has the eight frames the animations expect', () => {
+  const styles = read('css/styles.css');
+  assert.match(styles, /background-size:800% 100%/);
+  assert.match(styles, /@keyframes fighter-die/);
+  for (const file of ['js/battle-scene.js', 'js/illustrated-map.js']){
+    assert.match(read(file), /FRAME_COUNT = 8\b/, `${file} disagrees on the frame count`);
+  }
+  for (const name of sprites){
+    // Canvas width of a WebP with alpha (VP8X chunk), stored minus one.
+    const header = fs.readFileSync(path.join(__dirname, '..', `assets/sprites/${name}.webp`));
+    assert.equal(header.toString('latin1', 12, 16), 'VP8X');
+    assert.equal((header.readUIntLE(24, 3) + 1) % 8, 0, `${name} is not eight equal cells`);
+  }
+});

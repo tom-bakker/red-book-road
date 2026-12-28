@@ -12,7 +12,7 @@
 (function(){
 'use strict';
 const ACTION_CLASSES = ['is-attacking', 'is-hit'];
-const FRAME_COUNT = 7;
+const FRAME_COUNT = 8;
 
 let mounted = null; // { scene, root }
 
@@ -45,7 +45,8 @@ function buildFighter(side, name){
   fighter.className = `fighter fighter-${side} sprite-${name}`;
   fighter.style.backgroundImage = `url("${spriteUrl(name)}")`;
   fitToStrip(fighter, spriteUrl(name));
-  // The idle loop never ends, so this only fires for attack and hit.
+  // The idle loop never ends, so this only fires for attack, hit and dying.
+  // A fallen fighter keeps its class, so it stays down.
   fighter.addEventListener('animationend', () => fighter.classList.remove(...ACTION_CLASSES));
   return fighter;
 }
@@ -82,12 +83,19 @@ function restartAction(fighter, actionClass){
   fighter.classList.add(actionClass);
 }
 
-/** Plays one exchange: the attacker swings and the other side takes the hit. */
-function playExchange(attackerSide){
-  if (!mounted || prefersReducedMotion()) return;
+/**
+ * Plays one exchange: the attacker swings and the other side takes the hit,
+ * or falls if the blow was fatal. A fall still shows with reduced motion, as a
+ * still frame.
+ */
+function playExchange(attackerSide, { fatal = false } = {}){
+  if (!mounted) return;
   const defenderSide = attackerSide === 'player' ? 'enemy' : 'player';
+  const defender = mounted.root.querySelector(`.fighter-${defenderSide}`);
+  if (fatal) restartAction(defender, 'is-dying');
+  if (prefersReducedMotion()) return;
   restartAction(mounted.root.querySelector(`.fighter-${attackerSide}`), 'is-attacking');
-  restartAction(mounted.root.querySelector(`.fighter-${defenderSide}`), 'is-hit');
+  if (!fatal) restartAction(defender, 'is-hit');
 }
 
 window.LOTR_BATTLE_SCENE = { preloadBattleScene, showBattleScene, clearBattleScene, playExchange };
