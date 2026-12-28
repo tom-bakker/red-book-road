@@ -4,7 +4,7 @@
 // question-to-question re-renders (no flicker, no restarted animations).
 // Which art a leg uses is content, not code: see `scene` in data.js. Frame
 // timing and layout live in styles.css, per-sprite stance anchors there and in
-// sprites.css. Art still to be painted is a placeholder at its final path: see
+// sprites.css. Every piece of art and the legs that use it are listed in
 // docs/sprite-list.md.
 // ============================================================================
 'use strict';

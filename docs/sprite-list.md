@@ -1,55 +1,33 @@
-# Art still to be created
+# Art list
 
-Every file below currently holds a labelled placeholder. To replace one, save the real art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` so installed copies pick it up (the service worker serves cached files first).
+All battle art is finished: character and foe strips and every backdrop. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
 
-That is 3 player strips, 12 foe strips and 16 backdrops. The painted map is covered at the end.
+## Sprite strips (finished)
 
-## Sprite strips
+One row of 7 frames: 0-1 idle, 2-4 attack, 5-6 hit. Players face right, foes left, feet at y = 364. A replacement with a different cell width or anchor needs its rule in `css/sprites.css` updated.
 
-Format, the same as the two finished strips:
+| File | Cell (px) | Anchor x |
+|---|---|---|
+| `assets/sprites/merry-pippin.webp` | 460 × 368 | 225 |
+| `assets/sprites/merry-pippin-pre-rohan-gondor.webp` | 462 × 368 | 205 |
+| `assets/sprites/merry-pippin-isengard.webp` | 325 × 368 | 183 |
+| `assets/sprites/three-hunters.webp` | 458 × 368 | 228 |
+| `assets/sprites/gandalf.webp` | 447 × 368 | 178 |
+| `assets/sprites/gandalf-white.webp` | 366 × 368 | 160 |
+| `assets/sprites/witch-king.webp` | 405 × 368 | 249 |
+| `assets/sprites/nine-ringwraiths.webp` | 566 × 368 | 265 |
+| `assets/sprites/balrog.webp` | 509 × 368 | 267 |
+| `assets/sprites/ugluk.webp` | 410 × 368 | 246 |
+| `assets/sprites/grishnakh.webp` | 481 × 368 | 331 |
+| `assets/sprites/saruman.webp` | 507 × 368 | 291 |
+| `assets/sprites/gollum.webp` | 447 × 368 | 320 |
+| `assets/sprites/sauron.webp` | 475 × 368 | 241 |
+| `assets/sprites/wormtongue.webp` | 354 × 368 | 222 |
+| `assets/sprites/king-of-the-dead.webp` | 465 × 368 | 254 |
+| `assets/sprites/corsairs.webp` | 468 × 368 | 276 |
+| `assets/sprites/mouth-of-sauron.webp` | 382 × 368 | 232 |
 
-- WebP with transparency, one row of **7 equal frames**, no gaps.
-- Frames 0-1 idle, 2-4 attack (wind-up, slash, follow-through), 5-6 hit.
-- Player groups face **right**, foes face **left**.
-- Cell height 368 px, feet on one ground line 4 px above the bottom (y = 364).
-- The anchor is the point that stays put between frames, roughly mid-stance.
-- All fighters are drawn at the same on-screen height, so draw relative size inside the cell (a hobbit is shorter than the Balrog).
-
-Another cell width or height displays undistorted with no code change. An anchor away from the horizontal middle needs one `translateX` rule in `css/sprites.css`: -(anchor x / cell width).
-
-### Player groups (595 × 368 cells)
-
-| Name | File | Used in (journey: legs) | Strip size (px) | Anchor in cell (x, y) | Notes |
-|---|---|---|---|---|---|
-| Merry & Pippin | `assets/sprites/merry-pippin.webp` | Merry & Pippin: 1, 2, 3, 4, 5, 6 | 4165 × 368 | 297.5, 364 | Two hobbits, short swords |
-| Aragorn, Legolas & Gimli | `assets/sprites/three-hunters.webp` | Aragorn, Legolas & Gimli: 1, 2, 3, 4, 5, 6, 7, 8 | 4165 × 368 | 297.5, 364 | Sword, bow and axe |
-| Gandalf | `assets/sprites/gandalf.webp` | Gandalf: 1, 2, 3, 4, 5, 6, 7, 8 | 4165 × 368 | 297.5, 364 | Staff and sword |
-
-Optional: Gandalf is the Grey in legs 1-4 and the White in legs 5-8. One strip covers both today; a second look would need a new file (say `gandalf-white.webp`), its name in those legs' `scene.player`, a rule in `css/sprites.css` and a line in `service-worker.js`.
-
-### Foes (440 × 368 cells)
-
-| Name | File | Used in (journey: legs) | Strip size (px) | Anchor in cell (x, y) | Notes |
-|---|---|---|---|---|---|
-| Witch-king of Angmar | `assets/sprites/witch-king.webp` | Frodo & Sam: 2, 8; Merry & Pippin: 5; Gandalf: 7 | 3080 × 368 | 220, 364 | Crowned, hooded |
-| The Nine Ringwraiths | `assets/sprites/nine-ringwraiths.webp` | Frodo & Sam: 3 | 3080 × 368 | 220, 364 | A group of wraiths |
-| Durin's Bane (Balrog) | `assets/sprites/balrog.webp` | Frodo & Sam: 4; Gandalf: 3, 4 | 3080 × 368 | 220, 364 | Fills the cell; wings, horns, fire whip |
-| Uglúk | `assets/sprites/ugluk.webp` | Frodo & Sam: 5; Merry & Pippin: 1; Aragorn, Legolas & Gimli: 1 | 3080 × 368 | 220, 364 | Large Uruk-hai |
-| Grishnákh | `assets/sprites/grishnakh.webp` | Merry & Pippin: 2; Aragorn, Legolas & Gimli: 2 | 3080 × 368 | 220, 364 | Squat Mordor orc |
-| Saruman the White | `assets/sprites/saruman.webp` | Frodo & Sam: 6; Merry & Pippin: 3, 4; Aragorn, Legolas & Gimli: 3, 4; Gandalf: 1, 5 | 3080 × 368 | 220, 364 | White robe, staff |
-| Gollum | `assets/sprites/gollum.webp` | Frodo & Sam: 7 | 3080 × 368 | 220, 364 | Small and crouched: leave the cell mostly empty above |
-| Sauron | `assets/sprites/sauron.webp` | Frodo & Sam: 9; Aragorn, Legolas & Gimli: 8; Gandalf: 8 | 3080 × 368 | 220, 364 | Armoured, fills the cell height |
-| Gríma Wormtongue | `assets/sprites/wormtongue.webp` | Merry & Pippin: 6; Gandalf: 6 | 3080 × 368 | 220, 364 | Stooped, dagger |
-| King of the Dead | `assets/sprites/king-of-the-dead.webp` | Aragorn, Legolas & Gimli: 5 | 3080 × 368 | 220, 364 | Pale green ghost king |
-| Corsairs of Umbar | `assets/sprites/corsairs.webp` | Aragorn, Legolas & Gimli: 6 | 3080 × 368 | 220, 364 | Pair of raiders |
-| Mouth of Sauron | `assets/sprites/mouth-of-sauron.webp` | Aragorn, Legolas & Gimli: 7 | 3080 × 368 | 220, 364 | Helmed emissary |
-
-### Already finished
-
-- `assets/sprites/frodo-sam.webp` (Frodo & Sam, all legs; 4165 × 368, anchor 250)
-- `assets/sprites/black-rider.webp` (Frodo & Sam leg 1 and Gandalf leg 2; 2905 × 368, anchor 230)
-
-Gandalf leg 2's "Nazgûl (scouting below)" reuses the Black Rider.
+`assets/sprites/frodo-sam.webp` and `assets/sprites/black-rider.webp` are sized in `css/styles.css`. Merry & Pippin use the pre-Rohan-Gondor strip in legs 1-3, the Treebeard (Isengard) strip in leg 4 and `merry-pippin.webp` in legs 5-6. Gandalf is the Grey in legs 1-4 and the White in legs 5-8.
 
 ## Backdrops
 
@@ -77,8 +55,7 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 | Paths of the Dead, green ghost light | `assets/backdrops/paths-of-dead.jpg` | Aragorn, Legolas & Gimli: 5 |
 | The Black Gate | `assets/backdrops/black-gate.jpg` | Aragorn, Legolas & Gimli: 7; Gandalf: 8 |
 | Mount Doom | `assets/backdrops/mount-doom.jpg` | Frodo & Sam: 9 |
-
-Already finished: `assets/backdrops/shire.jpg` (Frodo & Sam leg 1, Merry & Pippin leg 6).
+| The Shire and the Old Forest | `assets/backdrops/shire.jpg` | Frodo & Sam: 1; Merry & Pippin: 6 |
 
 ## Painted map for the other journeys
 
@@ -88,4 +65,4 @@ Merry & Pippin, the Three Hunters and Gandalf still use the hand-inked map. The 
 2. Every leg's `mapPoint` re-measured in the painting's pixels. The current values are for the hand-inked map.
 3. A `mapRoad` (the bends from the previous stop) on every leg after the first. Legs that stay in one place still need at least one point.
 
-The traveler is the journey's player strip: frame 0 is shown, and `js/illustrated-map.js` assumes 595 × 368 cells. Keep the player strips at that size, or that file needs a change. The test for the small-screen close-up in `tests/illustrated-map.test.js` covers only Frodo & Sam and should be widened too.
+The traveler is the journey's player strip: frame 0 is shown, and `js/illustrated-map.js` assumes 595 × 368 cells. The new player strips are narrower, so that file needs to use each strip's own cell width first. The test for the small-screen close-up in `tests/illustrated-map.test.js` covers only Frodo & Sam and should be widened too.
