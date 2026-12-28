@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v14'; // bumped: real battle backdrops
+const CACHE_NAME = 'red-book-road-v15'; // bumped: new map for every journey
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -16,7 +16,6 @@ const PRECACHE_ASSETS = [
   './js/best-run.js',
   './js/data.js',
   './js/icons.js',
-  './js/map.js',
   './js/illustrated-map.js',
   './js/battle-scene.js',
   './js/app.js',

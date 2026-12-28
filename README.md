@@ -34,11 +34,8 @@ red-book-road/
 │   ├── icons.js            Inline SVG builders for the wax-seal enemy emblems, the six
 │   │                       individual character portraits, and three composite group-crest
 │   │                       symbols (for groups of two or three characters).
-│   ├── map.js               The hand-inked route map SVG builder. Takes each journey's own
-│   │                       waypoints as a parameter rather than reading a single global
-│   │                       route, since every character group walks a different path.
-│   ├── illustrated-map.js   The painted map and its animated pixel-art trail, used by journeys
-│   │                       with an `illustratedMap` in data.js (Frodo & Sam so far). Roads
+│   ├── illustrated-map.js   The painted map and its animated pixel-art trail, used by every
+│   │                       journey. Roads
 │   │                       between stops come from each leg's `mapRoad`. Small screens
 │   │                       zoom in on the current leg.
 │   ├── battle-scene.js      The illustrated battle stage (backdrop + animated fighters),

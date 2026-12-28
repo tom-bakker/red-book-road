@@ -439,17 +439,6 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
 .map-traveler{ filter:drop-shadow(0 0 1.5px #fff3cf) drop-shadow(0 0 1.5px #fff3cf); }
 .trail[data-trail="ahead"]{ opacity:.9; }
 .trail-edge[data-edge="ahead"]{ opacity:.55; }
-.map-label{
-  font-family:var(--font-display); fill:var(--parchment); font-size:15px; letter-spacing:.03em;
-}
-.map-label.dim{ fill:rgba(234,223,194,.4); }
-.map-region-label{
-  font-family:var(--font-display); fill:rgba(234,223,194,.32); font-size:15px;
-  letter-spacing:.35em; text-transform:uppercase;
-}
-.map-compass-label{
-  font-family:var(--font-display); fill:rgba(234,223,194,.6); font-size:12px; letter-spacing:.1em;
-}
 .foe-panel.panel{ display:flex; align-items:center; gap:18px; padding:16px 20px; }
 .foe-copy{ flex:1; min-width:0; }
 .foe-copy p{ margin:0; }
