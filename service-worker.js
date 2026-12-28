@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v16'; // bumped: map label fix
+const CACHE_NAME = 'red-book-road-v17'; // bumped: more legible font
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -63,8 +63,7 @@ const PRECACHE_ASSETS = [
 ];
 // Same URLs as the <link> tags in index.html.
 const FONT_STYLESHEETS = [
-  'https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap',
-  'https://fonts.googleapis.com/css2?family=Jersey+25&text=0123456789CH&display=swap'
+  'https://fonts.googleapis.com/css2?family=Jersey+25&display=swap'
 ];
 
 // Best effort: a blocked or unreachable font host must not fail the install,
@@ -75,7 +74,7 @@ function precacheFonts(cache){
     if (!response.ok) return;
     const css = await response.clone().text();
     await cache.put(url, response);
-    // A set: several weights share one file, and addAll rejects duplicates.
+    // A set: subsets may share a file, and addAll rejects duplicates.
     const files = new Set([...css.matchAll(/url\((https:[^)]+)\)/g)].map((m) => m[1]));
     await cache.addAll([...files]);
   }));
