@@ -14,7 +14,7 @@ const { JSDOM } = require('jsdom');
 // jsdom's own internal VM context instead of going through script elements.
 async function boot(){
   const root = path.join(__dirname, '..');
-  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/map.js', 'js/illustrated-map.js', 'js/battle-scene.js', 'js/app.js'];
+  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/illustrated-map.js', 'js/battle-scene.js', 'js/app.js'];
   const html = `<!DOCTYPE html><html><head></head><body><div id="app"></div></body></html>`;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
@@ -168,7 +168,7 @@ async function main(){
     throw new Error('Start Anew onto Merry & Pippin should begin at their own leg 1 (Amon Hen), not the Shire');
   }
 
-  if (q(doc, '#map-wrap image') || !q(doc, '#map-wrap .map-label')) throw new Error('Merry & Pippin should keep the hand-inked map');
+  if (!q(doc, '#map-wrap image[href*="merry-pippin"]')) throw new Error('Merry & Pippin should walk the map');
 
   // 8) Every leg has a scene now.
   const legBtn = q(doc, '#continue-btn');

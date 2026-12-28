@@ -57,12 +57,6 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 | Mount Doom | `assets/backdrops/mount-doom.jpg` | Frodo & Sam: 9 |
 | The Shire and the Old Forest | `assets/backdrops/shire.jpg` | Frodo & Sam: 1; Merry & Pippin: 6 |
 
-## Painted map for the other journeys
+## Map
 
-Merry & Pippin, the Three Hunters and Gandalf still use the hand-inked map. The painting (`assets/maps/middle-earth.webp`, 1344 × 756) already exists, so no new map art is required. Each journey needs, in `js/data.js`:
-
-1. `illustratedMap: { image: "middle-earth", traveler: "<sprite name>" }` on the journey.
-2. Every leg's `mapPoint` re-measured in the painting's pixels. The current values are for the hand-inked map.
-3. A `mapRoad` (the bends from the previous stop) on every leg after the first. Legs that stay in one place still need at least one point.
-
-The traveler is the journey's player strip: frame 0 is shown, and `js/illustrated-map.js` assumes 595 × 368 cells. The new player strips are narrower, so that file needs to use each strip's own cell width first. The test for the small-screen close-up in `tests/illustrated-map.test.js` covers only Frodo & Sam and should be widened too.
+`assets/maps/middle-earth.webp` (16:9) is the travel map for all four journeys. Legs are placed on it with `mapPoint` and `mapRoad` in `js/data.js`, in 1344 × 756 coordinates whatever the file's own size. The walker is frame 0 of the leg's player strip; each strip's cell width is listed in `js/illustrated-map.js`.

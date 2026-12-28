@@ -188,7 +188,7 @@ const FRODOSAM_LEG_META = {
   "1. The Shire & Old Forest": {
     shortName: "The Shire & Old Forest",
     enemy: { name: "Black Riders (Nazgûl)", icon: "emblem-nazgul" },
-    mapPoint: { x: 334, y: 233 },
+    mapPoint: { x: 336, y: 233 },
     flavor: "Your journey begins. Leaving Bag End behind, you and your companions slip quietly out of Hobbiton toward the wilds of the Old Forest.",
     // Illustrated battle art: names of files in assets/backdrops and assets/sprites.
     scene: { backdrop: "shire", player: "frodo-sam", enemy: "black-rider" }
@@ -196,69 +196,64 @@ const FRODOSAM_LEG_META = {
   "2. Bree & Weathertop": {
     shortName: "Bree & Weathertop",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 521, y: 203 },
-    // By the painted road to Bree, then on to Weathertop.
-    mapRoad: [[352, 229], [376, 218], [405, 213], [428, 214], [444, 220], [462, 216], [478, 205], [500, 202]],
+    mapPoint: { x: 438, y: 200 },
+    mapRoad: [[376, 227], [410, 223], [444, 214]],
     flavor: "Beyond the Shire's borders the road grows wary. Ahead lies the walled town of Bree, and the dark hill of Weathertop beyond it.",
     scene: { backdrop: "weathertop", player: "frodo-sam", enemy: "witch-king" }
   },
   "3. Rivendell & The Council": {
     shortName: "Rivendell & The Council",
     enemy: { name: "The Nine Ringwraiths", icon: "emblem-ninewraiths" },
-    mapPoint: { x: 646, y: 215 },
-    mapRoad: [[546, 202], [570, 206], [592, 215], [618, 216]],
+    mapPoint: { x: 582, y: 216 },
+    mapRoad: [[505, 234], [548, 231]],
     flavor: "Wounded and pursued, you flee east along the Road, chased by shadow, until the hidden valley of Rivendell opens before you.",
     scene: { backdrop: "rivendell", player: "frodo-sam", enemy: "nine-ringwraiths" }
   },
   "4. Misty Mountains & Moria": {
     shortName: "Misty Mountains & Moria",
     enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
-    mapPoint: { x: 640, y: 338 },
-    // Down the mountains' western side to the gates of Moria.
-    mapRoad: [[670, 214], [679, 230], [660, 250], [634, 266], [610, 284], [601, 306], [608, 328]],
+    mapPoint: { x: 555, y: 304 },
+    mapRoad: [[579, 242], [563, 267], [566, 288]],
     flavor: "The Fellowship turns south along the mountains for the high pass of Caradhras — but the mountain refuses them, and the road turns instead into darkness underground.",
     scene: { backdrop: "moria", player: "frodo-sam", enemy: "balrog" }
   },
   "5. Lothlórien & Amon Hen": {
     shortName: "Lothlórien & Amon Hen",
     enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
-    mapPoint: { x: 797, y: 336 },
-    mapRoad: [[666, 347], [696, 353], [726, 352], [750, 345], [774, 341]],
+    mapPoint: { x: 818, y: 542 },
+    mapRoad: [[625, 324], [665, 336], [715, 343], [742, 378], [774, 406], [802, 449], [828, 478]],
     flavor: "Grief-stricken, the Fellowship presses out of the mines into the golden woods beyond Moria's eastern gate, then south along the Anduin's shore to the shadow of Amon Hen.",
     scene: { backdrop: "amon-hen", player: "frodo-sam", enemy: "ugluk" }
   },
   "6. Rohan, Isengard & Helm's Deep": {
     shortName: "Rohan & Helm's Deep",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 599, y: 453 },
-    // South along the Anduin past Amon Hen, then west across Rohan.
-    mapRoad: [[800, 364], [814, 394], [818, 430], [804, 462], [776, 483], [748, 491], [712, 498], [676, 501], [650, 498], [628, 489], [612, 480], [606, 466]],
+    mapPoint: { x: 571, y: 564 },
+    mapRoad: [[800, 503], [739, 511], [679, 519], [636, 538]],
     flavor: "At Amon Hen the Fellowship is scattered — but before your own road turns east, it bends west first. A detour across the plains of Rohan, to Edoras's golden hall and the horn-walls of Helm's Deep.",
     scene: { backdrop: "helms-deep", player: "frodo-sam", enemy: "saruman" }
   },
   "7. Dead Marshes & Ithilien": {
     shortName: "Dead Marshes & Ithilien",
     enemy: { name: "Gollum", icon: "emblem-gollum" },
-    mapPoint: { x: 887, y: 486 },
-    // Back over the same Rohan road, then east past the Emyn Muil.
-    mapRoad: [[606, 466], [612, 480], [628, 489], [650, 498], [676, 501], [712, 498], [748, 498], [786, 514], [818, 517], [838, 496], [862, 487]],
+    mapPoint: { x: 922, y: 543 },
+    mapRoad: [[644, 532], [712, 526], [780, 505], [844, 505]],
     flavor: "The Rohan road behind you, you and Sam turn east once more — alone but for a strange guide — into the reeking Dead Marshes and the tangled eaves of Ithilien, on Mordor's very doorstep.",
     scene: { backdrop: "dead-marshes", player: "frodo-sam", enemy: "gollum" }
   },
   "8. Gondor & Minas Tirith": {
     shortName: "Gondor & Minas Tirith",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 861, y: 598 },
-    mapRoad: [[895, 502], [890, 528], [893, 554], [893, 576], [880, 592]],
+    mapPoint: { x: 831, y: 599 },
+    mapRoad: [[894, 532], [868, 566]],
     flavor: "Far to the west, the white city rises under siege — Minas Tirith, last hope of Men, ringed by the shadow of the East.",
     scene: { backdrop: "minas-tirith", player: "frodo-sam", enemy: "witch-king" }
   },
   "9. Cirith Ungol, Mordor & Mount Doom": {
     shortName: "Cirith Ungol & Mount Doom",
     enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
-    mapPoint: { x: 1004, y: 547 },
-    // By Cirith Ungol, then the ash road to the Mountain.
-    mapRoad: [[880, 597], [901, 597], [918, 604], [950, 606], [985, 605], [1005, 597], [1003, 581], [984, 575], [960, 575], [945, 566], [937, 549], [946, 539], [958, 542], [967, 551], [984, 553]],
+    mapPoint: { x: 1011, y: 624 },
+    mapRoad: [[864, 632], [907, 605], [961, 599], [1001, 613]],
     flavor: "Through ash and fume the final road climbs, past the watching Tower, to the fires at the Mountain's heart.",
     scene: { backdrop: "mount-doom", player: "frodo-sam", enemy: "sauron" }
   }
@@ -377,42 +372,47 @@ const MERRYPIPPIN_LEG_META = {
   "1. Amon Hen & The Uruk-hai": {
     shortName: "Amon Hen & The Uruk-hai",
     enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
-    mapPoint: { x: 460, y: 350 },
+    mapPoint: { x: 818, y: 542 },
     flavor: "Boromir has fallen defending you, and rough hands seize you from the grass of Parth Galen. Bound and slung over orc shoulders, your road turns north and east — into the heart of Rohan.",
     scene: { backdrop: "amon-hen", player: "merry-pippin-pre-rohan-gondor", enemy: "ugluk" }
   },
   "2. The Ride Across Rohan": {
     shortName: "The Ride Across Rohan",
     enemy: { name: "Grishnákh", icon: "emblem-uruk" },
-    mapPoint: { x: 320, y: 410 },
+    mapPoint: { x: 766, y: 472 },
+    mapRoad: [[813, 478]],
     flavor: "Slung across an orc's back, you're driven hard across the plains of Rohan, orc-factions snarling over your fate — while unseen, three hunters ride the same grass in pursuit.",
     scene: { backdrop: "rohan-plains", player: "merry-pippin-pre-rohan-gondor", enemy: "grishnakh" }
   },
   "3. Fangorn Forest & Treebeard": {
     shortName: "Fangorn Forest & Treebeard",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 330, y: 460 },
+    mapPoint: { x: 714, y: 449 },
+    mapRoad: [[739, 461]],
     flavor: "Free of your captors, you flee into the ancient, wary dark of Fangorn — and find the forest itself is watching you back.",
     scene: { backdrop: "fangorn", player: "merry-pippin-pre-rohan-gondor", enemy: "saruman" }
   },
   "4. The Ents March on Isengard": {
     shortName: "The Ents March on Isengard",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 255, y: 470 },
+    mapPoint: { x: 581, y: 450 },
+    mapRoad: [[675, 472], [605, 465]],
     flavor: "The Ents' long patience breaks at last. Roused to fury by Saruman's felling of their forest kin, the tree-shepherds march to war — and you march with them.",
     scene: { backdrop: "isengard", player: "merry-pippin-isengard", enemy: "saruman" }
   },
   "5. Minas Tirith & The Pelennor Fields": {
     shortName: "Minas Tirith & Pelennor Fields",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 560, y: 495 },
+    mapPoint: { x: 853, y: 665 },
+    mapRoad: [[573, 485], [638, 511], [714, 532], [773, 579], [809, 633]],
     flavor: "Pippin rides to the White City at Gandalf's side, sworn now to Gondor's service; Merry rides in secret with the Rohirrim. Both find themselves on the same terrible field.",
     scene: { backdrop: "pelennor", player: "merry-pippin", enemy: "witch-king" }
   },
   "6. The Scouring of the Shire": {
     shortName: "The Scouring of the Shire",
     enemy: { name: "Gríma Wormtongue", icon: "emblem-wormtongue" },
-    mapPoint: { x: 100, y: 120 },
+    mapPoint: { x: 336, y: 233 },
+    mapRoad: [[773, 606], [672, 512], [575, 485], [512, 430], [482, 349], [427, 296], [378, 259]],
     flavor: "Home at last — but the Shire you left is not the Shire you return to. Ruffians patrol the lanes, and a familiar evil has taken root at Bag End.",
     scene: { backdrop: "shire", player: "merry-pippin", enemy: "wormtongue" }
   }
@@ -565,56 +565,63 @@ const THREEHUNTERS_LEG_META = {
   "1. Amon Hen & The Breaking of the Fellowship": {
     shortName: "Amon Hen",
     enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
-    mapPoint: { x: 460, y: 350 },
+    mapPoint: { x: 818, y: 542 },
     flavor: "Boromir lies dead, Frodo and Sam gone east alone, and Merry and Pippin taken captive. The Fellowship is broken — and you three alone must choose which road to follow.",
     scene: { backdrop: "amon-hen", player: "three-hunters", enemy: "ugluk" }
   },
   "2. The Hunt Across Rohan": {
     shortName: "The Hunt Across Rohan",
     enemy: { name: "Grishnákh", icon: "emblem-uruk" },
-    mapPoint: { x: 320, y: 410 },
+    mapPoint: { x: 766, y: 472 },
+    mapRoad: [[813, 478]],
     flavor: "Four days and nights the Three Hunters run, tireless, across the endless grass of the Riddermark, reading every broken blade of grass the orcs left behind.",
     scene: { backdrop: "rohan-plains", player: "three-hunters", enemy: "grishnakh" }
   },
   "3. Fangorn & The White Wizard": {
     shortName: "Fangorn & The White Wizard",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 330, y: 460 },
+    mapPoint: { x: 714, y: 449 },
+    mapRoad: [[739, 461]],
     flavor: "The trail leads into the eaves of Fangorn — and there, among the ancient trees, an old man in white steps from the shadows, and for a heartbeat you fear the worst.",
     scene: { backdrop: "fangorn", player: "three-hunters", enemy: "saruman" }
   },
   "4. The Battle of the Hornburg": {
     shortName: "The Battle of the Hornburg",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 270, y: 440 },
+    mapPoint: { x: 571, y: 564 },
+    mapRoad: [[700, 478], [646, 512]],
     flavor: "Saruman's army marches on Helm's Deep. Behind its ancient walls, you three take your stand alongside the Riders of Rohan through the longest night of the war.",
     scene: { backdrop: "helms-deep", player: "three-hunters", enemy: "saruman" }
   },
   "5. The Paths of the Dead": {
     shortName: "The Paths of the Dead",
     enemy: { name: "The King of the Dead", icon: "emblem-deadking" },
-    mapPoint: { x: 430, y: 500 },
+    mapPoint: { x: 691, y: 599 },
+    mapRoad: [[606, 579], [646, 599]],
     flavor: "With Gondor besieged and no time to ride the long way round, Aragorn turns to the one road no living man dares take — the road beneath the mountain, where the dead still wait.",
     scene: { backdrop: "paths-of-dead", player: "three-hunters", enemy: "king-of-the-dead" }
   },
   "6. Pelennor Fields & The Corsairs of Umbar": {
     shortName: "Pelennor Fields",
     enemy: { name: "The Corsairs of Umbar", icon: "emblem-corsairs" },
-    mapPoint: { x: 560, y: 495 },
+    mapPoint: { x: 853, y: 665 },
+    mapRoad: [[726, 620], [793, 640]],
     flavor: "Down the Anduin come black-sailed ships bearing the enemy's reinforcements — until the ships turn out to fly a different banner altogether, and the tide of the battle turns.",
     scene: { backdrop: "pelennor", player: "three-hunters", enemy: "corsairs" }
   },
   "7. The Black Gate": {
     shortName: "The Black Gate",
     enemy: { name: "The Mouth of Sauron", icon: "emblem-mouthofsauron" },
-    mapPoint: { x: 830, y: 400 },
+    mapPoint: { x: 1009, y: 570 },
+    mapRoad: [[874, 625], [895, 577], [935, 593], [982, 589]],
     flavor: "With the city saved, the Captains of the West march not to safety but to Mordor's very door — a last, desperate gambit to hold Sauron's Eye on the battlefield, and off two small hobbits.",
     scene: { backdrop: "black-gate", player: "three-hunters", enemy: "mouth-of-sauron" }
   },
   "8. The Return of the King": {
     shortName: "The Return of the King",
     enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
-    mapPoint: { x: 580, y: 510 },
+    mapPoint: { x: 831, y: 599 },
+    mapRoad: [[961, 595], [911, 594]],
     flavor: "Sauron's Eye is thrown down and the Ring unmade. What is left is not battle but healing — and, at long last, a crowning in the White City.",
     scene: { backdrop: "minas-tirith", player: "three-hunters", enemy: "sauron" }
   }
@@ -768,56 +775,63 @@ const GANDALF_LEG_META = {
   "1. Isengard — Betrayed by Saruman": {
     shortName: "Isengard — Betrayed",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 250, y: 480 },
+    mapPoint: { x: 581, y: 450 },
     flavor: "You ride to Isengard seeking counsel from Saruman the White, head of your order — and find instead a captor. The White Wizard's true colors, it seems, are no longer white at all.",
     scene: { backdrop: "isengard", player: "gandalf", enemy: "saruman" }
   },
   "2. Rescue by Gwaihir": {
     shortName: "Rescue by Gwaihir",
     enemy: { name: "The Nazgûl (scouting below)", icon: "emblem-nazgul" },
-    mapPoint: { x: 280, y: 430 },
+    mapPoint: { x: 501, y: 380 },
+    mapRoad: [[538, 413]],
     flavor: "Trapped on the pinnacle of Orthanc with no stair down, you have only the sky and a desperate hope that word of your plight has reached a very old friend.",
     scene: { backdrop: "orthanc-pinnacle", player: "gandalf", enemy: "black-rider" }
   },
   "3. Moria — The Fall into Shadow": {
     shortName: "Moria — The Fall",
     enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
-    mapPoint: { x: 400, y: 230 },
+    mapPoint: { x: 555, y: 304 },
+    mapRoad: [[524, 351], [546, 319]],
     flavor: "On the Bridge of Khazad-dûm, you turn to face the terror that has hunted the Fellowship through the dark — alone, so the others may run.",
     scene: { backdrop: "moria", player: "gandalf", enemy: "balrog" }
   },
   "4. The Peak of Zirakzigil": {
     shortName: "The Peak of Zirakzigil",
     enemy: { name: "Durin's Bane (The Balrog)", icon: "emblem-balrog" },
-    mapPoint: { x: 420, y: 195 },
+    mapPoint: { x: 656, y: 273 },
+    mapRoad: [[605, 294], [632, 282]],
     flavor: "At the world's roof, upon a peak of eternal snow, the fight that began on the bridge of Moria finally ends — and something in you ends with it, and begins again.",
     scene: { backdrop: "zirakzigil", player: "gandalf", enemy: "balrog" }
   },
   "5. Fangorn — The White Rider": {
     shortName: "Fangorn — The White Rider",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
-    mapPoint: { x: 330, y: 460 },
+    mapPoint: { x: 714, y: 449 },
+    mapRoad: [[692, 324], [732, 376]],
     flavor: "Reborn and renamed, you step from the trees of Fangorn to meet three old companions — who, for one heart-stopping moment, mistake you for your old rival.",
     scene: { backdrop: "fangorn", player: "gandalf-white", enemy: "saruman" }
   },
   "6. The Fall of Saruman": {
     shortName: "The Fall of Saruman",
     enemy: { name: "Gríma Wormtongue", icon: "emblem-wormtongue" },
-    mapPoint: { x: 260, y: 468 },
+    mapPoint: { x: 581, y: 450 },
+    mapRoad: [[646, 472], [593, 464]],
     flavor: "The wizard who once imprisoned you is himself imprisoned now — trapped in his flooded tower, stripped of allies, with only his sniveling servant left to turn against him.",
     scene: { backdrop: "isengard", player: "gandalf-white", enemy: "wormtongue" }
   },
   "7. The Siege of Minas Tirith": {
     shortName: "The Siege of Minas Tirith",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
-    mapPoint: { x: 560, y: 495 },
+    mapPoint: { x: 831, y: 599 },
+    mapRoad: [[605, 492], [706, 512], [773, 559]],
     flavor: "Mordor's armies break upon the White City's walls, and its Lord Steward's mind breaks with them. You alone stand between the Witch-king and the city's final gate.",
     scene: { backdrop: "minas-tirith", player: "gandalf-white", enemy: "witch-king" }
   },
   "8. The Black Gate & The Passing of the Ring": {
     shortName: "The Black Gate",
     enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
-    mapPoint: { x: 830, y: 400 },
+    mapPoint: { x: 1009, y: 570 },
+    mapRoad: [[871, 583], [941, 593]],
     flavor: "The last throw of the dice: march the remnant of the West's strength to Mordor's door itself, and buy Frodo the only thing left to give him — time.",
     scene: { backdrop: "black-gate", player: "gandalf-white", enemy: "sauron" }
   }
@@ -829,9 +843,7 @@ const JOURNEYS = {
     icon: "portrait-frodosam",
     blurb: "Ring-bearer and gardener, master and truest friend — one bears the weight of the Ring, the other refuses to let him bear it alone.",
     questions: FRODOSAM_QUESTIONS,
-    legMeta: FRODOSAM_LEG_META,
-    // Painted map: names of files in assets/maps and assets/sprites.
-    illustratedMap: { image: "middle-earth", traveler: "frodo-sam" }
+    legMeta: FRODOSAM_LEG_META
   },
   MerryPippin: {
     label: "Merry & Pippin",

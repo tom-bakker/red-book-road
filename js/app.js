@@ -12,7 +12,6 @@
 'use strict';
 const { JOURNEYS } = window.LOTR_DATA;
 const { buildIconDefsSVG, heartSVG } = window.LOTR_ICONS;
-const { buildMapSVG } = window.LOTR_MAP;
 const { mountIllustratedMap } = window.LOTR_ILLUSTRATED_MAP;
 const { preloadBattleScene, showBattleScene, clearBattleScene, playExchange } = window.LOTR_BATTLE_SCENE;
 const { loadBestRun, saveBestRunIfBetter } = window.LotrBestRun;
@@ -31,11 +30,6 @@ Object.keys(JOURNEYS).forEach(key => {
 // abandons whichever one was in progress, same as the old single-engine reset.)
 let engine = null;
 const heartsDisplay = LotrQuizEngine.heartsDisplay;
-
-/** Waypoints for the active engine's own route, in the shape map.js expects. */
-function waypointsForEngine(eng){
-  return eng.legs.map((leg, i) => ({ idx: i, name: leg.name, short: leg.shortName, x: leg.mapPoint.x, y: leg.mapPoint.y }));
-}
 
 const app = document.getElementById('app');
 // Shared with the engine's speed-scoring math so the visible countdown and
@@ -304,30 +298,6 @@ function goToLegStart(evt){
   renderTransition();
 }
 
-/**
- * Draws the active journey's map into mapWrap: painted if it has one,
- * otherwise the hand-inked one.
- * @returns {{travelMs:number, paint:function(number):void}} paint(progress)
- *   shows the travelers that far (0-1) along the road into the current leg
- */
-function mountMap(mapWrap, leg){
-  const legIndex = leg.id - 1;
-  const { illustratedMap } = JOURNEYS[engine.character];
-  if (illustratedMap) return mountIllustratedMap(mapWrap, { illustratedMap, legs: engine.legs, legIndex });
-
-  const waypoints = waypointsForEngine(engine);
-  const to = leg.mapPoint;
-  const from = previousMapPoint || to;
-  return {
-    travelMs: 1400,
-    paint(progress){
-      const markerX = from.x + (to.x - from.x) * progress;
-      const markerY = from.y + (to.y - from.y) * progress;
-      mapWrap.innerHTML = buildMapSVG({ waypoints, upToIndex: legIndex, previousMapPoint, markerX, markerY, showMarker: true });
-    }
-  };
-}
-
 function renderTransition(){
   cancelTimersAndAnims();
   clearBattleScene();
@@ -364,7 +334,7 @@ function renderTransition(){
   const mapWrap = app.querySelector('#map-wrap');
   const continueBtn = app.querySelector('#continue-btn');
 
-  const { travelMs, paint } = mountMap(mapWrap, leg);
+  const { travelMs, paint } = mountIllustratedMap(mapWrap, { legs: engine.legs, legIndex: leg.id - 1 });
 
   if (reduceMotion || !previousMapPoint){
     paint(1);

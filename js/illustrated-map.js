@@ -2,11 +2,9 @@
 // illustrated-map.js — The painted Middle-earth map, with the road the player
 // has walked drawn over it as a pixel-art trail that extends as they travel.
 //
-// Which journeys use it is content, not code: see `illustratedMap` on a
-// journey in data.js. On those journeys each leg's `mapPoint` and `mapRoad`
-// (the bends between the previous leg's stop and this one) are in the
-// painting's own pixel coordinates, so roads can follow the painted ones.
-// Journeys without it keep the hand-inked map in map.js.
+// Every journey uses it. Each leg's `mapPoint` and `mapRoad` (the bends
+// between the previous leg's stop and this one) are in MAP_WIDTH x MAP_HEIGHT
+// coordinates, and the leg's `scene.player` sprite is who walks the road.
 // ============================================================================
 'use strict';
 
@@ -24,10 +22,20 @@ const SAMPLES_PER_BEND = 24;
 const SMALL_SCREEN = '(max-width:560px)'; // same breakpoint as styles.css
 const CLOSE_UP = { width: 400, height: 300 };
 
-const TRAVELER_HEIGHT = 72;
+const TRAVELER_HEIGHT = 50;
 const CLOSE_UP_TRAVELER_SCALE = 0.7;
-const LABEL_ROOM = 106; // painted names can run this far right of a stop
-const SPRITE_FRAME = { width: 595, height: 368, count: 7 };
+const ROOM = 60;           // clear space kept round a leg in the close-up, for place names
+const FRAME_HEIGHT = 368, FRAME_COUNT = 7;
+// Each strip's cell width, and how far across the cell the walker stands.
+const TRAVELERS = {
+  'frodo-sam': { width: 595, stance: 0.42 },
+  'merry-pippin': { width: 460, stance: 0.489 },
+  'merry-pippin-pre-rohan-gondor': { width: 462, stance: 0.444 },
+  'merry-pippin-isengard': { width: 325, stance: 0.563, scale: 1.3 },
+  'three-hunters': { width: 458, stance: 0.498 },
+  'gandalf': { width: 447, stance: 0.398 },
+  'gandalf-white': { width: 366, stance: 0.437 }
+};
 const STEP_LENGTH = 9;     // map pixels per footstep
 const STEP_HEIGHT = 3;
 const FACING_REACH = 8;    // how far around the traveler to look for the road's direction
@@ -96,16 +104,18 @@ function roadsForLegs(legs){
 
 /**
  * The part of the map to show on a small screen: centred on the leg's road,
- * with headroom for the travelers and room for the last stop's name, never past the painting's edges.
+ * with headroom for the travelers. A leg too long for the usual window gets a
+ * wider one, never past the painting's edges.
  */
 function closeUpOn(points){
-  const stop = points[points.length - 1];
-  const xs = [...points.map(p => p.x), stop.x + LABEL_ROOM], ys = points.map(p => p.y);
-  const centreX = (Math.min(...xs) + Math.max(...xs)) / 2;
-  const centreY = (Math.min(...ys) - TRAVELER_HEIGHT * CLOSE_UP_TRAVELER_SCALE + Math.max(...ys)) / 2;
-  const { width, height } = CLOSE_UP;
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const left = Math.min(...xs) - ROOM, right = Math.max(...xs) + ROOM;
+  const top = Math.min(...ys) - TRAVELER_HEIGHT, bottom = Math.max(...ys) + ROOM / 2;
+  const zoom = Math.max(1, (right - left) / CLOSE_UP.width, (bottom - top) / CLOSE_UP.height);
+  const width = Math.min(MAP_WIDTH, Math.round(CLOSE_UP.width * zoom));
+  const height = Math.min(MAP_HEIGHT, Math.round(CLOSE_UP.height * zoom));
   const clamp = (value, max) => Math.round(Math.min(max, Math.max(0, value)));
-  return { x: clamp(centreX - width/2, MAP_WIDTH - width), y: clamp(centreY - height/2, MAP_HEIGHT - height), width, height };
+  return { x: clamp((left + right - width)/2, MAP_WIDTH - width), y: clamp((top + bottom - height)/2, MAP_HEIGHT - height), width, height };
 }
 
 /** Calls onChange(isSmall) now, and again on resize or rotation while `svg` is on the page. */
@@ -124,12 +134,12 @@ function trailMarkup(name){
 }
 
 function travelerMarkup(sprite){
-  const { width, height, count } = SPRITE_FRAME;
-  const w = TRAVELER_HEIGHT * width / height;
+  const { width, stance, scale = 1 } = TRAVELERS[sprite];
+  const h = TRAVELER_HEIGHT * scale, w = h * width / FRAME_HEIGHT;
   return `
     <g class="map-traveler"><g data-size>
-      <svg x="${-w/2}" y="${-TRAVELER_HEIGHT}" width="${w}" height="${TRAVELER_HEIGHT}" viewBox="0 0 ${width} ${height}">
-        <image href="assets/sprites/${sprite}.webp" width="${width * count}" height="${height}"/>
+      <svg x="${-w * stance}" y="${-h}" width="${w}" height="${h}" viewBox="0 0 ${width} ${FRAME_HEIGHT}">
+        <image href="assets/sprites/${sprite}.webp" width="${width * FRAME_COUNT}" height="${FRAME_HEIGHT}"/>
       </svg>
     </g></g>`;
 }
@@ -139,16 +149,16 @@ function travelerMarkup(sprite){
  * @returns {{travelMs:number, paint:function(number):void}} paint(progress)
  *   moves the travelers along the leg's road, 0 = setting out, 1 = arrived
  */
-function mountIllustratedMap(container, { illustratedMap, legs, legIndex }){
+function mountIllustratedMap(container, { legs, legIndex }){
   const roads = roadsForLegs(legs);
   const road = roads[legIndex];
   const stop = legs[legIndex].mapPoint;
 
   container.innerHTML = `
     <svg viewBox="0 0 ${MAP_WIDTH} ${MAP_HEIGHT}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Map of Middle-earth showing the road to ${legs[legIndex].shortName.replace('&', '&amp;')}">
-      <image href="assets/maps/${illustratedMap.image}.webp" width="${MAP_WIDTH}" height="${MAP_HEIGHT}"/>
+      <image href="assets/maps/middle-earth.webp" width="${MAP_WIDTH}" height="${MAP_HEIGHT}"/>
       <g shape-rendering="crispEdges">${trailMarkup('ahead')}${trailMarkup('walked')}</g>
-      ${travelerMarkup(illustratedMap.traveler)}
+      ${travelerMarkup(legs[legIndex].scene.player)}
     </svg>`;
 
   const traveler = container.querySelector('.map-traveler');
@@ -187,5 +197,5 @@ function mountIllustratedMap(container, { illustratedMap, legs, legIndex }){
   return { travelMs, paint };
 }
 
-window.LOTR_ILLUSTRATED_MAP = { mountIllustratedMap, buildRoad, closeUpOn, MAP_WIDTH, MAP_HEIGHT };
+window.LOTR_ILLUSTRATED_MAP = { mountIllustratedMap, buildRoad, closeUpOn, TRAVELERS, MAP_WIDTH, MAP_HEIGHT };
 })();
