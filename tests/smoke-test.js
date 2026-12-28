@@ -170,7 +170,7 @@ async function main(){
 
   if (q(doc, '#map-wrap image') || !q(doc, '#map-wrap .map-label')) throw new Error('Merry & Pippin should keep the hand-inked map');
 
-  // 8) Every leg has a scene now (placeholder art until the real art arrives).
+  // 8) Every leg has a scene now.
   const legBtn = q(doc, '#continue-btn');
   legBtn.disabled = false;
   click(window, legBtn);

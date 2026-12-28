@@ -379,28 +379,28 @@ const MERRYPIPPIN_LEG_META = {
     enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
     mapPoint: { x: 460, y: 350 },
     flavor: "Boromir has fallen defending you, and rough hands seize you from the grass of Parth Galen. Bound and slung over orc shoulders, your road turns north and east — into the heart of Rohan.",
-    scene: { backdrop: "amon-hen", player: "merry-pippin", enemy: "ugluk" }
+    scene: { backdrop: "amon-hen", player: "merry-pippin-pre-rohan-gondor", enemy: "ugluk" }
   },
   "2. The Ride Across Rohan": {
     shortName: "The Ride Across Rohan",
     enemy: { name: "Grishnákh", icon: "emblem-uruk" },
     mapPoint: { x: 320, y: 410 },
     flavor: "Slung across an orc's back, you're driven hard across the plains of Rohan, orc-factions snarling over your fate — while unseen, three hunters ride the same grass in pursuit.",
-    scene: { backdrop: "rohan-plains", player: "merry-pippin", enemy: "grishnakh" }
+    scene: { backdrop: "rohan-plains", player: "merry-pippin-pre-rohan-gondor", enemy: "grishnakh" }
   },
   "3. Fangorn Forest & Treebeard": {
     shortName: "Fangorn Forest & Treebeard",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
     mapPoint: { x: 330, y: 460 },
     flavor: "Free of your captors, you flee into the ancient, wary dark of Fangorn — and find the forest itself is watching you back.",
-    scene: { backdrop: "fangorn", player: "merry-pippin", enemy: "saruman" }
+    scene: { backdrop: "fangorn", player: "merry-pippin-pre-rohan-gondor", enemy: "saruman" }
   },
   "4. The Ents March on Isengard": {
     shortName: "The Ents March on Isengard",
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
     mapPoint: { x: 255, y: 470 },
     flavor: "The Ents' long patience breaks at last. Roused to fury by Saruman's felling of their forest kin, the tree-shepherds march to war — and you march with them.",
-    scene: { backdrop: "isengard", player: "merry-pippin", enemy: "saruman" }
+    scene: { backdrop: "isengard", player: "merry-pippin-isengard", enemy: "saruman" }
   },
   "5. Minas Tirith & The Pelennor Fields": {
     shortName: "Minas Tirith & Pelennor Fields",
@@ -798,28 +798,28 @@ const GANDALF_LEG_META = {
     enemy: { name: "Saruman the White", icon: "emblem-hand" },
     mapPoint: { x: 330, y: 460 },
     flavor: "Reborn and renamed, you step from the trees of Fangorn to meet three old companions — who, for one heart-stopping moment, mistake you for your old rival.",
-    scene: { backdrop: "fangorn", player: "gandalf", enemy: "saruman" }
+    scene: { backdrop: "fangorn", player: "gandalf-white", enemy: "saruman" }
   },
   "6. The Fall of Saruman": {
     shortName: "The Fall of Saruman",
     enemy: { name: "Gríma Wormtongue", icon: "emblem-wormtongue" },
     mapPoint: { x: 260, y: 468 },
     flavor: "The wizard who once imprisoned you is himself imprisoned now — trapped in his flooded tower, stripped of allies, with only his sniveling servant left to turn against him.",
-    scene: { backdrop: "isengard", player: "gandalf", enemy: "wormtongue" }
+    scene: { backdrop: "isengard", player: "gandalf-white", enemy: "wormtongue" }
   },
   "7. The Siege of Minas Tirith": {
     shortName: "The Siege of Minas Tirith",
     enemy: { name: "The Witch-king of Angmar", icon: "emblem-witchking" },
     mapPoint: { x: 560, y: 495 },
     flavor: "Mordor's armies break upon the White City's walls, and its Lord Steward's mind breaks with them. You alone stand between the Witch-king and the city's final gate.",
-    scene: { backdrop: "minas-tirith", player: "gandalf", enemy: "witch-king" }
+    scene: { backdrop: "minas-tirith", player: "gandalf-white", enemy: "witch-king" }
   },
   "8. The Black Gate & The Passing of the Ring": {
     shortName: "The Black Gate",
     enemy: { name: "Sauron (The Dark Lord)", icon: "emblem-eye" },
     mapPoint: { x: 830, y: 400 },
     flavor: "The last throw of the dice: march the remnant of the West's strength to Mordor's door itself, and buy Frodo the only thing left to give him — time.",
-    scene: { backdrop: "black-gate", player: "gandalf", enemy: "sauron" }
+    scene: { backdrop: "black-gate", player: "gandalf-white", enemy: "sauron" }
   }
 };
 

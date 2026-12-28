@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v10'; // bumped: capital C from Jersey 25
+const CACHE_NAME = 'red-book-road-v14'; // bumped: real battle backdrops
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -48,6 +48,8 @@ const PRECACHE_ASSETS = [
   './assets/sprites/gollum.webp',
   './assets/sprites/sauron.webp',
   './assets/sprites/merry-pippin.webp',
+  './assets/sprites/merry-pippin-pre-rohan-gondor.webp',
+  './assets/sprites/merry-pippin-isengard.webp',
   './assets/sprites/grishnakh.webp',
   './assets/sprites/wormtongue.webp',
   './assets/sprites/three-hunters.webp',
@@ -55,6 +57,7 @@ const PRECACHE_ASSETS = [
   './assets/sprites/corsairs.webp',
   './assets/sprites/mouth-of-sauron.webp',
   './assets/sprites/gandalf.webp',
+  './assets/sprites/gandalf-white.webp',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'

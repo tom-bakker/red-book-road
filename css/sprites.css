@@ -1,27 +1,31 @@
 /* ============================================================================
    sprites.css — Sizing for the strips added after Frodo & Sam and the Black
    Riders (whose rules are in styles.css). Each strip is one row of 7 equal
-   frames. battle-scene.js re-reads the cell shape from the file, so the
-   aspect-ratio here only covers the moment before it loads; translateX is what
-   puts the stance anchor on the fighter's spot. Art anchored off-centre needs
-   its own translateX rule: -(anchor x / cell width).
+   frames, 368 px tall. aspect-ratio is the cell shape (battle-scene.js re-reads
+   it from the file), and translateX puts the stance anchor on the fighter's
+   spot: -(anchor x / cell width).
    ============================================================================ */
+.sprite-merry-pippin{ aspect-ratio:460 / 368; transform:translateX(-48.9%); }
+.sprite-three-hunters{ aspect-ratio:458 / 368; transform:translateX(-49.8%); }
+.sprite-gandalf{ aspect-ratio:447 / 368; transform:translateX(-39.8%); }
+.sprite-witch-king{ aspect-ratio:405 / 368; transform:translateX(-61.5%); }
+.sprite-nine-ringwraiths{ aspect-ratio:566 / 368; transform:translateX(-46.8%); }
+.sprite-balrog{ aspect-ratio:509 / 368; transform:translateX(-52.5%); }
+.sprite-ugluk{ aspect-ratio:410 / 368; transform:translateX(-60.0%); }
+.sprite-grishnakh{ aspect-ratio:481 / 368; transform:translateX(-68.8%); }
+.sprite-saruman{ aspect-ratio:507 / 368; transform:translateX(-57.4%); }
+.sprite-gollum{ aspect-ratio:447 / 368; transform:translateX(-71.6%); }
+.sprite-sauron{ aspect-ratio:475 / 368; transform:translateX(-50.7%); }
+.sprite-wormtongue{ aspect-ratio:354 / 368; transform:translateX(-62.7%); }
+.sprite-king-of-the-dead{ aspect-ratio:465 / 368; transform:translateX(-54.6%); }
+.sprite-corsairs{ aspect-ratio:468 / 368; transform:translateX(-59.0%); }
+.sprite-mouth-of-sauron{ aspect-ratio:382 / 368; transform:translateX(-60.7%); }
+.sprite-gandalf-white{ aspect-ratio:366 / 368; transform:translateX(-43.7%); }
+.sprite-merry-pippin-pre-rohan-gondor{ aspect-ratio:462 / 368; transform:translateX(-44.4%); }
+.sprite-merry-pippin-isengard{ aspect-ratio:325 / 368; transform:translateX(-56.3%); }
 
-/* Player groups: 595 x 368 cells, anchor in the middle. */
-.sprite-merry-pippin,
-.sprite-three-hunters,
-.sprite-gandalf{ aspect-ratio:595 / 368; transform:translateX(-50%); }
-
-/* Foes: 440 x 368 cells, anchor in the middle. */
-.sprite-witch-king,
-.sprite-nine-ringwraiths,
-.sprite-balrog,
-.sprite-ugluk,
-.sprite-saruman,
-.sprite-gollum,
-.sprite-sauron,
-.sprite-grishnakh,
-.sprite-wormtongue,
-.sprite-king-of-the-dead,
-.sprite-corsairs,
-.sprite-mouth-of-sauron{ aspect-ratio:440 / 368; transform:translateX(-50%); }
+/* Treebeard stands taller than any other fighter. */
+.fighter.sprite-merry-pippin-isengard{ height:calc(var(--sprite-height) * 1.35); }
+@media (max-width:900px){
+  .fighter.sprite-merry-pippin-isengard{ top:calc(var(--banner-height) * .16); }
+}
