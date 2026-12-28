@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v15'; // bumped: new map for every journey
+const CACHE_NAME = 'red-book-road-v16'; // bumped: map label fix
 const PRECACHE_ASSETS = [
   './',
   './index.html',
