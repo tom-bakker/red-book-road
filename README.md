@@ -29,8 +29,8 @@ red-book-road/
 │   ├── data.js             Content: window.LOTR_DATA.JOURNEYS, keyed by character group
 │   │                       (FrodoSam, MerryPippin, ThreeHunters, Gandalf). Each journey is
 │   │                       self-contained — its own questions, per-leg enemy/map/flavor
-│   │                       metadata, label, icon, and blurb — kept separate from code, per
-│   │                       the "data separate from logic" rule.
+│   │                       metadata, label, icon, blurb, and victory and defeat endings —
+│   │                       kept separate from code, per the "data separate from logic" rule.
 │   ├── icons.js            Inline SVG builders for the hearts, the wax-seal enemy and
 │   │                       group emblems, and the Frodo and Sam solo portraits.
 │   ├── illustrated-map.js   The painted map and its animated pixel-art trail, used by every
@@ -43,10 +43,11 @@ red-book-road/
 │                             group at boot, DOM rendering, the question timer, the
 │                             exit-to-menu/continue flow, and PWA install wiring.
 ├── docs/
-│   └── sprite-list.md      Every backdrop and sprite the battle scenes use
+│   └── sprite-list.md      Every backdrop, sprite and ending picture the game uses
 ├── art/sprite-sheets/      Source character sheets (not loaded by the game)
 ├── assets/
 │   ├── backdrops/          Painted battle backdrops
+│   ├── endings/            Victory and defeat pictures (placeholders for now)
 │   ├── maps/               Painted journey maps
 │   └── sprites/            Generated animation strips (see scripts/make_sprites.py)
 ├── icons/                  Generated PWA icons (see scripts/make_icons.py)
@@ -59,6 +60,8 @@ red-book-road/
     ├── illustrated-map.test.js  node:test unit tests for the trail and the painted map's route data
     ├── battle-art.test.js   node:test checks that every leg's battle art exists, is precached,
     │                         sized in CSS and listed in docs/sprite-list.md
+    ├── endings.test.js       node:test checks that every journey has both endings and that
+    │                         their pictures exist, are precached and are listed
     └── smoke-test.js         jsdom-driven end-to-end smoke test across the real files
 ```
 
@@ -143,6 +146,16 @@ shell so the game keeps working offline.
 4. Add `scene: { backdrop, player, enemy }` to the leg's metadata in `js/data.js`, and
    list the new files in `service-worker.js` (bumping `CACHE_NAME`). If only one of the
    group fights there, also give the leg `fighter: { name, icon }`.
+
+## Endings
+
+Each journey ends on its own victory or defeat screen: a still picture with a slow zoom and a
+few lines of story, then the results. The results appear after a short pause, or at once on a
+tap, click or key press. With reduced motion the picture, story and results show together.
+
+The content is `endings.victory` and `endings.defeat` on the journey in `js/data.js`, each with a
+`picture` (a file name in `assets/endings/`, without `.jpg`), a `heading` and `text`. A new
+picture also goes in `service-worker.js` (bumping `CACHE_NAME`) and `docs/sprite-list.md`.
 
 ## Regenerating icons
 

@@ -176,6 +176,7 @@ function recordRunEnd(stats, legIndexAtEnd, outcome){
 
 function cancelTimersAndAnims(){
   cancelQuestionTimer();
+  cancelEndingIntro();
   if (markerAnim) { cancelAnimationFrame(markerAnim.rafId); markerAnim = null; }
 }
 
@@ -303,6 +304,7 @@ function renderTransition(){
   cancelTimersAndAnims();
   clearBattleScene();
   preloadBattleScene(currentScene());
+  preloadEndings(JOURNEYS[engine.character].endings);
   const { leg, enemy } = currentLegInfo;
   const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -570,58 +572,86 @@ function advanceAfterAnswer(type){
   renderQuestion();
 }
 
-/* ---------- End screens ---------- */
-/** The first frame of a sprite strip, or the emblem medal for a leg with no scene. */
-function endArtHTML(spriteName, alt, iconId, sealClass){
-  if (!spriteName) return `<div class="big-seal">${seal(iconId, sealClass)}</div>`;
-  return `<div class="end-sprite sprite-${spriteName}" role="img" aria-label="${alt}" style="background-image:url('assets/sprites/${spriteName}.webp')"></div>`;
+/* ---------- End screens ----------
+   A still picture with the story on it, then the results. Which picture and
+   words each journey gets is content: see `endings` in data.js. */
+const ENDING_PAUSE_MS = 7000; // the story has the screen to itself, unless skipped
+let endingIntro = null;       // { timer, onKeydown } while the results are waiting
+
+const endingPictureUrl = ending => `assets/endings/${ending.picture}.jpg`;
+
+/** Warms the browser cache so the picture doesn't pop in as the run ends. */
+function preloadEndings(endings){
+  Object.values(endings).forEach(ending => { new Image().src = endingPictureUrl(ending); });
 }
 
-/** Takes the cell shape from the file, as battle-scene.js does, so new art of any size isn't stretched. */
-function fitEndSprite(sprite, spriteName){
-  const strip = new Image();
-  strip.onload = () => { sprite.style.aspectRatio = `${strip.naturalWidth / 8} / ${strip.naturalHeight}`; };
-  strip.src = `assets/sprites/${spriteName}.webp`;
+function cancelEndingIntro(){
+  if (!endingIntro) return;
+  clearTimeout(endingIntro.timer);
+  document.removeEventListener('keydown', endingIntro.onKeydown);
+  endingIntro = null;
 }
 
-/** "Gandalf falls", but "Frodo & Sam fall". */
-function verbFor(label, singular, plural){
-  return label.includes('&') ? plural : singular;
-}
-
-function renderEndScreen({ modifier, spriteName, art, heading, subtitle, score, tiles, saveResult, button }){
+function renderEndScreen({ modifier, ending, score, tiles, saveResult, button }){
   cancelTimersAndAnims();
   clearBattleScene();
   app.innerHTML = '';
-  app.appendChild(el(`
-    <div class="end-wrap shire-backdrop">
-      <div class="stage end-screen ${modifier}">
-        ${art}
-        <h1 class="pixel-title">${heading}</h1>
-        <p class="subtitle">${subtitle}</p>
+  const screen = el(`
+    <div class="ending ${modifier} is-intro">
+      <div class="ending-picture" aria-hidden="true" style="background-image:url('${endingPictureUrl(ending)}')"></div>
+      <div class="ending-story panel panel-night">
+        <h1 class="pixel-title">${ending.heading}</h1>
+        <p id="ending-text">${ending.text}</p>
+        <button type="button" class="btn btn-tiny" id="skip-btn" aria-describedby="ending-text">Continue ▶</button>
+      </div>
+      <div class="stage end-screen" hidden>
         <p class="final-score">Final score <strong>${score.toLocaleString()}</strong></p>
         <div class="stat-row">${tiles.map(([value, label]) => statTileHTML(value, label)).join('')}</div>
         ${bestRunEndScreenHTML(saveResult.best, saveResult.saved)}
-        <button type="button" class="btn ${button.className}" id="${button.id}">${button.text}</button>
       </div>
+      <button type="button" class="btn ending-button ${button.className}" id="${button.id}" aria-describedby="ending-text" hidden>${button.text}</button>
     </div>
-  `));
-  app.querySelector('#' + button.id).addEventListener('click', restart);
-  const sprite = app.querySelector('.end-sprite');
-  if (sprite) fitEndSprite(sprite, spriteName);
+  `);
+  app.appendChild(screen);
+  window.scrollTo(0, 0);
+
+  const actionBtn = screen.querySelector('#' + button.id);
+  actionBtn.addEventListener('click', restart);
+  // A key still held from the last screen must not press the button.
+  actionBtn.addEventListener('keydown', e => { if (e.repeat) e.preventDefault(); });
+
+  function showResults(){
+    cancelEndingIntro();
+    screen.classList.remove('is-intro');
+    screen.querySelector('#skip-btn').remove();
+    screen.querySelector('.end-screen').hidden = false;
+    actionBtn.hidden = false;
+    actionBtn.focus({ preventScroll: true }); // it is pinned in view (styles.css)
+  }
+
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    showResults();
+    return;
+  }
+
+  // Any tap, click or key skips ahead; so does waiting.
+  function onKeydown(e){
+    // Leave focus moves and browser shortcuts alone.
+    if (e.ctrlKey || e.metaKey || e.altKey || /^(Tab|Shift|Control|Alt|Meta|F\d+)$/.test(e.key)) return;
+    e.preventDefault(); // or the same press would also activate the button it reveals
+    if (!e.repeat) showResults();
+  }
+  endingIntro = { timer: setTimeout(showResults, ENDING_PAUSE_MS), onKeydown };
+  document.addEventListener('keydown', onKeydown);
+  screen.addEventListener('click', () => { if (endingIntro) showResults(); });
+  screen.querySelector('#skip-btn').focus({ preventScroll: true });
 }
 
 /* ---------- Screen: game over ---------- */
 function renderGameOver(stats, saveResult){
-  const { label } = JOURNEYS[engine.character];
-  // The foe that ended the run takes the stage.
-  const { enemy, scene } = engine.legs[engine.legIndex];
   renderEndScreen({
     modifier: 'game-over',
-    spriteName: scene && scene.enemy,
-    art: endArtHTML(scene && scene.enemy, enemy.name, enemy.icon, 'enemy'),
-    heading: 'The Road Ends Here',
-    subtitle: `${label} ${verbFor(label, 'falls', 'fall')}, and the tale goes untold, for now.`,
+    ending: JOURNEYS[engine.character].endings.defeat,
     score: stats.score,
     tiles: [
       [engine.stats.legsCleared, `of ${engine.legs.length} legs`],
@@ -636,16 +666,10 @@ function renderGameOver(stats, saveResult){
 
 /* ---------- Screen: victory ---------- */
 function renderVictory(stats, saveResult){
-  const journey = JOURNEYS[engine.character];
-  // The last leg: by now engine.legIndex is past the end of the road.
-  const { scene } = engine.legs[engine.legs.length - 1];
   const heartsLeft = heartsDisplay(engine.player.halfHearts, engine.player.maxHalfHearts).filter(s => s !== 'empty').length;
   renderEndScreen({
     modifier: 'victory',
-    spriteName: scene && scene.player,
-    art: endArtHTML(scene && scene.player, journey.label, journey.icon),
-    heading: 'The Ring is Unmade',
-    subtitle: `${journey.epilogue ? journey.epilogue + ' ' : ''}${journey.label} ${verbFor(journey.label, 'sees', 'see')} the tale through to its end.`,
+    ending: JOURNEYS[engine.character].endings.victory,
     score: stats.score,
     tiles: [
       [stats.legsCleared, 'legs'],

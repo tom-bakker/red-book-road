@@ -195,7 +195,7 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
 .btn-ghost{ --btn-bg: var(--parchment-dim); --btn-hi: var(--parchment-light); --btn-lo: var(--tan); --btn-fg: var(--ink); }
 .btn-tiny{ min-height:38px; padding:6px 14px 7px; font-size:.9rem; }
 
-/* ---------------- Shire backdrop (menu and end screens) ---------------- */
+/* ---------------- Shire backdrop (menu) ---------------- */
 .shire-backdrop::before{
   content:"";
   position:fixed; inset:0; z-index:-1;
@@ -294,8 +294,8 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
 }
 .seal svg, .medal svg{ width:39px; height:39px; }
 .seal.enemy, .medal-night{ --medal-bg: var(--night); }
-.medal-lg, .big-seal .seal{ width:112px; height:112px; }
-.medal-lg svg, .big-seal .seal svg{ width:91px; height:91px; }
+.medal-lg{ width:112px; height:112px; }
+.medal-lg svg{ width:91px; height:91px; }
 .char-card .emblem{ width:72px; height:72px; }
 .char-card .emblem svg{ width:52px; height:52px; }
 
@@ -455,20 +455,48 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   .foe-panel .btn{ width:100%; }
 }
 
-/* ---------------- End screens ---------------- */
-.end-wrap{ width:100%; display:flex; justify-content:center; }
-.stage.end-screen{
-  max-width:740px;
-  display:flex; flex-direction:column; align-items:center; gap:14px;
+/* ---------------- End screens ----------------
+   A full-screen picture with the story over it (.is-intro), then the results
+   below the story. Out of #app's flow so a tap anywhere lands on it. */
+.ending{
+  position:absolute; inset:0 0 auto;
+  min-height:100vh; min-height:100dvh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+  padding:clamp(10px, 3vw, 36px);
   text-align:center;
 }
-.end-screen .big-seal .seal{ display:flex; }
-.end-sprite{ height:120px; background-size:800% 100%; background-repeat:no-repeat; }
-/* Outranks the .sprite-* stance offsets, which are only for the battle stage. */
-.end-screen .end-sprite{ transform:none; }
-.end-screen h1{ font-size:clamp(1.9rem, 6vw, 2.7rem); margin-bottom:6px; color:var(--gold-light); }
-.end-screen.game-over h1{ color:#e8735a; }
-.end-screen .subtitle{ margin:0; font-size:1.15rem; color:var(--ink-soft); }
+.ending > *{ width:100%; max-width:740px; }
+.ending.is-intro{ justify-content:flex-end; cursor:pointer; }
+.ending > .ending-picture{
+  position:fixed; inset:0; z-index:-1;
+  max-width:none;
+  background:var(--night) center / cover;
+  animation:ending-fade 1.2s ease both, ending-pan 20s ease-out both;
+}
+/* Keeps a placeholder defeat picture from looking cheerful. Delete this rule
+   once the real art is in (docs/sprite-list.md). */
+.ending.game-over > .ending-picture{ filter:grayscale(.6) sepia(.5) hue-rotate(-25deg) brightness(.6); }
+.ending-story.panel{ padding:20px clamp(18px, 4vw, 34px) 22px; animation:fadein .8s ease .4s both; }
+.ending-story h1{ font-size:clamp(1.9rem, 6vw, 2.7rem); margin-bottom:14px; color:var(--gold-light); }
+.game-over .ending-story h1{ color:#e8735a; }
+.ending-story p{ margin:0; font-size:clamp(1.1rem, 2.6vw, 1.35rem); }
+.ending-story .btn{ margin-top:14px; }
+.stage.end-screen{
+  display:flex; flex-direction:column; align-items:center; gap:14px;
+  animation:fadein .4s ease both;
+}
+.ending [hidden]{ display:none; }
+/* Pinned to the bottom of the window, so it is in reach however short that is. */
+.ending > .ending-button{
+  position:sticky; bottom:10px;
+  width:auto; min-width:min(100%, 320px);
+  animation:fadein .4s ease both;
+}
+@keyframes ending-fade{ from{ opacity:0; } to{ opacity:1; } }
+@keyframes ending-pan{ from{ transform:scale(1.02); } to{ transform:scale(1.14) translate(-2%, -1.5%); } }
+@media (prefers-reduced-motion:reduce){
+  .ending > .ending-picture, .ending-story.panel, .stage.end-screen, .ending > .ending-button{ animation:none; }
+}
 .final-score{ margin:0; font-size:1.5rem; }
 .final-score strong{ color:var(--ember); font-size:2.4rem; }
 .stat-row{ align-self:stretch; display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
