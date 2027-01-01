@@ -49,9 +49,9 @@ The rest of this plan assumes the recommended column.
 
 | Leg | Place | Foe | Change |
 |---|---|---|---|
-| 1 | Amon Hen | Orcs of Amon Hen | Foe name |
-| 2 | The Hunt Across Rohan | Uglúk's orc-band | Foe |
-| 3 | Fangorn | Saruman | Intro text: the old man seen by their campfire |
+| 1 | Balin's Tomb | Cave Troll | New leg |
+| 2 | Amon Hen | Orcs of Amon Hen | Foe name |
+| 3 | The Hunt Across Rohan | Uglúk's orc-band | Foe |
 | 4 | The Hornburg | Saruman's Uruk-hai | Foe |
 | 5 | The Paths of the Dead | King of the Dead | |
 | 6 | Pelargir | Corsairs of Umbar | Place, backdrop, map stop |

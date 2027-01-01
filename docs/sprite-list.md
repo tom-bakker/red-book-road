@@ -1,6 +1,6 @@
 # Art list
 
-Battle art is finished apart from the three placeholder strips listed below. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
+Battle art is finished apart from the placeholder strips and backdrop listed below. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
 
 ## Sprite strips (finished)
 
@@ -39,11 +39,14 @@ Each is a copy of an existing strip. Save the new art over the file at the same 
 
 | File | Copy of | Cell (px) | Anchor x | Used in (journey: legs) |
 |---|---|---|---|---|
-| `assets/sprites/uruk-band.webp` | `ugluk.webp` | 442 × 368 | 242 | Merry & Pippin: 1; Aragorn, Legolas & Gimli: 1 (foe, a group of Uruks) |
+| `assets/sprites/uruk-band.webp` | `ugluk.webp` | 442 × 368 | 242 | Merry & Pippin: 1; Aragorn, Legolas & Gimli: 2 (foe, a group of Uruks) |
+| `assets/sprites/cave-troll.webp` | `shagrat.webp` | 426 × 368 | 232 | Aragorn, Legolas & Gimli: 1 (foe, a cave troll) |
 | `assets/sprites/frodo.webp` | `frodo-sam.webp` | 589 × 368 | 223 | Frodo & Sam: 5 (Frodo alone) |
 | `assets/sprites/sam.webp` | `frodo-sam.webp` | 589 × 368 | 223 | Frodo & Sam: 8 (Sam alone) |
 
 ## Backdrops
+
+`assets/backdrops/balins-tomb.jpg` is a placeholder copy of `moria.jpg`, awaiting art of Balin's tomb in the broken Chamber of Mazarbul. Save the new art at the same path and bump `CACHE_NAME`.
 
 JPEG, 2000 × 1125 (16:9). No transparency.
 
@@ -56,9 +59,10 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 | Weathertop at night, ruined watchtower | `assets/backdrops/weathertop.jpg` | Frodo & Sam: 2; Gandalf: 2 |
 | Rivendell valley, waterfalls | `assets/backdrops/rivendell.jpg` | Not used at present |
 | Halls and bridge of Moria | `assets/backdrops/moria.jpg` | Gandalf: 3 |
-| Amon Hen, ruins on the wooded hill | `assets/backdrops/amon-hen.jpg` | Frodo & Sam: 5; Merry & Pippin: 1; Aragorn, Legolas & Gimli: 1 |
-| Open grassland of Rohan | `assets/backdrops/rohan-plains.jpg` | Merry & Pippin: 2; Aragorn, Legolas & Gimli: 2 |
-| Deep in Fangorn Forest | `assets/backdrops/fangorn.jpg` | Merry & Pippin: 3; Aragorn, Legolas & Gimli: 3 |
+| Balin's tomb (placeholder) | `assets/backdrops/balins-tomb.jpg` | Aragorn, Legolas & Gimli: 1 |
+| Amon Hen, ruins on the wooded hill | `assets/backdrops/amon-hen.jpg` | Frodo & Sam: 5; Merry & Pippin: 1; Aragorn, Legolas & Gimli: 2 |
+| Open grassland of Rohan | `assets/backdrops/rohan-plains.jpg` | Merry & Pippin: 2; Aragorn, Legolas & Gimli: 3 |
+| Deep in Fangorn Forest | `assets/backdrops/fangorn.jpg` | Merry & Pippin: 3 |
 | Orthanc and the ring of Isengard | `assets/backdrops/isengard.jpg` | Merry & Pippin: 4; Gandalf: 1, 6 |
 | Summit of Orthanc, night sky | `assets/backdrops/orthanc-pinnacle.jpg` | Not used at present |
 | Helm's Deep, the Deeping Wall | `assets/backdrops/helms-deep.jpg` | Aragorn, Legolas & Gimli: 4 |

@@ -3,7 +3,7 @@
 A Lord of the Rings trivia crawl across Middle-earth during the War of the Ring, playable
 as one of four character groups, each walking its own road with its own legs, enemies, and
 questions: Frodo & Sam (Bag End to Mount Doom), Merry & Pippin (Amon Hen to the Scouring of
-the Shire), Aragorn, Legolas & Gimli (Amon Hen to the Black Gate), and Gandalf (his own
+the Shire), Aragorn, Legolas & Gimli (Balin's Tomb to the Black Gate), and Gandalf (his own
 captivity at Isengard to the Grey Havens).
 
 ## Project structure

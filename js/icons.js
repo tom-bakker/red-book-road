@@ -215,6 +215,22 @@ const EMBLEMS = {
     '.kt.......tk.',
     '.kk.......kk.',
   ],
+  // Cave troll: small eyes, heavy jaw and tusks
+  'emblem-troll': [
+    '....kkkkk....',
+    '...ktttttk...',
+    '..ktttttttk..',
+    '.kkbbbtbbbkk.',
+    'kttknktknkttk',
+    'ktktttttttktk',
+    '.kktbkkkbtkk.',
+    '.kttttttttttk',
+    'kttkkkkkkkttk',
+    'ktwknnnnnkwtk',
+    'ktwwnnnnnwwtk',
+    '.kttkkkkkttk.',
+    '..kkkkkkkkk..',
+  ],
   // Saruman: the White Hand
   'emblem-hand': [
     '.....kwk.....',
