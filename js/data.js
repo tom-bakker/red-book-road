@@ -174,6 +174,7 @@ const FRODOSAM_QUESTIONS = [
 
 // mapPoint and mapRoad are pixel positions on assets/maps/middle-earth.webp.
 // mapRoad lists the bends between the previous leg's stop and this one.
+// fighter {name, icon} is for a leg where only one of the group fights.
 const FRODOSAM_LEG_META = {
   "1. The Shire & Old Forest": {
     shortName: "The Shire & Old Forest",
@@ -210,10 +211,11 @@ const FRODOSAM_LEG_META = {
   "5. Lothlórien & Amon Hen": {
     shortName: "Lothlórien & Amon Hen",
     enemy: { name: "Boromir", icon: "emblem-boromir" },
+    fighter: { name: "Frodo", icon: "portrait-frodo" },
     mapPoint: { x: 818, y: 542 },
     mapRoad: [[625, 324], [665, 336], [715, 343], [742, 378], [774, 406], [802, 449], [828, 478]],
     flavor: "Through the golden woods and down the Anduin to Amon Hen — where the Ring has been whispering to one of your own companions, and he follows you up the hill.",
-    scene: { backdrop: "amon-hen", player: "frodo-sam", enemy: "boromir" }
+    scene: { backdrop: "amon-hen", player: "frodo", enemy: "boromir" }
   },
   "6. Emyn Muil, Dead Marshes & Ithilien": {
     shortName: "Emyn Muil & Dead Marshes",
@@ -234,10 +236,11 @@ const FRODOSAM_LEG_META = {
   "8. The Tower of Cirith Ungol": {
     shortName: "The Tower of Cirith Ungol",
     enemy: { name: "Shagrat", icon: "emblem-uruk" },
+    fighter: { name: "Sam", icon: "portrait-sam" },
     mapPoint: { x: 936, y: 600 },
     mapRoad: [[919, 591]],
     flavor: "Frodo is taken, stung and senseless, into the orc tower above the pass. Sam has the Ring, a little Elven blade, and no intention of leaving without his master.",
-    scene: { backdrop: "tower-cirith-ungol", player: "frodo-sam", enemy: "shagrat" }
+    scene: { backdrop: "tower-cirith-ungol", player: "sam", enemy: "shagrat" }
   },
   "9. Mordor & Mount Doom": {
     shortName: "Mordor & Mount Doom",
@@ -361,10 +364,10 @@ const MERRYPIPPIN_QUESTIONS = [
 const MERRYPIPPIN_LEG_META = {
   "1. Amon Hen & The Uruk-hai": {
     shortName: "Amon Hen & The Uruk-hai",
-    enemy: { name: "Uglúk (Uruk-hai Captain)", icon: "emblem-uruk" },
+    enemy: { name: "Uruk-hai Warriors", icon: "emblem-uruk" },
     mapPoint: { x: 818, y: 542 },
     flavor: "Boromir has fallen defending you, and rough hands seize you from the grass of Parth Galen. Bound and slung over orc shoulders, your road turns north and east — into the heart of Rohan.",
-    scene: { backdrop: "amon-hen", player: "merry-pippin-pre-rohan-gondor", enemy: "ugluk" }
+    scene: { backdrop: "amon-hen", player: "merry-pippin-pre-rohan-gondor", enemy: "uruk-band" }
   },
   "2. The Ride Across Rohan": {
     shortName: "The Ride Across Rohan",
@@ -538,10 +541,10 @@ const THREEHUNTERS_QUESTIONS = [
 const THREEHUNTERS_LEG_META = {
   "1. Amon Hen & The Breaking of the Fellowship": {
     shortName: "Amon Hen",
-    enemy: { name: "Orcs of Amon Hen", icon: "emblem-uruk" },
+    enemy: { name: "Uruk-hai Warriors", icon: "emblem-uruk" },
     mapPoint: { x: 818, y: 542 },
     flavor: "Orcs still prowl the woods of Amon Hen. Boromir's horn is calling, Frodo and Sam are gone, and you three must fight your way through to the lake.",
-    scene: { backdrop: "amon-hen", player: "three-hunters", enemy: "ugluk" }
+    scene: { backdrop: "amon-hen", player: "three-hunters", enemy: "uruk-band" }
   },
   "2. The Hunt Across Rohan": {
     shortName: "The Hunt Across Rohan",

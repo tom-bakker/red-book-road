@@ -358,6 +358,42 @@ const EMBLEMS = {
   ],
 };
 
+/* ---------- Solo portraits ----------
+   Frodo and Sam, for the legs where one of them fights alone. Line drawings
+   taking their colour from the text around them. */
+const PORTRAITS = `
+    <symbol id="portrait-frodo" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M36 60 Q50 55 64 60 L71 93 L29 93 Z" stroke-width="5"/>
+        <ellipse cx="50" cy="40" rx="18" ry="21" stroke-width="4"/>
+        <path d="M40 41 Q43 38.5 46 41" stroke-width="2.6"/>
+        <path d="M54 41 Q57 38.5 60 41" stroke-width="2.6"/>
+        <path d="M49 44 L48 49" stroke-width="2.2"/>
+        <path d="M45 55 Q50 58.5 55 55" stroke-width="2.4"/>
+      </g>
+      <path d="M31 40 Q25.5 38 27 45 Q30.5 47.5 33.5 44 Z" fill="currentColor"/>
+      <path d="M69 40 Q74.5 38 73 45 Q69.5 47.5 66.5 44 Z" fill="currentColor"/>
+      <path d="M31 30 Q35 17 50 17 Q65 17 69 30 Q59 23.5 50 24.5 Q41 23.5 31 30 Z" fill="currentColor"/>
+      <path d="M50 62 Q54.5 65.5 50 70 Q45.5 65.5 50 62 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="portrait-sam" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M34 60 Q50 55 66 60 L73 93 L27 93 Z" stroke-width="5"/>
+        <path d="M33 64 L64 89" stroke-width="2.6" opacity=".55"/>
+        <ellipse cx="50" cy="41" rx="19.5" ry="20" stroke-width="4"/>
+        <path d="M43 54 Q50 60 57 54" stroke-width="2.6"/>
+        <path d="M45 68 L43 79" stroke-width="3"/>
+        <path d="M55 68 L57 79" stroke-width="3"/>
+      </g>
+      <circle cx="43" cy="41" r="2.5" fill="currentColor"/>
+      <circle cx="57" cy="41" r="2.5" fill="currentColor"/>
+      <path d="M29 41 Q23 39 24.5 46 Q28 48.5 31.5 45 Z" fill="currentColor"/>
+      <path d="M71 41 Q77 39 75.5 46 Q72 48.5 68.5 45 Z" fill="currentColor"/>
+      <path d="M27 33 Q30 20 37 25 Q41 16 50 23 Q59 16 63 25 Q70 20 73 33 Q61 26 50 27.5 Q39 26 27 33 Z" fill="currentColor"/>
+      <path d="M39 60 L61 60 L50 71 Z" fill="currentColor"/>
+    </symbol>
+`;
+
 function emblemSymbol(id, rows){
   const dx = Math.floor((EMBLEM_SIZE - Math.max(...rows.map(r => r.length))) / 2);
   const dy = Math.floor((EMBLEM_SIZE - rows.length) / 2);
@@ -366,7 +402,7 @@ function emblemSymbol(id, rows){
 
 function buildIconDefsSVG(){
   const symbols = Object.entries(EMBLEMS).map(([id, rows]) => emblemSymbol(id, rows)).join('');
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${symbols}</defs></svg>`;
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${symbols}${PORTRAITS}</defs></svg>`;
 }
 
 window.LOTR_ICONS = { buildIconDefsSVG, heartSVG };

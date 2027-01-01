@@ -31,9 +31,8 @@ red-book-road/
 │   │                       self-contained — its own questions, per-leg enemy/map/flavor
 │   │                       metadata, label, icon, and blurb — kept separate from code, per
 │   │                       the "data separate from logic" rule.
-│   ├── icons.js            Inline SVG builders for the wax-seal enemy emblems, the six
-│   │                       individual character portraits, and three composite group-crest
-│   │                       symbols (for groups of two or three characters).
+│   ├── icons.js            Inline SVG builders for the hearts, the wax-seal enemy and
+│   │                       group emblems, and the Frodo and Sam solo portraits.
 │   ├── illustrated-map.js   The painted map and its animated pixel-art trail, used by every
 │   │                       journey. Roads
 │   │                       between stops come from each leg's `mapRoad`. Small screens
@@ -142,7 +141,8 @@ shell so the game keeps working offline.
    and list the file in `docs/sprite-list.md`.
 3. Put the backdrop in `assets/backdrops/` as a `.jpg`.
 4. Add `scene: { backdrop, player, enemy }` to the leg's metadata in `js/data.js`, and
-   list the new files in `service-worker.js` (bumping `CACHE_NAME`).
+   list the new files in `service-worker.js` (bumping `CACHE_NAME`). If only one of the
+   group fights there, also give the leg `fighter: { name, icon }`.
 
 ## Regenerating icons
 

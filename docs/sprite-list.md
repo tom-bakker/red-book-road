@@ -1,6 +1,6 @@
 # Art list
 
-All battle art is finished: character and foe strips and every backdrop. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
+Battle art is finished apart from the three placeholder strips listed below. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
 
 ## Sprite strips (finished)
 
@@ -32,6 +32,16 @@ One row of 8 frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger, 7 down. A hit plays
 | `assets/sprites/boromir.webp` | 329 × 368 | 202 |
 
 `assets/sprites/frodo-sam.webp` and `assets/sprites/black-rider.webp` are sized in `css/styles.css`. Merry & Pippin use the pre-Rohan-Gondor strip in legs 1-3, the Treebeard (Isengard) strip in leg 4 and `merry-pippin.webp` in legs 5-6. Gandalf is the Grey in legs 1-4 and the White in legs 5-8.
+
+## Placeholder strips (awaiting art)
+
+Each is a copy of an existing strip. Save the new art over the file at the same path and bump `CACHE_NAME`. Keep the cell size and anchor given here and no code changes; otherwise update its rule in `css/sprites.css`, and for a player strip its entry in `js/illustrated-map.js`.
+
+| File | Copy of | Cell (px) | Anchor x | Used in (journey: legs) |
+|---|---|---|---|---|
+| `assets/sprites/uruk-band.webp` | `ugluk.webp` | 442 × 368 | 242 | Merry & Pippin: 1; Aragorn, Legolas & Gimli: 1 (foe, a group of Uruks) |
+| `assets/sprites/frodo.webp` | `frodo-sam.webp` | 589 × 368 | 223 | Frodo & Sam: 5 (Frodo alone) |
+| `assets/sprites/sam.webp` | `frodo-sam.webp` | 589 × 368 | 223 | Frodo & Sam: 8 (Sam alone) |
 
 ## Backdrops
 

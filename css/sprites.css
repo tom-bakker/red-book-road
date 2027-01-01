@@ -5,6 +5,9 @@
    it from the file), and translateX puts the stance anchor on the fighter's
    spot: -(anchor x / cell width).
    ============================================================================ */
+/* Placeholder copies until their own art arrives (docs/sprite-list.md). */
+.sprite-frodo, .sprite-sam{ aspect-ratio:589 / 368; transform:translateX(-37.9%); }
+.sprite-uruk-band{ aspect-ratio:442 / 368; transform:translateX(-54.8%); }
 .sprite-merry-pippin{ aspect-ratio:456 / 368; transform:translateX(-48.9%); }
 .sprite-three-hunters{ aspect-ratio:432 / 368; transform:translateX(-49.8%); }
 .sprite-gandalf{ aspect-ratio:465 / 368; transform:translateX(-44.5%); }

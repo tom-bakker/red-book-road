@@ -29,6 +29,8 @@ const FRAME_HEIGHT = 368, FRAME_COUNT = 8;
 // Each strip's cell width, and how far across the cell the walker stands.
 const TRAVELERS = {
   'frodo-sam': { width: 589, stance: 0.379 },
+  'frodo': { width: 589, stance: 0.379 },
+  'sam': { width: 589, stance: 0.379 },
   'merry-pippin': { width: 456, stance: 0.489 },
   'merry-pippin-pre-rohan-gondor': { width: 452, stance: 0.442 },
   'merry-pippin-isengard': { width: 294, stance: 0.5, scale: 1.3 },
