@@ -243,6 +243,7 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   display:flex; align-items:center; min-height:2.3em;
   font-size:1.35rem; font-weight:700; line-height:1.15; letter-spacing:.03em;
 }
+.char-legs{ font-size:.95rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-deep); }
 .char-blurb{ flex:1; font-size:1rem; color:var(--ink-soft); }
 .char-card .btn{ align-self:stretch; }
 
