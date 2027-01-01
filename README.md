@@ -26,6 +26,8 @@ red-book-road/
 │   │                       date, with its streak/leg/right-wrong stats). Storage is
 │   │                       injected rather than reaching for window.localStorage
 │   │                       directly, so it's unit-testable with a plain fake.
+│   ├── settings.js         Remembers the "Questions" setting, with storage injected
+│   │                       as for best-run.js.
 │   ├── data.js             Content: window.LOTR_DATA.JOURNEYS, keyed by character group
 │   │                       (FrodoSam, MerryPippin, ThreeHunters, Gandalf). Each journey is
 │   │                       self-contained — its own questions, per-leg enemy/map/flavor
@@ -57,6 +59,8 @@ red-book-road/
 └── tests/
     ├── game-engine.test.js  node:test unit tests for the sim layer
     ├── best-run.test.js      node:test unit tests for best-run persistence (fake storage)
+    ├── questions.test.js     node:test checks on the question data and the source filter
+    ├── settings.test.js      node:test unit tests for the stored setting (fake storage)
     ├── illustrated-map.test.js  node:test unit tests for the trail and the painted map's route data
     ├── battle-art.test.js   node:test checks that every leg's battle art exists, is precached,
     │                         sized in CSS and listed in docs/sprite-list.md
@@ -70,6 +74,25 @@ its exports to its own `window.LOTR_*` namespace. This is deliberate: ES
 modules — and `fetch()` of local JSON — are blocked by CORS when a page is
 opened directly via `file://`, so this keeps the project runnable both by
 double-clicking `index.html` locally *and* when properly hosted.
+
+## Questions and settings
+
+Every question in `js/data.js` has a `source`:
+
+- `"book"`: true of Tolkien's book.
+- `"movie"`: true of Peter Jackson's films, some only of the extended editions.
+- `"both"`: true of the book and the films.
+
+**Settings** on the main menu has one choice, **Questions**, remembered between visits:
+
+| Choice | Questions asked |
+|---|---|
+| Book only | `book` and `both` |
+| Movie only | `movie` and `both` |
+| Both (default) | all of them |
+
+It applies to journeys started afterwards. Every leg is walked in every mode, and needs at least
+8 questions in each, the most one fight can use.
 
 ## Running it
 

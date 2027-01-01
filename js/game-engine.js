@@ -77,6 +77,15 @@
   }
 
   /**
+   * The questions a "Questions" setting allows: 'book' and 'movie' each keep
+   * their own source plus 'both'. Anything else keeps every question.
+   */
+  function filterBySource(rawQuestions, setting) {
+    if (setting !== 'book' && setting !== 'movie') return rawQuestions;
+    return rawQuestions.filter(q => q.source === setting || q.source === 'both');
+  }
+
+  /**
    * Groups the flat question list (as supplied) into ordered legs, attaching
    * enemy metadata and a map waypoint. Order of legs follows first-appearance
    * order in the source data, since Map preserves insertion order.
@@ -256,7 +265,6 @@
         legNum: this.legIndex + 1,
         legTotal: this.legs.length,
         legShortName: this.legs[this.legIndex].shortName,
-        difficulty: this.currentQuestion.difficulty,
         prompt: this.currentQuestion.name,
         options: shuffle(this.currentQuestion.options),
         enemy: { ...this.enemy },
@@ -346,7 +354,7 @@
   }
 
   return {
-    GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints,
+    GameEngine, buildLegs, filterBySource, shuffle, heartsDisplay, speedPoints,
     buildRunRecord, isNewBestRun,
     PLAYER_MAX_HALF_HEARTS, ENEMY_MAX_HEARTS,
     QUESTION_SECONDS, FAST_ANSWER_SECONDS, MAX_QUESTION_POINTS,

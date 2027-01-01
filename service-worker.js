@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v25'; // bumped: each journey has its own victory and defeat screen
+const CACHE_NAME = 'red-book-road-v26'; // bumped: new questions, question source setting, no difficulty
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -14,6 +14,7 @@ const PRECACHE_ASSETS = [
   './css/sprites.css',
   './js/game-engine.js',
   './js/best-run.js',
+  './js/settings.js',
   './js/data.js',
   './js/icons.js',
   './js/illustrated-map.js',

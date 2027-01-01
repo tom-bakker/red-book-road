@@ -8,7 +8,6 @@
      Surfaces  .panel (+ .panel-forest .panel-night .panel-dim .panel-bronze .panel-ember)
      Buttons   .btn (+ .btn-primary .btn-forest .btn-ember .btn-ghost .btn-tiny)
      Answers   .btn.option (+ .correct .wrong, optional data-key="A")
-     Badges    .badge (+ .easy .medium .hard)
      Emblems   .seal / .medal (+ .enemy / .medal-night, .medal-lg)
      Text      .label .pixel-title .text-soft .text-mithril .on-dark
      Meters    .timer-row > .timer-track > .timer-fill, .pips > .pip
@@ -265,6 +264,34 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
 .credit-note a{ color:inherit; text-decoration:underline; }
 .credit-note a:hover{ color:var(--cream); }
 
+/* ---------------- Settings ---------------- */
+.settings-screen{
+  width:100%; max-width:620px;
+  display:flex; flex-direction:column; align-items:center; gap:18px;
+}
+.settings-screen h1{ font-size:clamp(2rem, 6vw, 2.8rem); }
+.settings-card.panel{ align-self:stretch; padding:24px clamp(18px, 4vw, 30px); }
+.choice-group{ display:flex; flex-direction:column; gap:10px; margin:0; padding:0; border:0; min-width:0; }
+.choice-group legend{ padding:0; margin-bottom:10px; }
+.choice{
+  display:flex; align-items:flex-start; gap:14px;
+  padding:12px 14px;
+  border:3px solid var(--ink); background:var(--parchment-light);
+  cursor:pointer;
+}
+.choice:has(input:checked){ background:var(--gold-light); }
+.choice input{
+  appearance:none;
+  flex:none; width:24px; height:24px; margin:2px 0 0;
+  border:3px solid var(--ink); background:var(--parchment);
+  cursor:pointer;
+}
+.choice input:checked{ background:var(--forest); box-shadow:inset 0 0 0 4px var(--parchment); }
+.choice-name{ display:block; font-size:1.3rem; line-height:1.2; }
+.choice-about{ display:block; font-size:1rem; color:var(--ink-soft); }
+.settings-note{ margin:14px 0 0; font-size:.95rem; color:var(--ink-soft); }
+@media (forced-colors:active){ .choice input{ appearance:auto; } }
+
 /* ---------------- Hearts ---------------- */
 .hearts{ display:inline-flex; gap:4px; align-items:center; }
 .heart{ width:27px; height:27px; flex:none; }   /* 3px per art pixel */
@@ -323,14 +350,6 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);
 }
 .leg-where{ flex:1; min-width:0; }
-.badge{
-  display:inline-block; padding:5px 14px; clip-path:var(--step-6);
-  font-family:var(--font-display); font-size:.85rem; letter-spacing:.08em;
-  text-transform:uppercase; background:var(--ink); color:var(--cream);
-}
-.badge.easy{ background:var(--forest); }
-.badge.medium{ background:var(--gold-bright); color:var(--ink); }
-.badge.hard{ background:var(--ember); }
 
 .score-strip{
   display:flex; justify-content:space-between; align-items:center;
@@ -614,8 +633,6 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
    Names and hearts sit side by side without emblems, as in the mock-up. */
 @media (max-width:560px){
   .stage.question{ gap:9px; padding:16px; }
-  .question .leg-where{ order:1; text-align:center; }
-  .question .leg-strip .btn{ order:2; }
   .leg-name{ display:none; }
   .score-strip{ font-size:1.1rem; }
   .score-strip .streak{ font-size:1rem; }
@@ -636,7 +653,7 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   .feedback-banner.panel{ animation:none; }
 }
 @media (forced-colors:active){
-  .panel, .stage, .modal-card, .install-banner, .btn, .seal, .medal, .badge{ clip-path:none; border:2px solid CanvasText; }
+  .panel, .stage, .modal-card, .install-banner, .btn, .seal, .medal{ clip-path:none; border:2px solid CanvasText; }
   .panel::before, .panel::after, .stage::before, .stage::after,
   .modal-card::before, .modal-card::after, .install-banner::before, .install-banner::after,
   .btn::before, .seal::before, .medal::before, .timer-track::after{ display:none; }
