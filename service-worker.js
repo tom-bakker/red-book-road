@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v21'; // bumped: new foes
+const CACHE_NAME = 'red-book-road-v22'; // bumped: leg count on journey cards
 const PRECACHE_ASSETS = [
   './',
   './index.html',

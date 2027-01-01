@@ -218,6 +218,7 @@ function renderMainMenu(){
           <button type="button" class="char-card panel" data-char="${key}">
             ${seal(c.icon, 'emblem')}
             <span class="char-name">${c.label}</span>
+            <span class="char-legs">${engines[key].legs.length} legs</span>
             <span class="char-blurb">${c.blurb}</span>
             ${bestRunCardHTML(key)}
             <span class="btn btn-forest">${inProgress ? 'Start Anew' : 'Choose'}</span>
