@@ -2,7 +2,7 @@
 
 Approved with every recommended choice. The line-up is in the game and all the new art (4 foe sheets, 7 backdrops) is wired in.
 
-Still open: a check of the 30 new questions against the books.
+The 30 new questions were checked against chapter summaries and wikis, not the text of the books; none needed changing.
 
 ## 1. Decisions to check
 
