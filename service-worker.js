@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v22'; // bumped: leg count on journey cards
+const CACHE_NAME = 'red-book-road-v23'; // bumped: new fighters on four legs
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -22,6 +22,8 @@ const PRECACHE_ASSETS = [
   './assets/maps/middle-earth.webp',
   './assets/backdrops/shire.jpg',
   './assets/sprites/frodo-sam.webp',
+  './assets/sprites/frodo.webp',
+  './assets/sprites/sam.webp',
   './assets/sprites/black-rider.webp',
   './assets/backdrops/weathertop.jpg',
   './assets/backdrops/rivendell.jpg',
@@ -50,6 +52,7 @@ const PRECACHE_ASSETS = [
   './assets/sprites/nine-ringwraiths.webp',
   './assets/sprites/balrog.webp',
   './assets/sprites/ugluk.webp',
+  './assets/sprites/uruk-band.webp',
   './assets/sprites/saruman.webp',
   './assets/sprites/gollum.webp',
   './assets/sprites/sauron.webp',

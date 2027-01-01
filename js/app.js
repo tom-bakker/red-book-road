@@ -381,6 +381,9 @@ function currentScene(){
 /* ---------- Screen: question + inline feedback ---------- */
 function renderQuestion(){
   const v = currentQuestionView;
+  const journey = JOURNEYS[engine.character];
+  // A leg may be fought by one of the group alone (see `fighter` in data.js).
+  const fighter = engine.legs[engine.legIndex].fighter || { name: journey.label, icon: journey.icon };
   showBattleScene(currentScene());
   app.innerHTML = '';
   app.appendChild(el(`
@@ -396,9 +399,9 @@ function renderQuestion(){
       </div>
       <div class="combat-row">
         <div class="combatant player panel" id="player-panel">
-          ${seal(JOURNEYS[engine.character].icon)}
+          ${seal(fighter.icon)}
           <div>
-            <div class="name">${JOURNEYS[engine.character].label}</div>
+            <div class="name">${fighter.name}</div>
             ${heartsRow(v.player.halfHearts, v.player.maxHalfHearts, 'ember')}
           </div>
         </div>

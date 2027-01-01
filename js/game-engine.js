@@ -82,7 +82,7 @@
    * order in the source data, since Map preserves insertion order.
    *
    * @param {Array} rawQuestions - flat array with a `leg` field per question
-   * @param {Object} legMeta - keyed by the exact `leg` string -> {shortName, enemy:{name,icon}, mapPoint:{x,y}}
+   * @param {Object} legMeta - keyed by the exact `leg` string -> {shortName, enemy:{name,icon}, fighter?:{name,icon}, mapPoint:{x,y}}
    */
   function buildLegs(rawQuestions, legMeta) {
     const order = [];
@@ -105,6 +105,7 @@
         name: legName,
         shortName: meta.shortName,
         enemy: meta.enemy,
+        fighter: meta.fighter,
         mapPoint: meta.mapPoint,
         mapRoad: meta.mapRoad || [], // optional: bends on the way here, for illustrated maps
         flavor: meta.flavor,
