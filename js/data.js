@@ -1342,7 +1342,7 @@ const JOURNEYS = {
         picture: "coronation",
         cinematic: true,
         heading: "The Crowning of the King",
-        text: "Before the broken Gate of Minas Tirith, Frodo brings forth the crown and Gandalf sets it on Aragorn's head. Legolas and Gimli stand close by as King Elessar comes into his own, the long chase ended at last."
+        text: "Beneath the blossoming White Tree of Minas Tirith, Aragorn kneels and Gandalf sets the crown upon his head. Legolas and Gimli stand close by as King Elessar comes into his own, the long chase ended at last."
       },
       defeat: {
         picture: "minas-tirith-ruins",
