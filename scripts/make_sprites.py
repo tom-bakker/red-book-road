@@ -30,10 +30,13 @@ TOUCHING = 700      # a shape this wide is two neighbouring frames joined up
 #          frame its middle falls in
 # foe:     sheets are drawn facing right, so foes are flipped to face left
 # frames:  source frame shown in each of the 8 strip frames (default: in order)
+# lift:    source pixels to raise a frame by, to keep the feet level
 # reaches: (source frame, outline) for a part that pokes past a cut
 # touching: overrides TOUCHING for a sheet whose neighbouring glows run together
 CHARACTERS = {
     'frodo-sam': {'height': 310, 'cuts': [385, 751, 1130, 1530, 1910, 2236, 2558]},
+    'frodo': {'height': 290, 'cuts': [342, 659, 985, 1460, 1899, 2244, 2532]},
+    'sam': {'height': 273, 'cuts': [360, 658, 988, 1450, 1895, 2250, 2542]},
     'merry-pippin-pre-rohan-gondor': {'height': 300, 'cuts': [386, 748, 1100, 1480, 1873, 2240, 2592]},
     'merry-pippin-isengard': {'height': 334, 'cuts': [390, 750, 1121, 1472, 1852, 2225, 2530]},
     # No fallen frame on the sheet: dying ends on one of them kneeling.
@@ -50,6 +53,12 @@ CHARACTERS = {
     'nine-ringwraiths': {'foe': True, 'height': 314, 'cuts': [398, 783, 1142, 1492, 1856, 2211, 2570]},
     'balrog': {'foe': True, 'height': 357, 'cuts': [393, 764, 1127, 1505, 1892, 2241, 2560]},
     'ugluk': {'foe': True, 'height': 320, 'cuts': [410, 783, 1090, 1492, 1855, 2195, 2560]},
+    'uruk-band': {'foe': True, 'height': 320, 'cuts': [385, 706, 1037, 1480, 1927, 2262, 2546]},
+    # The second idle frame swaps how the hammer is held, so the first is kept.
+    'cave-troll': {'foe': True, 'height': 320, 'cuts': [374, 763, 1093, 1463, 1875, 2255, 2568],
+                   'frames': [0, 0, 2, 3, 4, 5, 6, 7],
+                   # In the other frames the hammer rests lower than the feet.
+                   'lift': {2: 13, 4: 13, 5: 13, 6: 13}},
     'grishnakh': {'foe': True, 'height': 275, 'cuts': [335, 660, 980, 1475, 1945, 2250, 2570]},
     'saruman': {'foe': True, 'height': 344, 'cuts': [340, 737, 1110, 1510, 1938, 2244, 2562]},
     'gollum': {'foe': True, 'height': 230, 'cuts': [390, 715, 1095, 1520, 1940, 2248, 2550]},
@@ -128,23 +137,24 @@ def anchor_of(frame, standing_height):
 
 
 def sheet_frames(sheet, character):
-    """Returns (image, anchor x) for each strip frame, at game size."""
+    """Returns (image, anchor x, lift) for each strip frame, at game size."""
+    lifts = character.get('lift', {})
     frames = split_frames(sheet, character['cuts'], character.get('reaches', ()),
                           character.get('touching', TOUCHING))
     idle = solid_box(frames[0])
     standing = idle[3] - idle[1]
     # Shrunk a little if a raised weapon or wing wouldn't fit under the top edge.
-    reach = max(solid_box(f)[3] - f.getbbox()[1] for f in frames)
+    reach = max(solid_box(f)[3] - f.getbbox()[1] + lifts.get(i, 0) for i, f in enumerate(frames))
     scale = min(character['height'] / standing, (CELL_HEIGHT - GROUND_MARGIN - 2) / reach)
     placed = []
-    for frame in frames:
+    for i, frame in enumerate(frames):
         anchor = anchor_of(frame, standing) * scale
         frame = frame.resize((round(frame.width * scale), round(frame.height * scale)),
                              Image.Resampling.LANCZOS)
         if character.get('foe'):
             frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             anchor = frame.width - anchor
-        placed.append((frame, round(anchor)))
+        placed.append((frame, round(anchor), round(lifts.get(i, 0) * scale)))
     order = character.get('frames', range(len(placed)))
     return [placed[i] for i in order]
 
@@ -158,17 +168,17 @@ def black_rider_frames(sheet):
         if spec.get('mirrored'):
             frame = frame.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             anchor = (right - left) - anchor
-        placed.append((frame, anchor))
+        placed.append((frame, anchor, 0))
     return placed
 
 
 def build_strip(frames):
     """Lays the frames in equal cells, feet on the ground line, anchors aligned."""
-    before = max(anchor for _, anchor in frames)
-    width = before + max(frame.width - anchor for frame, anchor in frames)
+    before = max(anchor for _, anchor, _ in frames)
+    width = before + max(frame.width - anchor for frame, anchor, _ in frames)
     strip = Image.new('RGBA', (width * len(frames), CELL_HEIGHT))
-    for i, (frame, anchor) in enumerate(frames):
-        y = CELL_HEIGHT - GROUND_MARGIN - solid_box(frame)[3]
+    for i, (frame, anchor, lift) in enumerate(frames):
+        y = CELL_HEIGHT - GROUND_MARGIN - lift - solid_box(frame)[3]
         over = -(y + frame.getbbox()[1])
         if over > 0:
             print(f'  warning: frame {i} is clipped at the top by {over}px')

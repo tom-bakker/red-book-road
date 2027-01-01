@@ -23,6 +23,19 @@ test('every journey has a complete victory and defeat ending', () => {
   }
 });
 
+test('every film exists beside its picture and is listed, but is not precached', () => {
+  const worker = read('service-worker.js');
+  const list = read('docs/sprite-list.md');
+  const films = journeys.flatMap(j => Object.values(j.endings)).filter(e => e.cinematic);
+  assert.ok(films.length > 0);
+  for (const { picture } of films){
+    const asset = `assets/endings/${picture}.mp4`;
+    assert.ok(exists(asset), `${asset} is missing`);
+    assert.ok(list.includes(asset), `${asset} is not in docs/sprite-list.md`);
+    assert.ok(!worker.includes(asset), `${asset} is too big to precache`);
+  }
+});
+
 test('every ending picture exists, is precached and is in the sprite list', () => {
   const worker = read('service-worker.js');
   const list = read('docs/sprite-list.md');

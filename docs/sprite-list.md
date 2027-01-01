@@ -1,13 +1,15 @@
 # Art list
 
-Battle art is finished apart from the placeholder strips and backdrop listed below, and all the ending pictures are placeholders. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
+Battle art is finished, and so are the victory films. The defeat pictures show the right scenes but are stand-ins until final ones arrive. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
 
 ## Sprite strips (finished)
 
-One row of 8 frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger, 7 down. A hit plays 5-6; the blow that empties the hearts plays 5-7 and holds on 7. Three sheets lack a frame and repeat one instead: the Black Rider and `merry-pippin.webp` have no fallen pose, and Gandalf the White has no separate hit. Players face right, foes left, feet at y = 364. A replacement with a different cell width or anchor needs its rule in `css/sprites.css` updated.
+One row of 8 frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger, 7 down. A hit plays 5-6; the blow that empties the hearts plays 5-7 and holds on 7. Three sheets lack a frame and repeat one instead: the Black Rider and `merry-pippin.webp` have no fallen pose, and Gandalf the White has no separate hit. The cave troll holds one idle pose, because its second one swaps how the hammer is held. Players face right, foes left, feet at y = 364. A replacement with a different cell width or anchor needs its rule in `css/sprites.css` updated.
 
 | File | Cell (px) | Anchor x |
 |---|---|---|
+| `assets/sprites/frodo.webp` (Frodo & Sam: 5, Frodo alone) | 422 × 368 | 160 |
+| `assets/sprites/sam.webp` (Frodo & Sam: 8, Sam alone) | 372 × 368 | 137 |
 | `assets/sprites/merry-pippin.webp` | 456 × 368 | 223 |
 | `assets/sprites/merry-pippin-pre-rohan-gondor.webp` | 452 × 368 | 200 |
 | `assets/sprites/merry-pippin-isengard.webp` | 294 × 368 | 147 |
@@ -18,6 +20,8 @@ One row of 8 frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger, 7 down. A hit plays
 | `assets/sprites/nine-ringwraiths.webp` | 517 × 368 | 250 |
 | `assets/sprites/balrog.webp` | 478 × 368 | 250 |
 | `assets/sprites/ugluk.webp` | 442 × 368 | 242 |
+| `assets/sprites/uruk-band.webp` (two Uruk-hai) | 505 × 368 | 325 |
+| `assets/sprites/cave-troll.webp` | 367 × 368 | 163 |
 | `assets/sprites/grishnakh.webp` | 444 × 368 | 282 |
 | `assets/sprites/saruman.webp` | 410 × 368 | 236 |
 | `assets/sprites/gollum.webp` | 450 × 368 | 294 |
@@ -33,20 +37,7 @@ One row of 8 frames: 0-1 idle, 2-4 attack, 5 hit, 6 stagger, 7 down. A hit plays
 
 `assets/sprites/frodo-sam.webp` and `assets/sprites/black-rider.webp` are sized in `css/styles.css`. Merry & Pippin use the pre-Rohan-Gondor strip in legs 1-3, the Treebeard (Isengard) strip in leg 4 and `merry-pippin.webp` in legs 5-6. Gandalf is the Grey in legs 1-4 and the White in legs 5-8.
 
-## Placeholder strips (awaiting art)
-
-Each is a copy of an existing strip. Save the new art over the file at the same path and bump `CACHE_NAME`. Keep the cell size and anchor given here and no code changes; otherwise update its rule in `css/sprites.css`, and for a player strip its entry in `js/illustrated-map.js`.
-
-| File | Copy of | Cell (px) | Anchor x | Used in (journey: legs) |
-|---|---|---|---|---|
-| `assets/sprites/uruk-band.webp` | `ugluk.webp` | 442 × 368 | 242 | Merry & Pippin: 1; Aragorn, Legolas & Gimli: 2 (foe, a group of Uruks) |
-| `assets/sprites/cave-troll.webp` | `shagrat.webp` | 426 × 368 | 232 | Aragorn, Legolas & Gimli: 1 (foe, a cave troll) |
-| `assets/sprites/frodo.webp` | `frodo-sam.webp` | 589 × 368 | 223 | Frodo & Sam: 5 (Frodo alone) |
-| `assets/sprites/sam.webp` | `frodo-sam.webp` | 589 × 368 | 223 | Frodo & Sam: 8 (Sam alone) |
-
 ## Backdrops
-
-`assets/backdrops/balins-tomb.jpg` is a placeholder copy of `moria.jpg`, awaiting art of Balin's tomb in the broken Chamber of Mazarbul. Save the new art at the same path and bump `CACHE_NAME`.
 
 JPEG, 2000 × 1125 (16:9). No transparency.
 
@@ -59,7 +50,7 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 | Weathertop at night, ruined watchtower | `assets/backdrops/weathertop.jpg` | Frodo & Sam: 2; Gandalf: 2 |
 | Rivendell valley, waterfalls | `assets/backdrops/rivendell.jpg` | Not used at present |
 | Halls and bridge of Moria | `assets/backdrops/moria.jpg` | Gandalf: 3 |
-| Balin's tomb (placeholder) | `assets/backdrops/balins-tomb.jpg` | Aragorn, Legolas & Gimli: 1 |
+| Balin's tomb in the broken Chamber of Mazarbul | `assets/backdrops/balins-tomb.jpg` | Aragorn, Legolas & Gimli: 1 |
 | Amon Hen, ruins on the wooded hill | `assets/backdrops/amon-hen.jpg` | Frodo & Sam: 5; Merry & Pippin: 1; Aragorn, Legolas & Gimli: 2 |
 | Open grassland of Rohan | `assets/backdrops/rohan-plains.jpg` | Merry & Pippin: 2; Aragorn, Legolas & Gimli: 3 |
 | Deep in Fangorn Forest | `assets/backdrops/fangorn.jpg` | Merry & Pippin: 3 |
@@ -82,22 +73,29 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 | Golden hall of Meduseld | `assets/backdrops/meduseld.jpg` | Gandalf: 5 |
 | West-gate of Moria, the black lake | `assets/backdrops/west-gate.jpg` | Frodo & Sam: 4 |
 
-## Ending pictures (placeholders)
+## Endings
 
-The full-screen picture behind each journey's victory and defeat story. Each is a copy of a backdrop, awaiting art: save the new art over the file at the same path and bump `CACHE_NAME`. Which ending uses which is set by `endings` in `js/data.js`.
+The full-screen picture behind each journey's victory and defeat story. Which ending uses which is set by `endings` in `js/data.js`.
 
-JPEG, 2000 × 1125 (16:9). The picture is cropped to fill the window and slowly zooms in, so keep the subject central (a phone shows only the middle third or so) and away from the bottom, where the story text sits.
+### Victory films (finished)
 
-| File | Copy of | Scene | Used by |
+MP4 (H.264 and AAC), 1280 × 720, 10 seconds, with sound. An ending marked `cinematic: true` in `js/data.js` plays the film named after its picture, then shows the results. The `.jpg` is the film's last frame: it shows when the film can't play (offline) or the player asks for reduced motion, so replace the two together. Films are not precached.
+
+| Film | Still | Scene | Used by |
 |---|---|---|---|
-| `assets/endings/green-dragon.jpg` | `shire.jpg` | Merry, Pippin, Frodo and Sam celebrating over beer at the Green Dragon | Victory: Frodo & Sam, Merry & Pippin |
-| `assets/endings/coronation.jpg` | `minas-tirith.jpg` | Aragorn crowned King of Gondor in Minas Tirith, with Gandalf, Legolas and Gimli | Victory: Aragorn, Legolas & Gimli |
-| `assets/endings/grey-havens.jpg` | `rivendell.jpg` | Gandalf, Frodo, Galadriel and Celeborn on an Elven boat sailing into the sunset from the Grey Havens | Victory: Gandalf |
-| `assets/endings/sauron-victorious.jpg` | `black-gate.jpg` | Sauron with the Ring, raising an army below | Defeat: Frodo & Sam |
-| `assets/endings/burning-shire.jpg` | `shire.jpg` | The burning of the Shire | Defeat: Merry & Pippin |
-| `assets/endings/minas-tirith-ruins.jpg` | `minas-tirith.jpg` | Minas Tirith in ruins and on fire | Defeat: Aragorn, Legolas & Gimli, and Gandalf |
+| `assets/endings/green-dragon.mp4` | `assets/endings/green-dragon.jpg` | Merry, Pippin, Frodo and Sam celebrating over beer at the Green Dragon | Frodo & Sam, Merry & Pippin |
+| `assets/endings/coronation.mp4` | `assets/endings/coronation.jpg` | Gandalf crowns Aragorn, with Gimli and Legolas | Aragorn, Legolas & Gimli |
+| `assets/endings/grey-havens.mp4` | `assets/endings/grey-havens.jpg` | Gandalf, Frodo, Galadriel and Celeborn sail into the sunset | Gandalf |
 
-Defeat pictures are darkened and tinted so the placeholders don't look cheerful. Delete the `.ending.game-over > .ending-picture` rule in `css/styles.css` once the real art is in.
+### Defeat pictures (stand-ins)
+
+JPEG, 2000 × 1125 (16:9). To replace one, save the new art at the same path and bump `CACHE_NAME`. The picture is cropped to fill the window and slowly zooms in. A phone held upright shows only about a quarter of its width, centred on the ending's `focus` in `js/data.js` (the middle if it has none). Keep the subject away from the bottom, where the story text sits.
+
+| File | Scene | Used by |
+|---|---|---|
+| `assets/endings/sauron-victorious.jpg` | Sauron with the Ring, raising an army below | Frodo & Sam |
+| `assets/endings/burning-shire.jpg` | The burning of the Shire | Merry & Pippin |
+| `assets/endings/minas-tirith-ruins.jpg` | Minas Tirith under siege and on fire | Aragorn, Legolas & Gimli, and Gandalf |
 
 ## Map
 

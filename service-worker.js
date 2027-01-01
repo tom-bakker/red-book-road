@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v26'; // bumped: new questions, question source setting, no difficulty
+const CACHE_NAME = 'red-book-road-v27'; // bumped: Frodo and Sam solo sprites, cave troll, Uruks, Balin's tomb, victory films, defeat pictures
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -123,6 +123,9 @@ self.addEventListener('activate', (event) => {
 // returns so the app shell stays fresh without needing a rebuild every time.
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+  // Victory films are streamed in ranges, which the cache can't answer, and are
+  // too big to precache. Offline, the ending's still picture shows instead.
+  if (event.request.headers.has('range') || event.request.destination === 'video') return;
   event.respondWith(
     // ignoreVary: the precached font files were fetched with other headers.
     caches.match(event.request, { ignoreVary: true }).then((cached) => {

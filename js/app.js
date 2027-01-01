@@ -623,16 +623,46 @@ function advanceAfterAnswer(type){
 }
 
 /* ---------- End screens ----------
-   A still picture with the story on it, then the results. Which picture and
-   words each journey gets is content: see `endings` in data.js. */
+   A picture or a short film with the story on it, then the results. Which
+   picture and words each journey gets is content: see `endings` in data.js.
+   An ending marked `cinematic` has a film beside its picture, which shows
+   wherever the film can't play. `focus` is how far across the picture its
+   subject is, to keep it in view where a tall screen crops the sides. */
 const ENDING_PAUSE_MS = 7000; // the story has the screen to itself, unless skipped
 let endingIntro = null;       // { timer, onKeydown } while the results are waiting
 
 const endingPictureUrl = ending => `assets/endings/${ending.picture}.jpg`;
+const endingFilmUrl = ending => `assets/endings/${ending.picture}.mp4`;
+let endingFilm = null;        // <video>, loaded ahead during the last leg
+
+const prefersReducedMotion = () =>
+  Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 /** Warms the browser cache so the picture doesn't pop in as the run ends. */
 function preloadEndings(endings){
   Object.values(endings).forEach(ending => { new Image().src = endingPictureUrl(ending); });
+  // Films are several megabytes, so only a player who may soon see one loads it.
+  const onLastLeg = engine.legIndex === engine.legs.length - 1;
+  endingFilm = onLastLeg && endings.victory.cinematic && !prefersReducedMotion()
+    ? buildEndingFilm(endings.victory) : null;
+}
+
+function buildEndingFilm(ending){
+  const film = document.createElement('video');
+  film.className = 'ending-film';
+  film.playsInline = true;
+  film.preload = 'auto';
+  film.src = endingFilmUrl(ending);
+  return film;
+}
+
+/** Plays with sound, or silently where the browser only allows that. */
+function playEndingFilm(film){
+  film.play().catch(error => {
+    if (error.name !== 'NotAllowedError') return; // the still picture stands in
+    film.muted = true;
+    film.play().catch(() => {});
+  });
 }
 
 function cancelEndingIntro(){
@@ -648,7 +678,7 @@ function renderEndScreen({ modifier, ending, score, tiles, saveResult, button })
   app.innerHTML = '';
   const screen = el(`
     <div class="ending ${modifier} is-intro">
-      <div class="ending-picture" aria-hidden="true" style="background-image:url('${endingPictureUrl(ending)}')"></div>
+      <div class="ending-picture" aria-hidden="true" style="background-image:url('${endingPictureUrl(ending)}')${ending.focus ? `;background-position:${ending.focus} center` : ''}"></div>
       <div class="ending-story panel panel-night">
         <h1 class="pixel-title">${ending.heading}</h1>
         <p id="ending-text">${ending.text}</p>
@@ -679,7 +709,7 @@ function renderEndScreen({ modifier, ending, score, tiles, saveResult, button })
     actionBtn.focus({ preventScroll: true }); // it is pinned in view (styles.css)
   }
 
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if (prefersReducedMotion()){
     showResults();
     return;
   }
@@ -695,6 +725,17 @@ function renderEndScreen({ modifier, ending, score, tiles, saveResult, button })
   document.addEventListener('keydown', onKeydown);
   screen.addEventListener('click', () => { if (endingIntro) showResults(); });
   screen.querySelector('#skip-btn').focus({ preventScroll: true });
+
+  if (ending.cinematic){
+    const film = endingFilm || buildEndingFilm(ending);
+    endingFilm = null;
+    // Once it is running, the results wait for the film instead of the timer.
+    film.addEventListener('playing', () => { if (endingIntro) clearTimeout(endingIntro.timer); }, { once: true });
+    film.addEventListener('ended', () => { if (endingIntro) showResults(); }, { once: true });
+    screen.classList.add('has-film');
+    screen.querySelector('.ending-picture').appendChild(film);
+    playEndingFilm(film);
+  }
 }
 
 /* ---------- Screen: game over ---------- */

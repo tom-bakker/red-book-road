@@ -49,7 +49,7 @@ red-book-road/
 ├── art/sprite-sheets/      Source character sheets (not loaded by the game)
 ├── assets/
 │   ├── backdrops/          Painted battle backdrops
-│   ├── endings/            Victory and defeat pictures (placeholders for now)
+│   ├── endings/            Victory films with their stills, and defeat pictures
 │   ├── maps/               Painted journey maps
 │   └── sprites/            Generated animation strips (see scripts/make_sprites.py)
 ├── icons/                  Generated PWA icons (see scripts/make_icons.py)
