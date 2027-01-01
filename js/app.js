@@ -15,16 +15,24 @@ const { buildIconDefsSVG, heartSVG } = window.LOTR_ICONS;
 const { mountIllustratedMap } = window.LOTR_ILLUSTRATED_MAP;
 const { preloadBattleScene, showBattleScene, clearBattleScene, playExchange } = window.LOTR_BATTLE_SCENE;
 const { loadBestRun, saveBestRunIfBetter } = window.LotrBestRun;
+const { loadQuestionSetting, saveQuestionSetting } = window.LotrSettings;
 
-// One GameEngine per character group, built once at boot — each group walks
-// its own road (own legs/enemies/questions/map), not a shared journey. Built
-// upfront (cheap, static data) rather than lazily so "Start Anew" on a
-// different card never has to worry about first-time construction cost.
+// Which questions to ask: 'book', 'movie' or 'both'.
+let questionSetting = loadQuestionSetting(window.localStorage);
+
+// One GameEngine per character group — each group walks its own road (own
+// legs/enemies/questions/map), not a shared journey. Built upfront (cheap,
+// static data) and rebuilt when the question setting changes. A journey
+// already under way holds on to its own engine, so it keeps its questions.
 const engines = {};
-Object.keys(JOURNEYS).forEach(key => {
-  const journey = JOURNEYS[key];
-  engines[key] = new LotrQuizEngine.GameEngine(LotrQuizEngine.buildLegs(journey.questions, journey.legMeta), key);
-});
+function buildEngines(){
+  Object.keys(JOURNEYS).forEach(key => {
+    const journey = JOURNEYS[key];
+    const questions = LotrQuizEngine.filterBySource(journey.questions, questionSetting);
+    engines[key] = new LotrQuizEngine.GameEngine(LotrQuizEngine.buildLegs(questions, journey.legMeta), key);
+  });
+}
+buildEngines();
 // The journey currently being played; null until a character card is chosen.
 // (Only one journey is ever "live" at a time — picking a different character
 // abandons whichever one was in progress, same as the old single-engine reset.)
@@ -65,11 +73,6 @@ function heartsRow(halfOrWhole, max, hue){
   const states = hue === 'ember' ? heartsDisplay(halfOrWhole, max) : heartsDisplay(halfOrWhole * 2, max * 2);
   const left = states.reduce((n, s) => n + (s === 'full' ? 1 : s === 'half' ? 0.5 : 0), 0);
   return `<span class="hearts" role="img" aria-label="${left} of ${states.length} hearts">${states.map(s=>heartSVG(s,hue)).join('')}</span>`;
-}
-
-function difficultyBadge(d){
-  const cls = d.toLowerCase();
-  return `<span class="badge ${cls}">${d}</span>`;
 }
 
 function seal(iconId, extraClass){
@@ -212,6 +215,7 @@ function renderMainMenu(){
         <h1 class="pixel-title">The Red Book Road</h1>
         <p class="subtitle">Four roads through the War of the Ring. Answer true, or pay in hearts.</p>
       </header>
+      <button type="button" class="btn btn-ghost btn-tiny" id="settings-btn">Settings</button>
       <div id="install-slot"></div>
       ${inProgress ? continueCardHTML() : ''}
       <div class="char-grid">
@@ -234,6 +238,7 @@ function renderMainMenu(){
   `));
 
   renderInstallSlot();
+  app.querySelector('#settings-btn').addEventListener('click', renderSettings);
 
   if (inProgress){
     app.querySelector('#continue-journey-btn').addEventListener('click', resumeGame);
@@ -252,6 +257,52 @@ function renderMainMenu(){
       beginNewGame(btn.dataset.char);
     });
   });
+}
+
+/* ---------- Screen: settings ---------- */
+const QUESTION_CHOICES = [
+  { value: 'book', name: 'Book only', about: "What happens in Tolkien's book, including what the films share with it." },
+  { value: 'movie', name: 'Movie only', about: "What happens in Peter Jackson's films, including what they share with the book. Some scenes are only in the extended editions." },
+  { value: 'both', name: 'Both', about: 'Every question, from the book and the films.' }
+];
+
+function renderSettings(){
+  app.innerHTML = '';
+  app.appendChild(el(`
+    <div class="settings-screen shire-backdrop on-dark">
+      <h1 class="pixel-title">Settings</h1>
+      <div class="settings-card panel">
+        <fieldset class="choice-group" aria-describedby="settings-note">
+          <legend class="label">Questions</legend>
+          ${QUESTION_CHOICES.map(c => `
+            <label class="choice">
+              <input type="radio" name="questions" value="${c.value}" aria-labelledby="choice-${c.value}" aria-describedby="about-${c.value}"${c.value === questionSetting ? ' checked' : ''}>
+              <span>
+                <span class="choice-name" id="choice-${c.value}">${c.name}</span>
+                <span class="choice-about" id="about-${c.value}">${c.about}</span>
+              </span>
+            </label>
+          `).join('')}
+        </fieldset>
+        <p class="settings-note" id="settings-note">Applies to journeys you start from now on.</p>
+      </div>
+      <button type="button" class="btn" id="settings-back-btn">◀ Back</button>
+    </div>
+  `));
+  window.scrollTo(0, 0);
+
+  app.querySelectorAll('input[name="questions"]').forEach(input => {
+    input.addEventListener('change', () => {
+      questionSetting = input.value;
+      saveQuestionSetting(window.localStorage, questionSetting);
+      buildEngines();
+    });
+  });
+  app.querySelector('#settings-back-btn').addEventListener('click', () => {
+    renderMainMenu();
+    app.querySelector('#settings-btn').focus();
+  });
+  app.querySelector('input[name="questions"]:checked').focus();
 }
 
 function beginNewGame(characterKey){
@@ -392,7 +443,6 @@ function renderQuestion(){
     <div class="stage question">
       <div class="leg-strip">
         <span class="leg-where">Leg ${v.legNum} of ${v.legTotal}<span class="leg-name"> · ${v.legShortName}</span></span>
-        ${difficultyBadge(v.difficulty)}
         <button type="button" class="btn btn-ghost btn-tiny" id="exit-btn" aria-label="Exit to menu">Menu</button>
       </div>
       <div class="score-strip">

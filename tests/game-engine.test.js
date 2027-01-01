@@ -4,13 +4,13 @@ const { GameEngine, buildLegs, shuffle, heartsDisplay, speedPoints, buildRunReco
 
 function makeRawQuestions() {
   return [
-    { leg: 'A', difficulty: 'Easy', name: 'q1', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
-    { leg: 'A', difficulty: 'Easy', name: 'q2', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
-    { leg: 'A', difficulty: 'Medium', name: 'q3', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
-    { leg: 'A', difficulty: 'Hard', name: 'q4', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
-    { leg: 'B', difficulty: 'Easy', name: 'q5', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
-    { leg: 'B', difficulty: 'Medium', name: 'q6', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
-    { leg: 'B', difficulty: 'Hard', name: 'q7', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] }
+    { leg: 'A', name: 'q1', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
+    { leg: 'A', name: 'q2', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
+    { leg: 'A', name: 'q3', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
+    { leg: 'A', name: 'q4', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
+    { leg: 'B', name: 'q5', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
+    { leg: 'B', name: 'q6', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] },
+    { leg: 'B', name: 'q7', answer: 'right', options: ['right', 'wrong1', 'wrong2', 'wrong3'] }
   ];
 }
 
@@ -354,7 +354,7 @@ test('isNewBestRun: no candidate is never a new best', () => {
 test('question pool reshuffles if exhausted before the enemy is defeated', () => {
   // Leg with only 1 question but enemy needs 3 hits — must not throw or stall.
   const legs = buildLegs(
-    [{ leg: 'X', difficulty: 'Easy', name: 'only', answer: 'right', options: ['right', 'w'] }],
+    [{ leg: 'X', name: 'only', answer: 'right', options: ['right', 'w'] }],
     { X: { shortName: 'X', enemy: { name: 'Foe', icon: 'x' }, mapPoint: { x: 0, y: 0 } } }
   );
   const engine = new GameEngine(legs, 'TestChar');

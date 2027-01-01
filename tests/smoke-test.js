@@ -14,7 +14,7 @@ const { JSDOM } = require('jsdom');
 // jsdom's own internal VM context instead of going through script elements.
 async function boot(){
   const root = path.join(__dirname, '..');
-  const files = ['js/game-engine.js', 'js/best-run.js', 'js/data.js', 'js/icons.js', 'js/illustrated-map.js', 'js/battle-scene.js', 'js/app.js'];
+  const files = ['js/game-engine.js', 'js/best-run.js', 'js/settings.js', 'js/data.js', 'js/icons.js', 'js/illustrated-map.js', 'js/battle-scene.js', 'js/app.js'];
   const html = `<!DOCTYPE html><html><head></head><body><div id="app"></div></body></html>`;
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
