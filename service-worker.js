@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v23'; // bumped: new fighters on four legs
+const CACHE_NAME = 'red-book-road-v24'; // bumped: Balin's Tomb replaces the Hunters' Fangorn leg
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -28,6 +28,7 @@ const PRECACHE_ASSETS = [
   './assets/backdrops/weathertop.jpg',
   './assets/backdrops/rivendell.jpg',
   './assets/backdrops/moria.jpg',
+  './assets/backdrops/balins-tomb.jpg',
   './assets/backdrops/amon-hen.jpg',
   './assets/backdrops/helms-deep.jpg',
   './assets/backdrops/dead-marshes.jpg',
@@ -66,6 +67,7 @@ const PRECACHE_ASSETS = [
   './assets/sprites/corsairs.webp',
   './assets/sprites/mouth-of-sauron.webp',
   './assets/sprites/shagrat.webp',
+  './assets/sprites/cave-troll.webp',
   './assets/sprites/shelob.webp',
   './assets/sprites/watcher.webp',
   './assets/sprites/boromir.webp',
