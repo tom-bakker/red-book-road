@@ -5,7 +5,7 @@
 // ============================================================================
 'use strict';
 
-const CACHE_NAME = 'red-book-road-v24'; // bumped: Balin's Tomb replaces the Hunters' Fangorn leg
+const CACHE_NAME = 'red-book-road-v25'; // bumped: each journey has its own victory and defeat screen
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -73,6 +73,12 @@ const PRECACHE_ASSETS = [
   './assets/sprites/boromir.webp',
   './assets/sprites/gandalf.webp',
   './assets/sprites/gandalf-white.webp',
+  './assets/endings/green-dragon.jpg',
+  './assets/endings/coronation.jpg',
+  './assets/endings/grey-havens.jpg',
+  './assets/endings/sauron-victorious.jpg',
+  './assets/endings/burning-shire.jpg',
+  './assets/endings/minas-tirith-ruins.jpg',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png'

@@ -826,14 +826,38 @@ const JOURNEYS = {
     icon: "portrait-frodosam",
     blurb: "Ring-bearer and gardener, master and truest friend — one bears the weight of the Ring, the other refuses to let him bear it alone.",
     questions: FRODOSAM_QUESTIONS,
-    legMeta: FRODOSAM_LEG_META
+    legMeta: FRODOSAM_LEG_META,
+    endings: {
+      victory: {
+        picture: "green-dragon",
+        heading: "A Round at the Green Dragon",
+        text: "The Ring is unmade, and the long road has led home again. Frodo and Sam raise their mugs with Merry and Pippin at the Green Dragon, where no beer ever tasted so good."
+      },
+      defeat: {
+        picture: "sauron-victorious",
+        heading: "The Dark Lord Rises",
+        text: "Sauron wears the Ring once more. Below the Dark Tower a host without number rises at his call, and no land in the West can stand against it."
+      }
+    }
   },
   MerryPippin: {
     label: "Merry & Pippin",
     icon: "portrait-merrypippin",
     blurb: "Two mischievous cousins of the Shire, swept into a war far bigger than themselves — and growing, leg by leg, into heroes neither expected to become.",
     questions: MERRYPIPPIN_QUESTIONS,
-    legMeta: MERRYPIPPIN_LEG_META
+    legMeta: MERRYPIPPIN_LEG_META,
+    endings: {
+      victory: {
+        picture: "green-dragon",
+        heading: "Home to the Green Dragon",
+        text: "The Ring is unmade and the Shire is set to rights. Merry and Pippin call for a round at the Green Dragon, and Frodo and Sam drink to two cousins who came home taller than they left."
+      },
+      defeat: {
+        picture: "burning-shire",
+        heading: "The Shire in Flames",
+        text: "Smoke rolls over Hobbiton and the Party Tree lies felled. No one came home to rouse the Shire, and field and smial burn into the night."
+      }
+    }
   },
   ThreeHunters: {
     label: "Aragorn, Legolas & Gimli",
@@ -841,14 +865,37 @@ const JOURNEYS = {
     blurb: "Ranger, Elf, and Dwarf — the Three Hunters, bound by an unbreakable friendship and a relentless chase across Middle-earth.",
     questions: THREEHUNTERS_QUESTIONS,
     legMeta: THREEHUNTERS_LEG_META,
-    epilogue: "Sauron is thrown down, and in the White City Aragorn is crowned King Elessar."
+    endings: {
+      victory: {
+        picture: "coronation",
+        heading: "The Crowning of the King",
+        text: "Before the broken Gate of Minas Tirith, Frodo brings forth the crown and Gandalf sets it on Aragorn's head. Legolas and Gimli stand close by as King Elessar comes into his own, the long chase ended at last."
+      },
+      defeat: {
+        picture: "minas-tirith-ruins",
+        heading: "The White City Falls",
+        text: "The great Gate lies in splinters and the banners of Mordor hang from the walls. No king will come to Minas Tirith now."
+      }
+    }
   },
   Gandalf: {
     label: "Gandalf",
     icon: "portrait-gandalf",
     blurb: "A wizard of the Istari, fallen and reborn, whose long game against the Shadow spans the entire War of the Ring.",
     questions: GANDALF_QUESTIONS,
-    legMeta: GANDALF_LEG_META
+    legMeta: GANDALF_LEG_META,
+    endings: {
+      victory: {
+        picture: "grey-havens",
+        heading: "Into the West",
+        text: "His long labour against the Shadow is done. With the Ring of Fire bright upon his hand, Gandalf boards the white ship at the Grey Havens beside Frodo and sails into the West."
+      },
+      defeat: {
+        picture: "minas-tirith-ruins",
+        heading: "The Last Light Goes Out",
+        text: "Without the wizard's counsel, the free peoples stood divided. Fire climbs the seven levels of Minas Tirith, and the last hope of the West burns with it."
+      }
+    }
   }
 };
 

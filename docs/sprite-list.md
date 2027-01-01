@@ -1,6 +1,6 @@
 # Art list
 
-Battle art is finished apart from the placeholder strips and backdrop listed below. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
+Battle art is finished apart from the placeholder strips and backdrop listed below, and all the ending pictures are placeholders. To replace a piece, save the new art over it at the **same path**, then bump `CACHE_NAME` in `service-worker.js` (the service worker serves cached files first). The painted map is covered at the end.
 
 ## Sprite strips (finished)
 
@@ -81,6 +81,23 @@ JPEG, 2000 × 1125 (16:9). No transparency.
 | Quays of Pelargir, black sails | `assets/backdrops/pelargir.jpg` | Aragorn, Legolas & Gimli: 6 |
 | Golden hall of Meduseld | `assets/backdrops/meduseld.jpg` | Gandalf: 5 |
 | West-gate of Moria, the black lake | `assets/backdrops/west-gate.jpg` | Frodo & Sam: 4 |
+
+## Ending pictures (placeholders)
+
+The full-screen picture behind each journey's victory and defeat story. Each is a copy of a backdrop, awaiting art: save the new art over the file at the same path and bump `CACHE_NAME`. Which ending uses which is set by `endings` in `js/data.js`.
+
+JPEG, 2000 × 1125 (16:9). The picture is cropped to fill the window and slowly zooms in, so keep the subject central (a phone shows only the middle third or so) and away from the bottom, where the story text sits.
+
+| File | Copy of | Scene | Used by |
+|---|---|---|---|
+| `assets/endings/green-dragon.jpg` | `shire.jpg` | Merry, Pippin, Frodo and Sam celebrating over beer at the Green Dragon | Victory: Frodo & Sam, Merry & Pippin |
+| `assets/endings/coronation.jpg` | `minas-tirith.jpg` | Aragorn crowned King of Gondor in Minas Tirith, with Gandalf, Legolas and Gimli | Victory: Aragorn, Legolas & Gimli |
+| `assets/endings/grey-havens.jpg` | `rivendell.jpg` | Gandalf, Frodo, Galadriel and Celeborn on an Elven boat sailing into the sunset from the Grey Havens | Victory: Gandalf |
+| `assets/endings/sauron-victorious.jpg` | `black-gate.jpg` | Sauron with the Ring, raising an army below | Defeat: Frodo & Sam |
+| `assets/endings/burning-shire.jpg` | `shire.jpg` | The burning of the Shire | Defeat: Merry & Pippin |
+| `assets/endings/minas-tirith-ruins.jpg` | `minas-tirith.jpg` | Minas Tirith in ruins and on fire | Defeat: Aragorn, Legolas & Gimli, and Gandalf |
+
+Defeat pictures are darkened and tinted so the placeholders don't look cheerful. Delete the `.ending.game-over > .ending-picture` rule in `css/styles.css` once the real art is in.
 
 ## Map
 
