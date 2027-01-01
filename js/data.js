@@ -1299,11 +1299,13 @@ const JOURNEYS = {
     endings: {
       victory: {
         picture: "green-dragon",
+        cinematic: true,
         heading: "A Round at the Green Dragon",
         text: "The Ring is unmade, and the long road has led home again. Frodo and Sam raise their mugs with Merry and Pippin at the Green Dragon, where no beer ever tasted so good."
       },
       defeat: {
         picture: "sauron-victorious",
+        focus: "27%",
         heading: "The Dark Lord Rises",
         text: "Sauron wears the Ring once more. Below the Dark Tower a host without number rises at his call, and no land in the West can stand against it."
       }
@@ -1318,6 +1320,7 @@ const JOURNEYS = {
     endings: {
       victory: {
         picture: "green-dragon",
+        cinematic: true,
         heading: "Home to the Green Dragon",
         text: "The Ring is unmade and the Shire is set to rights. Merry and Pippin call for a round at the Green Dragon, and Frodo and Sam drink to two cousins who came home taller than they left."
       },
@@ -1337,11 +1340,13 @@ const JOURNEYS = {
     endings: {
       victory: {
         picture: "coronation",
+        cinematic: true,
         heading: "The Crowning of the King",
         text: "Before the broken Gate of Minas Tirith, Frodo brings forth the crown and Gandalf sets it on Aragorn's head. Legolas and Gimli stand close by as King Elessar comes into his own, the long chase ended at last."
       },
       defeat: {
         picture: "minas-tirith-ruins",
+        focus: "70%",
         heading: "The White City Falls",
         text: "The great Gate lies in splinters and the banners of Mordor hang from the walls. No king will come to Minas Tirith now."
       }
@@ -1356,11 +1361,13 @@ const JOURNEYS = {
     endings: {
       victory: {
         picture: "grey-havens",
+        cinematic: true,
         heading: "Into the West",
         text: "His long labour against the Shadow is done. With the Ring of Fire bright upon his hand, Gandalf boards the white ship at the Grey Havens beside Frodo and sails into the West."
       },
       defeat: {
         picture: "minas-tirith-ruins",
+        focus: "70%",
         heading: "The Last Light Goes Out",
         text: "Without the wizard's counsel, the free peoples stood divided. Fire climbs the seven levels of Minas Tirith, and the last hope of the West burns with it."
       }

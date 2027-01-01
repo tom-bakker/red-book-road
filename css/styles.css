@@ -492,14 +492,32 @@ button.panel:focus-visible, a.panel:focus-visible{ outline:4px solid var(--focus
   background:var(--night) center / cover;
   animation:ending-fade 1.2s ease both, ending-pan 20s ease-out both;
 }
-/* Keeps a placeholder defeat picture from looking cheerful. Delete this rule
-   once the real art is in (docs/sprite-list.md). */
-.ending.game-over > .ending-picture{ filter:grayscale(.6) sepia(.5) hue-rotate(-25deg) brightness(.6); }
+/* The film does its own camera work. It holds its last frame, which is the
+   picture behind it. */
+.ending.has-film > .ending-picture{ animation:ending-fade 1.2s ease both; }
+.ending-film{ display:block; width:100%; height:100%; object-fit:cover; }
+/* A tall screen would crop the film to its middle third, so show its full width. */
+@media (orientation:portrait){
+  .ending.has-film > .ending-picture{ background-size:contain; background-position:center 25%; background-repeat:no-repeat; }
+  .ending-film{ object-fit:contain; object-position:center 25%; }
+}
 .ending-story.panel{ padding:20px clamp(18px, 4vw, 34px) 22px; animation:fadein .8s ease .4s both; }
 .ending-story h1{ font-size:clamp(1.9rem, 6vw, 2.7rem); margin-bottom:14px; color:var(--gold-light); }
 .game-over .ending-story h1{ color:#e8735a; }
 .ending-story p{ margin:0; font-size:clamp(1.1rem, 2.6vw, 1.35rem); }
 .ending-story .btn{ margin-top:14px; }
+/* On a wide screen, a slim caption until the results show, so the scene stays in view. */
+@media (orientation:landscape){
+  .ending.is-intro{ padding-bottom:12px; }
+  .is-intro > .ending-story.panel{
+    max-width:1100px; padding:10px 20px 12px;
+    display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:20px;
+    text-align:left;
+  }
+  .is-intro .ending-story h1{ font-size:1.5rem; margin-bottom:4px; }
+  .is-intro .ending-story p{ grid-row:2; font-size:1.05rem; line-height:1.35; }
+  .is-intro .ending-story .btn{ grid-area:1 / 2 / 3; margin:0; }
+}
 .stage.end-screen{
   display:flex; flex-direction:column; align-items:center; gap:14px;
   animation:fadein .4s ease both;
